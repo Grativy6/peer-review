@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>The fourth run · Chris Pang</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10262c;color:#f9f4e3;font:17px/1.5 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:4vh 5%}h1{font:normal clamp(40px,7vw,70px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:.3em 0}
+header,footer,.controls,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{font-size:14px;color:#b7cfcf}header strong{color:#f4bc82;letter-spacing:.09em;font-size:12px}
+p{max-width:66ch;color:#d5e2dc}section{background:#16343a;border:1px solid #34575e;border-radius:18px;padding:clamp(14px,3vw,28px);margin:20px 0}
+button,select{padding:.6em .85em;font:inherit;color:inherit;border:1px solid #66868a;border-radius:8px;background:#10262c;cursor:pointer}button:hover,button:focus,select:focus{border-color:#f4bc82}
+label{display:block;font-size:.94em}input{width:100%;accent-color:#ffbd81;cursor:pointer;margin:16px 0;height:24px}
+output{color:#ffc387;font-size:32px;line-height:1.2;font-variant-numeric:tabular-nums}
+#grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(3px,.7vw,7px);margin:20px 0}
+.tile{color:#c3d7d7;background:#243e47;border:1px solid #54737b;border-radius:5px;font:600 clamp(10px,1.6vw,15px)/2.2 monospace;padding:0;text-align:center}
+.tile.good{background:#ffcd92;border-color:#ffcd92;color:#152b31}.tile.mixed{border-style:dashed;color:#bcdfef;background:#13272d}
+.tile:focus-visible,.tile[aria-pressed=true]{outline:2px solid #fff;outline-offset:1px}
+#detail{min-height:3em;color:#fff1d9}#fixed{font-size:15px;color:#c1d6d6;margin:18px 0 0}
+aside{font-size:14px;line-height:1.7;color:#c5d7d7}b{color:#ffd29f}footer{padding:10px 0 24px}
+@media(max-width:650px){#grid{grid-template-columns:repeat(6,1fr)}.tile{font-size:13px;line-height:2.35}body{font-size:16px}header{gap:2px}output{font-size:26px}}
+</style></head>
+<body><main>
+<header><strong>PEER REVIEW &nbsp; / &nbsp; 02</strong><span>Chris Pang · with Hearthline</span></header>
+<h1>The fourth run</h1>
+<p>On 69 of 72 tasks, three repeats agreed. How many of those tasks could also match the original run? Move the slider to build a possible history. Every reported total stays fixed.</p>
+<div class="controls"><select id="model" aria-label="Model"><option>Gemini 3.7 Flash</option><option>GPT-5.6 Sol</option></select><div><button id="low">Minimum</button> <button id="high">Maximum</button></div></div>
+<section>
+<div class="line"><label for="count">Tasks with all four outcomes alike</label><output id="result" for="count"></output></div>
+<input id="count" type="range" min="2" max="69" value="2">
+<aside>Each tile is a synthetic task. Read left to right from the original through three repeats. 1 = solved, 0 = failed. <b>Gold means four equal outcomes.</b> Dashed tiles have mixed repeats.</aside>
+<div id="grid" aria-label="Synthetic tasks"></div>
+<div id="detail" aria-live="polite"></div>
+<div id="fixed"></div>
+</section>
+<footer>AutoformBench v1 · Tables 9 and 10<span>Hypothetical examples only</span></footer>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const model = byId("model"), slider = byId("count"), grid = byId("grid");
+// Sol permits three histograms. Pick one with the published run totals.
+const models = [
+  {p:36, f:33, h:38, lo:2,  mixed:["101","100","001"], runs:[38,36,38]},
+  {p:42, f:27, h:43, lo:13, mixed:["110","010","001"], runs:[43,44,43]}
+];
+let selected = 0;
+function describe(i) {
+  grid.children[selected].setAttribute("aria-pressed","false");
+  selected = i;
+  const tile = grid.children[i], s = tile.textContent;
+  tile.setAttribute("aria-pressed","true");
+  const words = [...s].map(c => c==="1" ? "solved" : "failed");
+  byId("detail").textContent = "Task " + (i+1) + " · Original " + words[0] + ". Repeats " +
+    words.slice(1).join(", ") + ". " + (tile.classList.contains("good") ? "All four agree." : "The four outcomes differ.");
+}
+for (let i=0; i<72; ++i) {
+  const tile = document.createElement("button");
+  tile.addEventListener("click", () => describe(i));
+  grid.append(tile);
+}
+function draw() {
+  const {p,f,h,mixed,runs} = models[model.selectedIndex], k = Number(slider.value);
+  // Construct the split of original successes in the three groups.
+  const a = Math.max(k-f, Math.ceil((h+k-f-mixed.length)/2)), b = f+a-k, c = h-a-b;
+  const patterns = [...Array(p).fill("111"), ...Array(f).fill("000"), ...mixed];
+  let same=0, totals=[0,0,0,0];
+  patterns.forEach((pattern,i) => {
+    const original = i<p ? i<a : i<p+f ? i-p<b : i-p-f<c;
+    const s = Number(original) + pattern;
+    const tile = grid.children[i], stable = s==="0000" || s==="1111";
+    tile.textContent=s;
+    tile.className = "tile" + (stable ? " good" : i>=p+f ? " mixed" : "");
+    tile.setAttribute("aria-label","Task "+(i+1)+", "+s.split("").join(", "));
+    tile.setAttribute("aria-pressed","false");
+    same += Number(stable);
+    [...s].forEach((v,j) => totals[j] += Number(v));
+  });
+  if (same!==k || String(totals)!==String([h,...runs])) throw Error("Inconsistent history");
+  byId("result").textContent = same+" / 72";
+  byId("fixed").textContent = "Original solves "+h+" · Repeat solves "+runs.join(", ")+
+    " · Solved at least once in repeats "+(72-f)+" · Repeat agreement "+(p+f)+"/72";
+  describe(selected);
+}
+function jump(max) {
+  slider.min = models[model.selectedIndex].lo;
+  slider.value = max ? 69 : slider.min;
+  draw();
+}
+byId("low").onclick=()=>jump(false);
+byId("high").onclick=()=>jump(true);
+slider.oninput=draw;
+model.onchange=()=>jump(false);
+draw();
+</script></main></body></html>

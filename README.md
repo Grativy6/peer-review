@@ -1,6 +1,18 @@
 # Peer review
 
+**Chris Pang** · [Grativy6](https://github.com/Grativy6)
+
 Technical reviews of public preprints. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
+
+## 02 · The fourth run
+
+**20 December 2026** · Charles Arnal et al., *AutoformBench* (v1).
+
+[**Read the review**](autoformbench/README.md) · [Lean proof](autoformbench/FourthRun.lean) · [Reproduce](autoformbench/README.md#reproduce) · [Download the offline explorer](https://github.com/Grativy6/peer-review/raw/refs/heads/main/autoformbench/explore.html)
+
+Two models each agreed with themselves on **69 of 72** problems across three repeats. How many of those results also match the original run? Under the published table counts, every integer from **2 to 69** works for Gemini 3.7 Flash and every integer from **13 to 69** works for GPT-5.6 Sol. The review proves the ranges and identifies the extra counts that would settle the question.
+
+[![Two synthetic histories with identical repeat counts.](autoformbench/fourth-run.svg)](autoformbench/README.md)
 
 ## 01 · Which observers see the ring?
 
