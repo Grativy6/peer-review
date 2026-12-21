@@ -2,7 +2,17 @@
 
 **Chris Pang** · [Grativy6](https://github.com/Grativy6)
 
-Technical reviews of public preprints. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
+Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
+
+## 03 · One Edge, One Bit
+
+**21 December 2026** · *Written on the Wall II*, conjecture 392f, as recorded in Google DeepMind’s *Formal Conjectures*.
+
+[**Read the review**](one-edge-one-bit/README.md) · [Lean theorems](one-edge-one-bit/OneEdge/Cost.lean) · [Reproduce](one-edge-one-bit/README.md#reproduce) · [Download the offline explorer](https://github.com/Grativy6/peer-review/raw/refs/heads/main/one-edge-one-bit/explore.html)
+
+Delete one edge. The same **87 vertices** remain optimal, but the proposed upper bound falls from **162 to 86**. Some vertices change classification while every distance they measure stays the same. How much extra information lets every vertex decide its own status? With full neighbor lists through radius two, **one shared bit** suffices. At radius one the worst-case cost grows linearly with the graph.
+
+[![Three observers with identical readings across eight graphs require eight different shared messages.](one-edge-one-bit/branches.svg)](one-edge-one-bit/README.md#the-price-of-one-less-step)
 
 ## 02 · The fourth run
 

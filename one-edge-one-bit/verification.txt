@@ -1,0 +1,99 @@
+Review 03, verification on 21 December 2026
+
+From this directory with the pinned dependencies on LEAN_PATH
+$ bash check.sh
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Checking OneEdge.Graph
+Checking OneEdge.Geometry
+Checking OneEdge.Counts
+Checking OneEdge.Domination
+Checking OneEdge.Matching
+Checking OneEdge.Neighborhood
+Checking OneEdge.Closed
+Checking OneEdge.Induced
+Checking OneEdge.Result
+Checking OneEdge.Flips
+Checking OneEdge.Bridge
+Checking OneEdge.Rows
+Checking OneEdge.Spine
+Checking OneEdge.Observers
+Checking OneEdge.Broadcast
+Checking OneEdge.Branches
+Checking OneEdge.Hidden
+Checking OneEdge.Cost
+Axiom checks passed. Replaying the proof modules.
+replaying OneEdge.Graph
+replaying OneEdge.Geometry
+replaying OneEdge.Counts
+replaying OneEdge.Domination
+replaying OneEdge.Matching
+replaying OneEdge.Neighborhood
+replaying OneEdge.Closed
+replaying OneEdge.Induced
+replaying OneEdge.Result
+replaying OneEdge.Flips
+replaying OneEdge.Bridge
+replaying OneEdge.Rows
+replaying OneEdge.Spine
+replaying OneEdge.Observers
+replaying OneEdge.Broadcast
+replaying OneEdge.Branches
+replaying OneEdge.Hidden
+replaying OneEdge.Cost
+
+$ python3 --version
+$ python3 -B test_bits.py
+$ python3 -B observations.py
+$ python3 -B check.py {1..12} 24 50
+Python 3.12.16
+Radius two: 8,054 connected labeled graphs. {3: 4, 4: 38, 5: 472, 6: 7540}
+Radius one: 10,230 graphs. Every answer vector occurred for each k and padding.
+r= 5   n=163   changed X with same distance row= 5
+  vertex     last identical radius    vertices in radius
+  7R                    12                    115
+  7T                    12                    115
+  7L                    12                    115
+  7M                    12                    115
+  s7                     8                    115
+r= 6   n=193   changed X with same distance row=10
+  vertex     last identical radius    vertices in radius
+  8R                    13                    135
+  8T                    13                    135
+  8L                    13                    135
+  8M                    13                    135
+  s8                     9                    135
+  9R                    13                    136
+  9T                    13                    136
+  9L                    13                    136
+  9M                    13                    136
+  s9                     9                    136
+r= 7   n=223   changed X with same distance row= 5
+r= 8   n=253   changed X with same distance row=10
+r= 9   n=283   changed X with same distance row= 5
+r=10   n=313   changed X with same distance row=10
+r=11   n=343   changed X with same distance row= 5
+r=12   n=373   changed X with same distance row=10
+r=13   n=403   changed X with same distance row= 5
+r=14   n=433   changed X with same distance row=10
+r=15   n=463   changed X with same distance row= 5
+r=16   n=493   changed X with same distance row=10
+r=17   n=523   changed X with same distance row= 5
+r=18   n=553   changed X with same distance row=10
+r=19   n=583   changed X with same distance row= 5
+r=20   n=613   changed X with same distance row=10
+1099 small graphs agree with brute force. Block: 101/512 pass, minimum 5.
+  r     n  gamma    mu  muB  closed  open   gap
+  1    43     23    21    3      42    26    -3
+  2    73     39    36    3      72    41    -2
+  3   103     55    51    3     102    56    -1
+  4   133     71    66    3     132    71    +0
+  5   163     87    81    3     162    86    +1
+  6   193    103    96    3     192   101    +2
+  7   223    119   111    3     222   116    +3
+  8   253    135   126    3     252   131    +4
+  9   283    151   141    3     282   146    +5
+ 10   313    167   156    3     312   161    +6
+ 11   343    183   171    3     342   176    +7
+ 12   373    199   186    3     372   191    +8
+ 24   733    391   366    3     732   371   +20
+ 50  1513    807   756    3    1512   761   +46

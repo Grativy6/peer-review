@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Edge, One Bit · Review 03</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f3ec;--ink:#132f32;--muted:#526568;--rule:#cccfbf;--copper:#a64021;--sea:#016e62;--gold:#ffd37b;--red:#ff8b71}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1160px;padding:24px 36px;margin:auto}
+header,footer,.row,.status,.tools,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{color:var(--muted);font-size:13px;padding:10px 0}
+header{border-bottom:1px solid var(--rule)}.tag{font:bold 12px/1.3 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+h1,h2,summary{font-family:Georgia,serif;font-weight:400;margin:0;letter-spacing:-.035em}
+h1{font-size:clamp(35px,4.8vw,62px);line-height:1.08;margin:25px 0 8px}
+h2{font-size:27px}p{margin:.5em 0 .9em}.lede{font-size:17px;color:var(--muted);margin-bottom:26px}
+section{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(326px,1fr);gap:32px;align-items:start}
+figure{margin:0;background:#112b30;border-radius:18px;color:#f8f4e7;padding:15px;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.tools{justify-content:center;gap:5px;flex-wrap:wrap}
+button{border:0;cursor:pointer;font:600 14px/1.3 system-ui;padding:10px 14px;border-radius:9px;color:inherit;background:none}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #dd8626;outline-offset:3px}
+.tools button{font-size:13px;padding:8px 10px;color:#c5dad6}
+.tools button[aria-pressed=true]{background:#305056;color:white}
+.tools button:hover{box-shadow:inset 0 0 0 1px #759597}
+svg{width:100%;height:auto;max-height:560px;display:block;touch-action:manipulation}
+svg text{fill:#fcf5e7;text-anchor:middle;pointer-events:none}svg .little{font:600 13px ui-monospace,monospace;letter-spacing:1.5px;fill:#c1dad8}svg .metric{font:72px Georgia,serif}svg .unit{font:17px system-ui}
+figcaption{font-size:13px;min-height:43px;text-align:center;padding:0 6px;color:#d7e1df}
+#edge{color:#fffdfa;background:var(--copper);font-size:16px;padding:14px;width:100%;margin-bottom:13px}
+#edge:hover{filter:brightness(1.12)}
+#edge.cut{background:var(--sea)}
+.card{border-top:1px solid var(--rule);padding:14px 0}
+#expl{font-size:15px;min-height:60px}
+input{width:100%;accent-color:var(--sea);cursor:pointer;margin:12px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 7px;text-align:right;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left;padding-left:0}thead{color:var(--muted);font-size:12px}
+tbody tr:nth-child(3){color:var(--copper);font-weight:600}tbody tr:last-child{font-weight:700}
+#panel[data-cut="false"] tr>:nth-child(2),#panel[data-cut="true"] tr>:nth-child(3){background:#e7e5d9;font-weight:700}
+#verdict{font:26px Georgia,serif;letter-spacing:-.02em;margin:13px 0 0;color:var(--sea)}
+#verdict.fail{color:var(--copper)}
+small{font-size:13px;color:var(--muted)}code{font-family:ui-monospace,monospace}
+details{margin:21px 0 13px;padding:14px 0;border-block:1px solid var(--rule)}
+summary{cursor:pointer;font-size:24px}details p{max-width:82ch}a{color:var(--sea)}
+footer{align-items:start;flex-wrap:wrap}
+@media(max-width:790px){main{padding:14px 16px}section{grid-template-columns:1fr;gap:16px}header{font-size:11px}.tag{font-size:10px}figure{padding:10px}.tools button{font-size:12px;padding:7px}figcaption{font-size:12px}#expl{min-height:0}h1{margin-top:18px}.lede{font-size:15px;margin-bottom:16px}}
+
+#bits{padding-top:14px;margin-bottom:16px}
+#bits h2{font-size:clamp(28px,4vw,46px)}
+#smallnet{margin:12px 0}
+#smallnet svg{width:100%;max-height:390px}
+#switches{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding-bottom:12px}
+#switches button{background:#e3e7dc;color:var(--ink);border:1px solid #b2c7bc;min-width:126px}
+#switches [aria-pressed=true]{background:#9f3e22;color:white;border-color:#9f3e22}
+#bits .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+#bits .grid>div{border-top:1px solid var(--rule);padding-top:11px}
+#bits h3{font: normal 25px Georgia,serif;margin:7px 0}
+#pattern{font: bold 23px ui-monospace,monospace;letter-spacing:5px;color:var(--sea)}
+#smallnet svg text{pointer-events:none}
+#smallnet svg>g>text{text-anchor:start}
+#smallnet svg>g>g>text{text-anchor:middle}
+@media(max-width:700px){#bits .grid{grid-template-columns:1fr;gap:8px}
+#smallnet svg{width:100%;height:auto}#smallnet svg>g>g>text{font-size:30px}
+#switches{gap:6px}#switches button{font-size:12px;min-width:0;padding:10px}}
+</style>
+<main>
+<header><span class="tag">Peer review &nbsp; / &nbsp; 03</span><span>Written on the Wall II &nbsp;·&nbsp; 392f</span></header>
+<h1>One edge, the same <span id="headline">87</span> vertices.</h1>
+<p class="lede">Cut the red edge. Watch the proposed bound change. Switch to the optimal set to see what stays put. <a href="#bits">Try the one-bit question below.</a></p>
+<section>
+<figure>
+<div class="tools" aria-label="Choose the highlighted vertices">
+<button data-mode="X" aria-pressed="true">Counted in X</button><button data-mode="D" aria-pressed="false">Optimal set</button><button data-mode="B" aria-pressed="false">Matching on B</button>
+</div>
+<svg id="network" viewBox="0 0 640 640" role="img" aria-label="The graph with the switchable edge at the top"></svg>
+<figcaption id="legend"></figcaption>
+</figure>
+<aside id="panel" data-cut="false">
+<button id="edge">Cut the red edge</button>
+<div class="row"><label for="r" class="tag">Family size &nbsp; r = <span id="rv">5</span></label><small id="order"></small></div>
+<input id="r" type="range" min="1" max="12" value="5" step="1">
+<div class="card" aria-live="polite"><h2 id="status"></h2><p id="expl"></p>
+<table><thead><tr><th>Quantity</th><th>Closed</th><th>Cut</th></tr></thead><tbody id="counts"></tbody></table>
+<p id="verdict"></p></div>
+<small>A 2-dominating set marks enough vertices that each unmarked vertex has at least two marked neighbours. The conjecture adds the first three rows to bound the minimum size of such a set.</small>
+</aside></section>
+<details><summary>Why one edge can change the count</summary>
+<p>Let A contain all vertices of minimum degree. N(A) is the union of their open neighbourhoods. X counts vertices with exactly one neighbour in N(A). In the closed graph every degree-two vertex belongs to A. Cutting one edge leaves a single vertex of degree one. It takes over A, and only two vertices qualify for X.</p>
+<p>B is the union of the open neighbourhoods of the degree-two vertices, regardless of the minimum. A matching is a collection of edges with no shared endpoint. On B the maximum matching changes location but keeps its size. The full graph also has a common maximum matching.</p>
+<p>Each of the 3r + 1 outer blocks needs five marks, even if we excuse the vertex that joins it to the inner path. The three spacers and first site need two more between them. Every remaining triple of sites needs one. The teal set reaches that minimum on both graphs.</p>
+<p>The display rebuilds the adjacency lists, counts X and checks the witnesses at every size. The minima and maxima follow from the proof. For r ≥ 5 the shortfall after cutting is exactly r − 4. This is an extension of known counterexamples using their nine-vertex block.</p>
+</details>
+<div id="bits">
+<div class="tag">One Edge, One Bit &nbsp; / &nbsp; The shared message</div>
+<h2>What can one bit tell everyone?</h2>
+<p>Here is a different graph. Each observer A, B or C knows its distance to every vertex. It also sees full neighbor lists within a given radius. The task is to decide whether it belongs to X.</p>
+<p>Join or separate the two tips above any observer. A solid orange line is an edge. A dotted gap means the edge is absent. The two ends of the horizontal path stay leaves in every configuration.</p>
+<div id="smallnet"><svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" role="img" aria-labelledby="t desc">
+<title id="t">Three observers, eight possible answers</title>
+<desc id="desc">A seven-vertex path carries three branches. Joining each pair of tips independently removes the corresponding observer from X without changing any of the three distance rows or radius-one neighbor lists. The middle tips are joined.</desc>
+<rect width="1000" height="410" rx="20" fill="#102f34"/>
+<g font-family="Arial, sans-serif" fill="#fff9ec">
+<text x="42" y="43" font-size="15" letter-spacing="2.3" font-weight="bold" fill="#91dcd0">RADIUS ONE</text>
+<text x="42" y="85" font-family="Georgia, serif" font-size="34">Same readings. Eight possible answer vectors.</text>
+<g stroke="#a2c4c5" stroke-width="3.5" fill="none"><path d="M60 316H940"/>
+<path d="M250 316V199L191 141M250 199L309 141"/>
+<path d="M500 316V199L441 141M500 199L559 141"/>
+<path d="M750 316V199L691 141M750 199L809 141"/></g>
+<circle cx="60" cy="316" r="8" fill="#f6f2e6"/>
+<circle cx="142" cy="316" r="8" fill="#f6f2e6"/>
+<circle cx="250" cy="316" r="8" fill="#f6f2e6"/>
+<circle cx="500" cy="316" r="8" fill="#f6f2e6"/>
+<circle cx="750" cy="316" r="8" fill="#f6f2e6"/>
+<circle cx="858" cy="316" r="8" fill="#f6f2e6"/>
+<circle cx="940" cy="316" r="8" fill="#f6f2e6"/>
+<g transform="translate(250,0)" text-anchor="middle">
+<line x1="-59" x2="59" y1="141" y2="141" stroke="#77969a" stroke-width="3" stroke-dasharray="5 8"/>
+<circle cx="-59" cy="141" r="10" fill="#f9cc75"/><circle cx="59" cy="141" r="10" fill="#f9cc75"/>
+<circle cy="199" r="8" fill="#f6f2e6"/>
+<circle cy="253" r="25" stroke="#79e3c8" stroke-width="3" fill="#102f34"/>
+<text y="261" font-size="23" font-weight="bold">A</text>
+<text y="378" font-size="21" font-weight="bold" fill="#f9cc75">IN X</text></g>
+<g transform="translate(500,0)" text-anchor="middle">
+<line x1="-59" x2="59" y1="141" y2="141" stroke="#ff967c" stroke-width="6" />
+<circle cx="-59" cy="141" r="10" fill="#f6f2e6"/><circle cx="59" cy="141" r="10" fill="#f6f2e6"/>
+<circle cy="199" r="8" fill="#f6f2e6"/>
+<circle cy="253" r="25" stroke="#79e3c8" stroke-width="3" fill="#102f34"/>
+<text y="261" font-size="23" font-weight="bold">B</text>
+<text y="378" font-size="21" font-weight="bold" fill="#ffad97">OUT OF X</text></g>
+<g transform="translate(750,0)" text-anchor="middle">
+<line x1="-59" x2="59" y1="141" y2="141" stroke="#77969a" stroke-width="3" stroke-dasharray="5 8"/>
+<circle cx="-59" cy="141" r="10" fill="#f9cc75"/><circle cx="59" cy="141" r="10" fill="#f9cc75"/>
+<circle cy="199" r="8" fill="#f6f2e6"/>
+<circle cy="253" r="25" stroke="#79e3c8" stroke-width="3" fill="#102f34"/>
+<text y="261" font-size="23" font-weight="bold">C</text>
+<text y="378" font-size="21" font-weight="bold" fill="#f9cc75">IN X</text></g>
+</g></svg></div>
+<div id="switches" aria-label="Change the three branches"><button>Toggle A</button><button>Toggle B</button><button>Toggle C</button></div>
+<div aria-live="polite"><div class="row"><span class="tag">Membership in X &nbsp; A B C</span><strong id="pattern"></strong></div>
+<div class="grid">
+<div><span class="tag">Radius one</span><h3 id="unchanged"></h3>
+<p>The changed lists belong to the tips, two steps away. Each observer keeps the same distance row and radius-one lists across all eight configurations. The three answers together require eight different messages, or at least three bits.</p></div>
+<div><span class="tag">Radius two</span><h3 id="sent"></h3>
+<p id="decoded"></p>
+<p>For any connected graph on at least three vertices with maximum degree at most three, broadcast whether a leaf exists. If yes, look for degree-one vertices. Otherwise look for degree-two vertices. An observer belongs to X exactly when one of its neighbors touches a vertex of the chosen degree.</p>
+</div></div></div>
+<small>These eight graphs all have leaves. They demonstrate the radius-one lower bound. The larger one-edge family above explains why zero shared bits cannot work across all graphs at any fixed radius.</small>
+</div><footer><span>Christopher D. Pang with Hearthline &nbsp;·&nbsp; Review 03</span><span><a href="https://github.com/google-deepmind/formal-conjectures/blob/280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6/FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean#L35-L77">Formal statement</a> &nbsp;·&nbsp; <a href="https://github.com/google-deepmind/formal-conjectures/pull/10388">Prior construction</a></span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let cut=false,mode='X';
+function build(r,opened){
+ const m=3*r+1, N=m+3,step=2*Math.PI/N,P=new Map(),adj=new Map(),E=[],D=new Set(['z1','z3']);
+ const size=Math.min(1.15,16/m),nodeR=Math.min(5.4,4.8*size+.45);
+ function place(id,i,x,y){
+  const a=(i+.5)*step, dx=x*size;
+  P.set(id,[320+Math.sin(a)*y+Math.cos(a)*dx,320-Math.cos(a)*y+Math.sin(a)*dx]);
+  adj.set(id,new Set());
+ }
+ function link(u,v,sw=false){adj.get(u).add(v);adj.get(v).add(u);E.push([u,v,sw])}
+ let spine=['z3','z2','z1'];
+ for(let i=1;i<=m;i++)spine.push('s'+i);
+ spine.forEach((v,i)=>place(v,i,0,175));
+ for(let i=1;i<N;i++)link(spine[i-1],spine[i]);
+ if(!opened)link('z3','s'+m,true);
+ for(let i=1;i<=m;i++){
+  if(i%3===0)D.add('s'+i);
+  for(const [v,x,y] of [['h',0,201],['x',-13,224],['y',13,224],['a',-22,248],['b',22,248],['L',-32,273],['R',32,273],['M',-17,300],['T',17,300]])place(i+v,i+2,x,y);
+  for(let u of 'aLM')for(let v of 'bRT')if(u+v!=='ab')link(i+u,i+v);
+  for(let pair of ['ax','xh','hy','yb'])link(i+pair[0],i+pair[1]);
+  link('s'+i,i+'h');
+  for(const v of 'abhLM')D.add(i+v);
+ }
+ const vertices=[...P.keys()],nb=v=>adj.get(v),deg=v=>nb(v).size;
+ const delta=Math.min(...vertices.map(deg));
+ const union=k=>new Set(vertices.filter(v=>deg(v)===k).flatMap(v=>[...nb(v)]));
+ const A=union(delta),B=union(2),num=(v,S)=>[...nb(v)].filter(w=>S.has(w)).length;
+ const X=new Set(vertices.filter(v=>num(v,A)===1));
+ const J=opened?[['1h','s1'],['z1','z2'],['s'+(m-1),(m-1)+'h']]:[['1h','s1'],['z1','z2'],['s'+m,m+'h']];
+ const mu=Math.floor(P.size/2),rhs=mu+J.length+X.size;
+ if(vertices.some(v=>!D.has(v)&&num(v,D)<2)||D.size!==5*m+r+2||new Set(J.flat()).size!==6||
+    J.some(([v,w])=>!B.has(v)||!B.has(w)||!nb(v).has(w))||X.size!==(opened?2:5*m-2))throw Error('Witness check failed');
+ return {N,P,E,X,B,D,J,mu,rhs,delta,nodeR,m};
+}
+function show(){
+ const r=Number($('r').value),closed=build(r,false),opened=build(r,true),g=cut?opened:closed;
+ const {m,N,P,E,X,B,D,J,mu,rhs,delta,nodeR}=g;
+ $('panel').dataset.cut=String(cut);$('rv').textContent=r;$('order').textContent=P.size+' vertices';$('headline').textContent=D.size;
+ $('edge').textContent=cut?'Restore the red edge':'Cut the red edge';$('edge').classList.toggle('cut',cut);
+ $('status').textContent=cut?'One leaf takes over.':'A tie for minimum degree.';
+ $('expl').textContent=cut?'Only the new leaf has degree one. Just two vertices now count toward X.':'All '+(2*m+3)+' degree-two vertices share the minimum. The neighbourhood rule puts '+X.size+' vertices in X.';
+ const rows=[['Matching, whole graph',mu,mu],['Matching on B',3,3],['Vertices in X',closed.X.size,opened.X.size],['Proposed bound',closed.rhs,opened.rhs],['Minimum required',D.size,D.size]];
+ $('counts').innerHTML=rows.map(([k,a,b])=>'<tr><td>'+k+'</td><td>'+a+'</td><td>'+b+'</td></tr>').join('');
+ let bad=D.size>rhs;
+ $('verdict').classList.toggle('fail',bad);
+ $('verdict').textContent=D.size+(bad?' > ':' ≤ ')+rhs+'  ·  '+(bad?'Bound misses by '+(D.size-rhs):D.size===rhs?'Exact fit':'Bound holds');
+ document.querySelectorAll('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.mode===mode)));
+ let selected=g[mode],tint=mode==='X'?'#ffcf73':mode==='D'?'#78e5c6':'#a9c9ff';
+ const fmt=x=>x.toFixed(2);
+ const line=(u,v,color,w,dash='')=>'<line x1="'+fmt(P.get(u)[0])+'" y1="'+fmt(P.get(u)[1])+'" x2="'+fmt(P.get(v)[0])+'" y2="'+fmt(P.get(v)[1])+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+ let s='';
+ for(const [u,v,sw] of E)if(!sw)s+=line(u,v,mode==='B'&&B.has(u)&&B.has(v)?'#90acc6':'#648386',mode==='B'&&B.has(u)&&B.has(v)?2.6:1.45);
+ if(mode==='B')J.forEach(([u,v])=>s+=line(u,v,'#ffe398',6));
+ s+=line('z3','s'+m,'#ff8b71',cut?2.8:6,cut?'4 5':'');
+ for(const [v,[x,y]] of P){
+  let active=selected.has(v);
+  s+='<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(active?nodeR:nodeR*.87)+'" fill="'+(active?tint:'#112b30')+'" stroke="'+(active?tint:'#8aa7a8')+'" stroke-width="1.35"><title>'+v+(active?' · selected':'')+'</title></circle>';
+ }
+ const badge=(y,style,value)=>'<text x="320" y="'+y+'" class="'+style+'">'+value+'</text>';
+ s+=badge(267,'little',cut?'EDGE REMOVED':'EDGE IN PLACE')+badge(342,'metric',mode==='B'?J.length:selected.size)+badge(377,'unit',mode==='X'?'vertices in X':mode==='D'?'marked vertices':'disjoint edges');
+ const ends=[P.get('z3'),P.get('s'+m)];
+ s+='<rect id="toggleLine" x="'+(ends[0][0]-Math.abs(ends[1][0]-ends[0][0])-6)+'" y="'+(ends[0][1]-16)+'" width="'+(Math.abs(ends[1][0]-ends[0][0])+12)+'" height="32" fill="transparent" style="cursor:pointer"><title>Toggle the switch edge</title></rect>';
+ $('network').innerHTML=s;
+ $('toggleLine').onclick=()=>$('edge').click();
+ $('network').setAttribute('aria-label',(cut?'Cut':'Closed')+' graph, '+P.size+' vertices. '+(mode==='B'?'Matching of three edges.':selected.size+' highlighted vertices.'));
+ $('legend').textContent=({X:'Gold marks vertices counted in X. Tap the red line at the top to toggle the edge.',D:'Teal marks the same optimal 2-dominating set in both graphs.',B:'Blue marks B. Three gold edges form a maximum matching on B.'})[mode];
+}
+$('r').oninput=show;$('edge').onclick=()=>{cut=!cut;show()};
+document.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>{mode=el.dataset.mode;show()});show();
+
+// The second example uses its own adjacency lists and breadth-first search.
+const state=[false,true,false], observers=[7,11,15];
+function examine(bits){
+ const g=Array.from({length:19},()=>[]);
+ function link(u,v){g[u].push(v);g[v].push(u)}
+ for(let j=0;j<6;j++)link(j,j+1);
+ observers.forEach((v,i)=>{
+   link(i+2,v);link(v,v+1);link(v+1,v+2);link(v+1,v+3);
+   if(bits[i])link(v+2,v+3)
+ });
+ const deg=v=>g[v].length,delta=Math.min(...g.map(n=>n.length));
+ const counted=(v,k)=>g[v].filter(w=>g[w].some(u=>deg(u)===k)).length===1;
+ const flag=delta===1;
+ const records=observers.map(o=>{
+   const row=Array(g.length).fill(-1),q=[o];row[o]=0;
+   for(const v of q)for(const u of g[v])if(row[u]<0){row[u]=row[v]+1;q.push(u)}
+   return JSON.stringify([row,g.map((a,v)=>row[v]<=1?a:[])])
+ });
+ const result=observers.map(v=>+counted(v,delta)).join('');
+ const decoded=observers.map(v=>+counted(v,flag?1:2)).join('');
+ return {records,flag,result,decoded}
+}
+const ref=examine([false,false,false]);
+const buttons=[...document.querySelectorAll('#switches button')];
+const drawings=[...document.querySelectorAll('#smallnet svg>g>g[transform]')];
+function redraw(){
+ const {records,flag,result,decoded}=examine(state);
+ const equal=records.filter((record,i)=>record===ref.records[i]).length;
+ if(equal!==3||decoded!==result)throw Error('Observer comparison failed');
+ $('pattern').textContent=result;
+ $('unchanged').textContent=equal+' of 3 readings unchanged';
+ $('sent').textContent='Does a leaf exist? '+(flag?'Yes.':'No.');
+ $('decoded').textContent='The same bit goes to everyone. With the tip lists visible, the decoded answers are '+decoded+' (1 means in X).';
+ drawings.forEach((g,i)=>{
+   const joined=state[i],edge=g.querySelector('line');
+   edge.setAttribute('stroke',joined?'#ff967c':'#77969a');
+   edge.setAttribute('stroke-width',joined?6:3);
+   edge.setAttribute('stroke-dasharray',joined?'none':'5 8');
+   [...g.querySelectorAll('circle')].slice(0,2).forEach(x=>x.setAttribute('fill',joined?'#f6f2e6':'#f9cc75'));
+   const label=g.querySelectorAll('text')[1];
+   label.textContent=result[i]==='1'?'IN X':'OUT OF X';
+   label.style.fill=joined?'#ffad97':'#f9cc75';
+   buttons[i].textContent=(joined?'Separate ':'Join ')+'ABC'[i]+' tips';
+   buttons[i].setAttribute('aria-pressed',String(joined));
+ });
+ $('desc').textContent='The three switches give X membership '+result+' for observers A, B and C. All three radius-one readings stay constant.';
+}
+buttons.forEach((b,i)=>b.onclick=()=>{state[i]=!state[i];redraw()});
+redraw();
+</script></html>

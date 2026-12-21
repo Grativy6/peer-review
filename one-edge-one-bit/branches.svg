@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" role="img" aria-labelledby="t desc">
+<title id="t">Three observers, eight possible answers</title>
+<desc id="desc">A seven-vertex path carries three branches. Joining each pair of tips independently removes the corresponding observer from X without changing any of the three distance rows or radius-one neighbor lists. The middle tips are joined.</desc>
+<rect width="1000" height="410" rx="20" fill="#102f34"/>
+<g font-family="Arial, sans-serif" fill="#fff9ec">
+<text x="42" y="43" font-size="15" letter-spacing="2.3" font-weight="bold" fill="#91dcd0">RADIUS ONE</text>
+<text x="42" y="85" font-family="Georgia, serif" font-size="34">Same readings. Eight possible answer vectors.</text>
+<g stroke="#a2c4c5" stroke-width="3.5" fill="none"><path d="M60 316H940"/>
+<path d="M250 316V199L191 141M250 199L309 141"/>
+<path d="M500 316V199L441 141M500 199L559 141"/>
+<path d="M750 316V199L691 141M750 199L809 141"/></g>
+<circle cx="60" cy="316" r="8" fill="#f6f2e6"/>
+<circle cx="142" cy="316" r="8" fill="#f6f2e6"/>
+<circle cx="250" cy="316" r="8" fill="#f6f2e6"/>
+<circle cx="500" cy="316" r="8" fill="#f6f2e6"/>
+<circle cx="750" cy="316" r="8" fill="#f6f2e6"/>
+<circle cx="858" cy="316" r="8" fill="#f6f2e6"/>
+<circle cx="940" cy="316" r="8" fill="#f6f2e6"/>
+<g transform="translate(250,0)" text-anchor="middle">
+<line x1="-59" x2="59" y1="141" y2="141" stroke="#77969a" stroke-width="3" stroke-dasharray="5 8"/>
+<circle cx="-59" cy="141" r="10" fill="#f9cc75"/><circle cx="59" cy="141" r="10" fill="#f9cc75"/>
+<circle cy="199" r="8" fill="#f6f2e6"/>
+<circle cy="253" r="25" stroke="#79e3c8" stroke-width="3" fill="#102f34"/>
+<text y="261" font-size="23" font-weight="bold">A</text>
+<text y="378" font-size="21" font-weight="bold" fill="#f9cc75">IN X</text></g>
+<g transform="translate(500,0)" text-anchor="middle">
+<line x1="-59" x2="59" y1="141" y2="141" stroke="#ff967c" stroke-width="6" />
+<circle cx="-59" cy="141" r="10" fill="#f6f2e6"/><circle cx="59" cy="141" r="10" fill="#f6f2e6"/>
+<circle cy="199" r="8" fill="#f6f2e6"/>
+<circle cy="253" r="25" stroke="#79e3c8" stroke-width="3" fill="#102f34"/>
+<text y="261" font-size="23" font-weight="bold">B</text>
+<text y="378" font-size="21" font-weight="bold" fill="#ffad97">OUT OF X</text></g>
+<g transform="translate(750,0)" text-anchor="middle">
+<line x1="-59" x2="59" y1="141" y2="141" stroke="#77969a" stroke-width="3" stroke-dasharray="5 8"/>
+<circle cx="-59" cy="141" r="10" fill="#f9cc75"/><circle cx="59" cy="141" r="10" fill="#f9cc75"/>
+<circle cy="199" r="8" fill="#f6f2e6"/>
+<circle cy="253" r="25" stroke="#79e3c8" stroke-width="3" fill="#102f34"/>
+<text y="261" font-size="23" font-weight="bold">C</text>
+<text y="378" font-size="21" font-weight="bold" fill="#f9cc75">IN X</text></g>
+</g></svg>
