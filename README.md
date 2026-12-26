@@ -4,6 +4,14 @@
 
 Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
 
+## 05 · The last link
+
+**26 December 2026** · Terence Tao, *A motivated explanation of the negative solution to the invariant subspace problem*, v2, remark after (14.1).
+
+[**Read the review**](last-link/README.md) · [Lean proof](last-link/LastLink.lean) · [Exact replay](last-link/check.py) · [Download the offline explorer](https://github.com/Grativy6/peer-review/raw/refs/heads/main/last-link/explore.html)
+
+Change one weight after the destination. Every raw polynomial reading for the chosen vectors stays the same, yet the best admissible reading falls from **1 to ½**. A five-dimensional example proves the conclusion of a side remark whose normalized comparison is unchanged by rescaling. The main theorem is outside this review.
+
 ## 04 · What survives a coordinate rotation?
 
 **26 December 2026** · Donald E. Knuth, *Claude’s Cycles*, 14 April revision, page 4.
