@@ -4,6 +4,14 @@
 
 Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
 
+## 06 · Four tours out of 16,777,216
+
+**26 December 2026** · Pablo Blanco and Doron Zeilberger, *Counting (and Randomly Generating) Hamiltonian Cycles in Rectangular Grids*, §§9–10.
+
+[**Read the review**](four-tours/README.md) · [Proofs](four-tours/PROOFS.md) · [Reproduce](four-tours/VERIFY.md) · [Download the offline explorer](https://github.com/Grativy6/peer-review/raw/refs/heads/main/four-tours/explore.html)
+
+Four carefully weighted tours match all four theoretical statistics on the 3 × 50 grid. How many different tours could two printed sample summaries represent? With the stated rounding convention, **every answer from 7 to 400** works. The ideal sampling rule passes the three-row check. The actual draws remain unknown.
+
 ## 05 · The last link
 
 **26 December 2026** · Terence Tao, *A motivated explanation of the negative solution to the invariant subspace problem*, v2, remark after (14.1).

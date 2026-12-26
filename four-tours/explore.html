@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Four tours out of 16,777,216</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fbfaf4,#101c20);--text:light-dark(#152b32,#edf5f3);--quiet:light-dark(#465e66,#acc5c7);--line:light-dark(#d1dbd7,#344d51);--jade:light-dark(#00685f,#76e4ce);--peach:light-dark(#a3450a,#ffb788);--wash:light-dark(#e5f1eb,#193739);--cream:light-dark(#fff,#14292b)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:60rem;margin:auto;padding:clamp(15px,4vw,40px)}
+header,.row,.tabs,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer,.quiet{color:var(--quiet);font-size:.87rem}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+h1{font:normal clamp(2rem,5.6vw,3.4rem)/1.04 Georgia,serif;letter-spacing:-.035em;margin:22px 0 10px}
+h2{font-size:1.07rem;margin:0}
+p{margin:8px 0;max-width:78ch}
+button,input{color:inherit;font:inherit;accent-color:var(--jade);min-height:44px}
+button{padding:7px 13px;border:1px solid var(--line);background:var(--cream);border-radius:8px}
+button:hover{border-color:var(--jade)}
+button[aria-pressed=true]{background:var(--wash);border-color:var(--jade);color:var(--jade);font-weight:650}
+button[aria-pressed=true]::before{content:'✓ '}
+.tabs{justify-content:flex-start;margin:20px 0;gap:8px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.tools span{display:block;color:var(--quiet);font-weight:400;font-size: .83rem}
+.chart{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:clamp(11px,2.4vw,22px);margin:18px 0;font-variant-numeric:tabular-nums}
+#cycle{display:block;width:100%;overflow:visible;margin:12px 0}
+.trace{stroke:var(--jade);fill:none;stroke-linecap:round;stroke-linejoin:round}
+#summary{color:var(--jade);font-size:1.1rem}
+code{font:1em ui-monospace,monospace;letter-spacing:.06em;word-break:break-word}
+code span{color:var(--peach)}
+input[type=range]{display:block;width:100%;margin:0}
+output{font-variant-numeric:tabular-nums;color:var(--jade);font-weight:650}
+.track{background:var(--line);border-radius:3px;display:flex;height:11px;overflow:hidden}
+.track span{background:var(--jade)}
+table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums;margin:9px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 5px;font-weight:400}
+th:first-child{text-align:left}
+thead th{font-weight:650}
+aside{border-left:3px solid var(--peach);padding-left:13px;margin-top:18px}
+footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media (max-width:600px){.tools{grid-template-columns:1fr 1fr}.tabs{display:grid;grid-template-columns:1fr 1fr}button{padding:6px 4px;font-size:.92rem}td,th{padding:7px 3px;font-size:.86rem}code{font-size:.9rem}.row{gap:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Peer review 06 / Sampling</span><span>3 × 50 grid · 150 vertices</span></header>
+<h1>Four tours out of 16,777,216</h1>
+<p>Each route visits every dot once and returns to its start. How many different routes can a sampler ignore while matching all four statistics?</p>
+<nav class="tabs" aria-label="Question">
+<button id="law" aria-pressed="true">Four-tour law</button>
+<button id="batch" aria-pressed="false">400 draws</button>
+</nav>
+<section id="population">
+<h2>Pick a ticket from a bag of 2,240.</h2>
+<p>Each ticket names one of four tours. Choose a group to see its route. The table below describes the whole bag.</p>
+<div id="groups" class="tools" aria-label="Ticket groups"></div>
+</section>
+<section id="experiment" hidden>
+<h2>How many tours did the two batches use?</h2>
+<p>These are constructed samples. Change the number of distinct tours across 400 draws. The two sets of moments stay fixed.</p>
+<div class="row"><label for="size">Distinct tours</label><output id="count" for="size">7 of 400</output></div>
+<input id="size" type="range" min="7" max="400" value="7">
+<div class="track" aria-hidden="true"><span id="share"></span></div>
+<div class="row" style="margin-top:12px"><label for="draw">Inspect a draw</label><output id="number" for="draw"></output></div>
+<input id="draw" type="range" min="1" max="400" value="2">
+</section>
+<section class="chart">
+<div class="row"><h2 id="which">Selected tour</h2><b id="summary"></b></div>
+<svg id="cycle" role="img" aria-label="Closed tour of the 3 by 50 grid"></svg>
+<div class="row"><code id="word"></code><span class="quiet" id="edges"></span></div>
+<p class="quiet">Read from left to right. A 1 keeps the upper edge and sends the lower route through the middle. A 0 does the reverse.</p>
+</section>
+<h2 id="tableName">What the diagnostic sees</h2>
+<table aria-label="Population or batch statistics">
+<thead><tr><th>Statistic</th><th id="h1"></th><th id="h2"></th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<aside id="lesson"></aside>
+<footer>Companion to a check of Blanco and Zeilberger, §§9–10. All alternative tours and batches here are synthetic. The article gives the exact fractions. Display values are rounded.</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const svg=el("cycle"), ns="http://www.w3.org/2000/svg";
+const tickets=[[3,8],[9,735],[13,1302],[17,195]];
+const bins=[[12,98,51],[11,9,41],[13,12,10],[10,7,4],[14,26,52],[8,29,30],[17,19,12]];
+let group=2, empirical=false, data=[], shown=0;
+const initial=k=>2**k-1;
+const next=x=>{const r=x&-x,u=x+r;return u+(((u^x)/r)>>>2)};
+const weight=x=>x.toString(2).split("1").length-1;
+function build(n){
+  const a=[],b=[];
+  let extra=n-7;
+  for(const [k,first,second] of bins){
+    const use=Math.min(extra,first+second-1);
+    let value=initial(k);
+    for(let i=0;i<first+second;i++){
+      if(i>0&&i<=use)value=next(value);
+      (i<first?a:b).push(i<=use?value:initial(k));
+    }
+    extra-=use;
+  }
+  return a.concat(b);
+}
+function stats(entries){
+  const avg=f=>entries.reduce((s,[x,n])=>s+n*f(x),0)/entries.reduce((s,v)=>s+v[1],0);
+  const mu=avg(x=>x), sd=Math.sqrt(avg(x=>(x-mu)**2));
+  return [mu,sd,avg(x=>((x-mu)/sd)**3),avg(x=>((x-mu)/sd)**4)];
+}
+function drawTour(mask){
+  shown=mask;
+  const width=svg.getBoundingClientRect().width, dx=(width-10)/49, dy=Math.max(20,1.7*dx);
+  svg.setAttribute("height",2*dy+12);
+  svg.replaceChildren();
+  const add=(type,attrs)=>{
+    const tag=document.createElementNS(ns,type);
+    for(const key in attrs)tag.setAttribute(key,attrs[key]);
+    svg.appendChild(tag);return tag;
+  };
+  const path=[];
+  const point=(x,y)=>[5+dx*x,6+dy*y];
+  function line(x,y,u,v){
+    const a=point(x,y),b=point(u,v);
+    path.push("M"+a.join(" ")+"L"+b.join(" "));
+  }
+  for(const x of [0,49]){line(x,0,x,1);line(x,1,x,2)}
+  for(let x=0;x<49;x++){
+    if(!(x%2)){line(x,0,x+1,0);line(x,2,x+1,2);continue}
+    const top=(mask>>(x>>1))&1, k=top?0:2;
+    line(x,k,x+1,k);line(x,1,x+1,1);
+    line(x,1,x,2-k);line(x+1,1,x+1,2-k);
+  }
+  add("path",{d:path.join(""),class:"trace","stroke-width":Math.min(3,dx*.26)});
+  for(let x=0;x<50;x++)for(let y=0;y<3;y++){
+    const [cx,cy]=point(x,y);add("circle",{cx,cy,r:Math.min(dx*.29,3.6),fill:"var(--text)"});
+  }
+  const code=mask.toString(2).padStart(24,"0").split("").reverse().join("");
+  el("word").textContent=code.match(/.{4}/g).join(" ");
+  el("edges").textContent="Top "+(25+weight(mask))+" · Bottom "+(49-weight(mask));
+  svg.setAttribute("aria-label","Tour with 24 choices "+code.split("").join(" "));
+}
+function showRow(){
+  const draw=+el("draw").value-1;
+  const mask=empirical?data[draw]:initial(tickets[group][0]);
+  el("number").textContent=(draw<200?"First":"Second")+" batch · "+(draw%200+1)+" of 200";
+  el("which").textContent=empirical?"Draw "+(draw+1):"Tour "+(group+1);
+  el("summary").textContent=empirical?data.filter(x=>x===mask).length+" of 400 draws":tickets[group][1].toLocaleString("en-US")+" tickets";
+  drawTour(mask);
+}
+function display(){
+  el("population").hidden=empirical;
+  el("experiment").hidden=!empirical;
+  el("law").setAttribute("aria-pressed",String(!empirical));
+  el("batch").setAttribute("aria-pressed",String(empirical));
+  [...el("groups").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===group)));
+  let A,B;
+  if(empirical){
+    data=build(+el("size").value);
+    const count=new Set(data).size;
+    el("count").textContent=count+" of 400";
+    el("share").style.width=(count/4)+"%";
+    A=stats(data.slice(0,200).map(x=>[25+weight(x),1]));
+    B=stats(data.slice(200).map(x=>[49-weight(x),1]));
+  }else{
+    A=[37,Math.sqrt(6),0,35/12];
+    B=stats(tickets.map(([x,n])=>[25+x,n]));
+  }
+  el("h1").textContent=empirical?"First 200":"Uniform";
+  el("h2").textContent=empirical?"Second 200":"4 tours";
+  el("results").innerHTML=["Mean","Std. dev.","Skewness","Kurtosis"].map((name,i)=>{
+    const fmt=x=>(Math.abs(x)<1e-10?0:x).toFixed(5);
+    return "<tr><th scope='row'>"+name+"</th><td>"+fmt(A[i])+"</td><td>"+fmt(B[i])+"</td></tr>";
+  }).join("");
+  el("lesson").textContent=empirical?"At seven distinct tours there are 393 repeat draws. At 400 there are none. Each column comes from its own batch, measuring the top first and the bottom second.":"All four tours have an odd number of 1s. A fair sampler gives an odd count exactly half the time. This one question separates these two laws.";
+  showRow();
+}
+tickets.forEach(([k,n],index)=>{
+  const b=document.createElement("button");
+  b.innerHTML="Tour "+(index+1)+"<span>"+n.toLocaleString("en-US")+" tickets</span>";
+  b.onclick=()=>{group=index;display()};
+  el("groups").appendChild(b);
+});
+el("law").onclick=()=>{empirical=false;display()};
+el("batch").onclick=()=>{empirical=true;display()};
+el("size").oninput=display;
+el("draw").oninput=showRow;
+window.addEventListener("resize",()=>drawTour(shown));
+display();
+</script>
+</body>
+</html>
