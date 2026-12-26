@@ -4,6 +4,14 @@
 
 Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
 
+## 04 · What survives a coordinate rotation?
+
+**26 December 2026** · Donald E. Knuth, *Claude’s Cycles*, 14 April revision, page 4.
+
+[**Read the review**](the-rotation-count/README.md) · [Layer count](the-rotation-count/layers.py) · [Independent enumeration](the-rotation-count/crosscheck.py)
+
+One cycle can survive a rotation even when its two companions fail. We confirm [lhl’s earlier finding](https://github.com/lhl/claudecycles-revisited/tree/7ce7b383a958eb6a8f6cebd687a0f707ffb27288). **136 individual tours** pass the rotation test at sides three and five. Only **92 decompositions** do. That finite test already bounds the all-odd count. Two arrows explain how the distinction arises.
+
 ## 03 · One Edge, One Bit
 
 **21 December 2026** · *Written on the Wall II*, conjecture 392f, as recorded in Google DeepMind’s *Formal Conjectures*.
