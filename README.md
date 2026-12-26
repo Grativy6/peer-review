@@ -4,6 +4,14 @@
 
 Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
 
+## 07 · One more shuffle
+
+**26 December 2026** · Dave Bayer and Persi Diaconis, *Trailing the Dovetail Shuffle to Its Lair*, §2 and Tables 1–3.
+
+[**Read the review**](one-more-shuffle/README.md) · [Proofs](one-more-shuffle/PROOFS.md) · [Reproduce](one-more-shuffle/VERIFY.md) · [Download the offline card table](https://github.com/Grativy6/peer-review/raw/refs/heads/main/one-more-shuffle/explore.html)
+
+Does an extra riffle halve a magician’s advantage? We prove the limiting observation for the post-shuffle move, explain why all even powers cancel when you guess half the deck and solve a six-card example with a **61/64** chance of winning after one riffle. All 70 full-deck distances match the paper.
+
 ## 06 · Four tours out of 16,777,216
 
 **26 December 2026** · Pablo Blanco and Doron Zeilberger, *Counting (and Randomly Generating) Hamiltonian Cycles in Rectangular Grids*, §§9–10.

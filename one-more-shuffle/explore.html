@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>One more shuffle • Six cards</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202c30;--felt:#123e38;--gold:#ffdd8f;--leaf:#086553;--rust:#9a342c;--mist:#c8e3d9;--paper:#fffcf2}
+body{margin:0;background:#f1eee2;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(840px,100%);margin:auto;padding:26px clamp(11px,3vw,30px) 36px}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;line-height:1.16;letter-spacing:-.035em}
+h1{font-size:clamp(2.4rem,7.4vw,4.4rem);font-weight:normal;margin:8px 0}h2{font-size:clamp(1.55rem,4vw,2rem)}
+header p{max-width:66ch}header{padding:0 4px 18px}
+.kicker,small{font:bold 12px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.kicker{color:var(--leaf);display:flex;gap:10px;align-items:center}.kicker:after{content:"";height:1px;flex:1;background:#b5b5a1}
+button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #ed8242;outline-offset:3px}
+.felt{background:var(--felt);border-radius:17px;color:#fffcf0;padding:clamp(13px,3vw,28px);box-shadow:0 7px 18px #21372b1a}
+.felt small{color:var(--mist)}
+.top,.line,.key,.barlabel{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}
+#before{font:600 clamp(1rem,3vw,1.4rem) ui-monospace,monospace;letter-spacing:.08em}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,1.35vw,13px);padding:17px 0 6px}
+.card{border:0;padding:0;background:none;border-radius:8px}
+.tile{position:relative;display:grid;place-items:center;background:var(--paper);color:#202b35;
+  border:2px solid transparent;border-radius:clamp(5px,1.5vw,11px);aspect-ratio:5/7;box-shadow:0 4px 0 #092f2a;
+  font:normal clamp(1.15rem,6vw,3.7rem)/1 Georgia,serif}
+.tile i{position:absolute;left:7%;top:6%;font:normal clamp(.72rem,2vw,1.2rem)/1 Georgia,serif}
+.tile i:last-child{left:auto;top:auto;bottom:6%;right:7%;transform:rotate(180deg)}
+.red{color:var(--rust)}.star{background:var(--gold);color:#603c0e}
+.card[aria-pressed=true] .tile{outline:2px solid var(--gold);outline-offset:2px}
+.card:hover .tile{box-shadow:0 4px 0 #8dbbae}
+.score{display:block;padding-top:9px;font-weight:650;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.pick{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+#explain{color:var(--mist);font-size:.95rem;min-height:2.4em}
+.summary{border-top:1px solid #73a49880;margin-top:11px;padding-top:13px}
+#result{color:var(--gold);font:normal 2.25rem/1 Georgia,serif}#why{font-size:.94rem;max-width:80%}
+.deals,.comparison{padding:22px 4px}
+.key{margin-top:13px;font-size:.92rem;justify-content:flex-start;gap:15px}.key span:before{content:"";display:inline-block;width:.73rem;height:.73rem;margin-right:5px;border-radius:3px;background:var(--leaf)}
+.key span:nth-child(2):before{background:#9c6022}.key span:last-child:before{background:var(--rust)}
+#patterns{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:13px 0}
+#patterns button{display:grid;place-content:center;min-height:40px;font:600 clamp(.7rem,2vw,.92rem)/1 ui-monospace,monospace;padding:5px 0;
+  border-radius:6px;background:#e1ede5;border:1px solid #c3d6c9;color:#125645}
+#patterns .three{background:#ffe1a6;border-color:#ecbe72;color:#6e3b08}
+#patterns .half{background:#f9d4c5;border-color:#eaa384;color:#792d26}
+#patterns button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+#patterns button:focus-visible{outline:3px solid #ac370e}
+#patterns button:hover{border-color:var(--ink)}
+.eq{font:normal clamp(1rem,3vw,1.28rem)/1.3 Georgia,serif;padding:12px 0}
+.line strong{font-size:1.2rem}.line{margin-bottom:7px}
+.comparison{border-top:1px solid #b9b9a8}
+input{width:100%;accent-color:var(--leaf);margin:12px 0 16px}
+.track{background:#e2e1d5;border-radius:2px;height:13px;margin:5px 0 13px;overflow:hidden}
+.track span{display:block;background:var(--leaf);height:100%}#bar4{background:#a34e33}
+.barlabel{font-variant-numeric:tabular-nums}
+#compare{color:var(--leaf);font-weight:600}
+details{margin-top:16px;font-size:.95rem}summary{cursor:pointer;font-weight:bold}details p{margin-top:10px}
+footer{font-size:.82rem;border-top:1px solid #c4c4b6;padding-top:12px;color:#4f5b57}
+@media(max-width:580px){#patterns{grid-template-columns:repeat(4,minmax(0,1fr))}#patterns button{font-size:.87rem}.summary{align-items:start}#why{max-width:73%}#result{font-size:1.85rem}.key{gap:9px}.top small{font-size:10px}#explain{font-size:.87rem}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="kicker">The Premo &nbsp; / &nbsp; Review 07</div>
+<h1>One more shuffle</h1>
+<p>Six cards, three guesses. Call the spectator’s card <b>0</b>. Move it past two cards, then guess the three highest scores. How often does the magician win?</p>
+</header>
+<section class="felt" aria-label="One riffle">
+<div class="top"><small id="pattern"></small><span id="before"></span></div>
+<div class="top"><small>After the move</small><small>Gold underline · top scores incl. ties</small></div>
+<div class="cards" id="hand"></div>
+<p id="explain"></p>
+<div class="line summary" aria-live="polite"><strong id="result"></strong><span id="why"></span></div>
+</section>
+<section class="deals">
+<h2>Try all 32 equally likely patterns</h2>
+<p>Choose a pattern below. Tap a card above to trace its score. Read the row as a loop, going back to the left after the last card.</p>
+<div class="key"><span>28 certain wins</span><span>2 at ¾</span><span>2 at ½</span></div>
+<div id="patterns"></div>
+<p class="eq">(28 + 2 × ¾ + 2 × ½) ÷ 32 = <b>61/64</b></p>
+<details><summary>Why only five bits for six cards?</summary>
+<p>After the random cut, count the spectator’s card as 0 and continue numbering in the original order. Viewed from 0, the other five cards have the law of a regular riffle of five cards. Five fair bits suffice.</p>
+<p>Count the zeros to size the first packet. Then read left to right. Each 0 takes the next card from that packet and each 1 takes from the other packet. In 01001 the packets are 1–3 and 4–5. They give 1, 4, 2, 3, 5. Different patterns can give the same deck.</p>
+<p>For each card, count forward from its numerical predecessor to it and then to its successor. Subtract one. Ties for the final guesses are broken uniformly. The colored card is the one to find, visible here so you can check the math.</p>
+</details>
+</section>
+<section class="comparison">
+<div class="line"><h2>Does the edge halve?</h2><strong id="round"></strong></div>
+<p>Both magicians guess half the deck. The bars show their advantage over a blind 50% guess, in percentage points.</p>
+<input type="range" id="m" min="0" max="9" value="1" step="1" aria-label="Number of shuffles before the move">
+<div class="barlabel"><span>4 cards · move past 1</span><strong id="f4"></strong></div>
+<div class="track"><span id="bar4"></span></div>
+<div class="barlabel"><span>6 cards · move past 2</span><strong id="f6"></strong></div>
+<div class="track"><span id="bar6"></span></div>
+<p id="compare" aria-live="polite"></p>
+<details><summary>Exact formulas</summary>
+<p>Let x = 1/2<sup>m</sup> for m riffles. The advantages are x/2 and (25x − 13x³)/24. One more shuffle halves x. The cubic term shrinks by a factor of eight.</p>
+<p>These are small teaching games with a fixed move after the shuffles. The paper’s 52-card simulation chooses a random move length.</p>
+</details></section>
+<footer>Chris Pang &amp; Hearthline · Based on the game in Bayer &amp; Diaconis (1992), §2. All 32 deals are calculated on this page.</footer>
+</main><script>
+'use strict';
+const el=id=>document.getElementById(id);
+function deal(word){
+  const bits=word.toString(2).padStart(5,'0');
+  let small=0,large=bits.split('0').length-1;
+  const p=Array.from(bits,b=>b==='0'?++small:++large);
+  const deck=[...p.slice(0,2),0,...p.slice(2)];
+  const d=deck.map((_,i)=>(deck.indexOf((i+1)%6)-deck.indexOf(i)+6)%6);
+  const scores=d.map((v,i)=>v+d[(i+5)%6]-1);
+  const cut=[...scores].sort((a,b)=>b-a)[2];
+  const seats=3-scores.filter(t=>t>scores[0]).length;
+  const tied=scores.filter(t=>t===scores[0]).length;
+  const chance=Math.min(1,Math.max(0,seats/tied));
+  return {bits,p,deck,d,scores,cut,seats,tied,chance};
+}
+const deals=Array.from({length:32},(_,i)=>deal(i));
+function show(i){
+  const g=deals[i];
+  el('pattern').textContent='Pattern '+g.bits+' · Before';
+  el('before').textContent=[0,...g.p].join(' ');
+  el('hand').replaceChildren();
+  function select(v){
+    [...el('hand').children].forEach((b,t)=>b.setAttribute('aria-pressed',String(g.deck[t]===v)));
+    const prev=(v+5)%6, next=(v+1)%6;
+    el('explain').textContent=prev+' → '+v+' → '+next+' around the loop. Score = '+g.d[prev]+' + '+g.d[v]+' − 1 = '+g.scores[v]+'.';
+  }
+  for(const v of g.deck){
+    const button=document.createElement('button');
+    button.className='card';
+    const suit=['★','♣','♦','♠','♥','♣'][v];
+    const color=v===0?'star':[2,4].includes(v)?'red':'';
+    button.innerHTML='<span class="tile '+color+'"><i>'+suit+'</i>'+v+'<i>'+suit+'</i></span><span class="score '+(g.scores[v]>=g.cut?'pick':'')+'">'+g.scores[v]+'</span>';
+    button.setAttribute('aria-label','Card '+v+', score '+g.scores[v]+(g.scores[v]>=g.cut?', top group':''));
+    button.onclick=()=>select(v);
+    el('hand').append(button);
+  }
+  select(0);
+  el('result').textContent=(100*g.chance)+'%';
+  el('why').textContent=g.chance===1?'Card 0 is a sure pick, even if every tie goes against it.':
+    'Card 0 shares a score of '+g.scores[0]+' with '+(g.tied-1)+' others. '+g.seats+' of those '+g.tied+' cards will be picked.';
+  [...el('patterns').children].forEach((b,t)=>b.setAttribute('aria-pressed',String(i===t)));
+}
+deals.forEach((g,i)=>{
+  const b=document.createElement('button');b.textContent=g.bits;
+  b.className=g.chance===1?'win':g.chance===.75?'three':'half';
+  b.setAttribute('aria-label','Pattern '+g.bits+', '+(100*g.chance)+' percent');
+  b.onclick=()=>show(i);el('patterns').append(b);
+});
+show(9);
+function compare(){
+  const m=+el('m').value,x=2**(-m),six=t=>(25*t-13*t**3)/24;
+  el('round').textContent=m+(m===1?' riffle':' riffles');
+  for(const [n,v] of [[4,x/2],[6,six(x)]]){
+    el('bar'+n).style.width=(200*v)+'%';
+    el('f'+n).textContent='+'+Number((100*v).toFixed(4))+' pp';
+  }
+  el('compare').textContent='One more riffle retains 50% of the four-card edge and '+(100*six(x/2)/six(x)).toFixed(5)+'% of the six-card edge.';
+}
+el('m').oninput=compare;compare();
+</script></body></html>
