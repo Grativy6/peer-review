@@ -4,6 +4,14 @@
 
 Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
 
+## 12 · Von Neumann and the fourth wire
+
+**27 December 2026** · John von Neumann, *Probabilistic Logics and the Synthesis of Reliable Organisms From Unreliable Components*, 1956, Figure 26 and equation (9).
+
+[**Read the review**](fourth-wire/README.md) · [Proofs](fourth-wire/PROOFS.md) · [Reproduce](fourth-wire/VERIFY.md) · [Download the test bench](https://github.com/Grativy6/peer-review/raw/refs/heads/main/fourth-wire/explore.html)
+
+A single copy makes 32 errors in 128 trials. Three copies vote. Two machines pass the same three-flag checks and produce identical four-wire histograms on balanced inputs. One makes 30 errors, the other 34. Try changing the mix of intended answers.
+
 ## 11 · Turing and the first digit
 
 **27 December 2026** · A. M. Turing, *On Computable Numbers*, and its correction, pp. 545–546.

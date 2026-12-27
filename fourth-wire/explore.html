@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The fourth wire · A von Neumann experiment</title>
+<style>
+:root{color-scheme:light;--ink:#132f3a;--paper:#f9f9f2;--line:#ccd4ce;--green:#006556;--amber:#a7401d;--mono:Consolas,'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#e7ebe7;color:var(--ink);font:16px/1.45 'Segoe UI',Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:26px 34px}
+header,footer,.row,.head,.quick,.tabs,.readout,.pill,.switch{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header,footer,.cap,legend,.id,.stat,.status,.reading,label,.face{font:bold 12px/1.45 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+header{padding-bottom:12px;border-bottom:2px solid}
+header span:first-child:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--amber);margin-right:8px}
+.head{margin:19px 0 22px;gap:22px}
+h1{font:normal clamp(38px,5vw,63px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:0 0 10px}
+h1 i{color:var(--green)}
+.head p{font:19px/1.38 Georgia,serif;max-width:690px;margin:0}
+strong{font-weight:650}
+svg{display:block;max-width:100%;width:276px;flex-shrink:0}
+svg text{font:bold 12px var(--mono);fill:var(--ink);text-anchor:middle}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button,select{background:#fbfcf7;border:1px solid #a4b1ab;border-radius:5px;padding:9px 13px;font-size:14px;font-weight:600}
+button:hover,select:hover{background:#d1e8dd}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #3976de;outline-offset:3px}
+.tabs{justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.tabs button{font-size:15px;padding:10px 15px}
+.id{display:inline-block;padding-right:9px}
+#setup{margin:11px 0 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1.08fr;gap:18px;align-items:start}
+section{min-width:0;border-radius:8px;background:var(--paper);border:1px solid #c6cfc9;box-shadow:0 2px 4px #142c3812;padding:20px 22px}
+output{font:700 22px var(--mono);letter-spacing:-.06em;text-transform:none}
+input{display:block;width:100%;accent-color:var(--green);margin:7px 0;height:28px}
+.quick{gap:6px}
+.quick button{flex:1;padding:6px 3px;font:bold 13px var(--mono)}
+.display{margin:18px 0 14px;padding:15px 16px 12px;color:#fffef4;border-radius:5px;background-color:#112f39;background-image:linear-gradient(#77ac9e10 1px,transparent 1px),linear-gradient(90deg,#77ac9e10 1px,transparent 1px);background-size:16px 16px}
+.face{color:#b6d8cf;font-size:11px}
+.readout{display:grid;grid-template-columns:1.23fr 1fr 1fr;gap:6px;text-align:right;margin:7px 0}
+.readout>span:first-child{text-align:left}
+.reading{font-size:11px;letter-spacing:.04em}
+.readout b{font:600 clamp(17px,2vw,23px) var(--mono);letter-spacing:-.055em}
+.a{color:var(--green)}.b{color:var(--amber)}
+.display .a{color:#85ecce}.display .b{color:#ffb380}
+.display .readout:last-of-type{margin-top:11px;border-top:1px solid #a7c9b655;padding-top:9px}
+p{margin:9px 0;font-size:15px}
+.note{font-size:14px;color:#445960}
+.cta{width:100%;padding:12px;background:#ffdb89;color:var(--ink);border-color:#d6af59;margin-top:6px}
+.cta:hover{background:#f8c255}
+#answer{margin-top:12px;border-top:1px solid var(--line);padding-top:13px}
+.big{font:normal 43px/1.2 Georgia,serif}
+.target{text-align:center;flex:1;background:#e6f3eb;border-radius:4px;padding:5px 0 10px}
+.target:last-child{background:#f8eae0}
+.target span{display:block}
+#equation{font:14px/1.5 var(--mono);overflow-wrap:anywhere}
+.status{font-size:11px;letter-spacing:.03em;background:#dce9df;color:#155646;border-radius:4px;padding:5px 9px}
+.status[data-same=false]{color:#863815;background:#fae7d6}
+.switch{margin:12px 0 6px;justify-content:flex-start;flex-wrap:wrap;gap:6px}
+.switch button,.switch select{font-size:13px;padding:7px 9px}
+#subtitle{font-size:14px;line-height:1.36;min-height:38px;margin:10px 0 9px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:center;font:15px/1.36 var(--mono);font-variant-numeric:tabular-nums}
+th,td{padding:7px 0;border-bottom:1px solid var(--line)}
+thead th{font-size:12px;padding:5px 0;letter-spacing:.025em}
+tbody th{letter-spacing:.15em;font-weight:600}
+tr th:nth-child(1){width:18%}
+td{background-image:linear-gradient(to right,var(--tint) var(--bar),transparent var(--bar));border-left:3px solid var(--paper);font-weight:600}
+td.a{--tint:#d4ebe1}td.b{--tint:#f5e0d1}
+td[data-hit=true]{box-shadow:inset 0 -2px #d6a23a}
+#foot{font-size:13px;margin-bottom:0}
+#foot:before{content:"";display:inline-block;width:18px;border-top:2px solid #d6a23a;vertical-align:middle;margin-right:6px}
+#foot[data-off=true]:before{display:none}
+details{margin-top:17px;border-block:1px solid #b8c2ba;padding:12px 0}
+summary{cursor:pointer;font:19px/1.4 Georgia,serif}
+details p{max-width:780px}
+footer{font-size:11px;letter-spacing:.04em;margin:17px 0 4px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:930px){main{padding:19px 16px}section{padding:16px}.head svg{width:230px}.grid{gap:12px}.readout{grid-template-columns:1fr 1fr 1fr}.display{padding:13px}table{font-size:13px}}
+@media(max-width:780px){.grid{grid-template-columns:minmax(0,1fr)}.head{display:block;margin-top:22px}.head svg{width:272px;margin:12px auto}.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{font-size:14px;padding:9px 5px}.id{display:block;padding:0}.readout b{font-size:21px}header{font-size:11px}.head p{font-size:18px}.head{margin-bottom:14px}.switch{justify-content:space-between}#subtitle{min-height:0}.readout{grid-template-columns:1.2fr 1fr 1fr}}
+@media(max-width:430px){main{padding:16px 12px}section{padding:14px 11px}.cap,.status{font-size:10px}.readout b{font-size:17px}.reading{font-size:10px}table{font-size:12px}thead th{font-size:11px}header{font-size:10px;letter-spacing:.01em}.display{padding:12px 9px}.head h1{font-size:37px}.switch{justify-content:flex-start}.switch select{max-width:100%}.readout{grid-template-columns:1fr 1fr 1fr}.tabs button{font-size:13px}.quick button{font-size:12px}#pct{font-size:19px}footer{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Peer review &nbsp; / &nbsp; 12</span><span>J. von Neumann &nbsp; · &nbsp; 1956</span></header>
+<div class="head">
+<div><h1>Can you trust <i>the vote?</i></h1>
+<p>Each copy is wrong 32 times in 128. The voter flips 16 times. Both machines pass every three-flag check. Does voting improve both machines?</p></div>
+<svg viewBox="0 0 282 113" role="img" aria-label="An intended bit drives three copies in parallel. Their outputs enter a majority voter that can flip. The four taps are X, Y, Z and Q.">
+<g fill="none" stroke="#365360" stroke-width="2" stroke-linejoin="round">
+<path d="M5 57H60 M32 57V17H60 M32 57V97H60 M109 17H153V41H170 M109 57H170 M109 97H153V73H170 M213 57H277"/>
+<g fill="#fcfbf4"><rect x="60" y="4" width="49" height="26" rx="4"/><rect x="60" y="44" width="49" height="26" rx="4"/><rect x="60" y="84" width="49" height="26" rx="4"/><rect x="170" y="28" width="44" height="58" rx="8"/></g></g>
+<g fill="#006556"><circle cx="130" cy="17" r="4"/><circle cx="130" cy="57" r="4"/><circle cx="130" cy="97" r="4"/></g><circle cx="252" cy="57" r="4" fill="#a7401d"/>
+<text x="84" y="21">C1</text><text x="84" y="61">C2</text><text x="84" y="101">C3</text><text x="192" y="53">2/3</text><text x="192" y="68">VOTE</text>
+<text x="130" y="10">X</text><text x="130" y="50">Y</text><text x="130" y="90">Z</text><text x="252" y="48">Q</text><text x="14" y="46">?</text>
+</svg></div>
+<div class="tabs" aria-label="Test setup"><button id="common" aria-pressed="true"><span class="id">01</span>Same faults for 0 and 1</button><button id="conditional" aria-pressed="false"><span class="id">02</span>Faults depend on the bit</button></div>
+<p id="setup"></p>
+<noscript>Enable JavaScript to use this offline experiment.</noscript>
+<div class="grid">
+<section aria-labelledby="feed">
+<div class="row"><label id="feed" for="mix">Intended ones</label><output id="pct" for="mix">50%</output></div>
+<input id="mix" type="range" min="0" max="16" value="8" step="1">
+<div class="quick"><button data-b="0">0%</button><button data-b="4">25%</button><button data-b="8">50%</button><button data-b="12">75%</button><button data-b="16">100%</button></div>
+<div class="display"><div class="face">Expected counts per 128 trials</div>
+<div class="readout"><span class="reading">Counter</span><span class="a reading">Rig A</span><span class="b reading">Rig B</span></div>
+<div class="readout"><span>Output 1</span><b class="a" id="a1"></b><b class="b" id="b1"></b></div>
+<div class="readout"><span>Match</span><b class="a" id="a2"></b><b class="b" id="b2"></b></div>
+</div>
+<p><strong>Match lights up</strong> when the copies split and Q is 1, or when they agree and Q is 0. Neither counter gets to see the intended bit on individual trials.</p>
+<p class="note" id="tip" aria-live="polite"></p>
+<button class="cta" id="show" aria-expanded="false" aria-controls="answer">Reveal errors on a balanced job</button>
+<div id="answer" hidden>
+<div class="row"><div class="target a"><span class="stat">Rig A</span><span class="big" id="errA"></span><span>Vote helps</span></div><div class="target b"><span class="stat">Rig B</span><span class="big" id="errB"></span><span>Vote hurts</span></div></div>
+<p>Errors per 128 with equally many intended zeros and ones. A single copy misses 32. If all four faults were mutually independent, the vote would miss 31.</p>
+<p id="equation"></p>
+</div>
+</section>
+<section aria-labelledby="scope">
+<div class="row"><span class="cap" id="scope">Four taps</span><span id="same" class="status" aria-live="polite"></span></div>
+<div class="switch"><button id="raw" aria-pressed="true">Tap readings</button><button id="trip" aria-pressed="false">Three flags</button>
+<select aria-label="Hidden error flag" id="hidden" hidden><option value="3">Hide voter</option><option value="0">Hide C1</option><option value="1">Hide C2</option><option value="2">Hide C3</option></select></div>
+<p id="subtitle"></p>
+<table aria-label="Joint frequencies per 128 trials" id="scopeTable"><thead id="head"></thead><tbody id="rows"></tbody></table>
+<p class="note" id="foot"></p>
+</section>
+</div>
+<details><summary>How can the complete readings match?</summary>
+<p><b>Try test 01.</b> At 50% ones, the intended bit is as likely to be 0 as 1. Opposite changes in the hidden error counts cancel when we combine those two cases. Set the mix to 25% and compare the two counter gaps. In this test, subtracting 36 from Match at 25% gives the balanced error count.</p>
+<p><b>Try test 02.</b> These are a different pair of machines, chosen to agree at 25%. Their fault distributions for intended zero and intended one can differ. Keep the machines fixed and run both 25% and 75%. Take Output 1 at 25%, subtract Output 1 at 75% and add 64. That recovers the balanced error count, even without the triple checks.</p>
+<p><b>What the switches reveal.</b> Tap readings show everything recorded together without the correct answer. Three flags shows a separate calibration record of errors. One means wrong for C1, C2 or C3. For the voter, one means it flipped the majority. Changing which flag was omitted gives a new histogram with no row identifiers linking it to the others.</p>
+<p><b>Limits.</b> The tables display exact population rates scaled to 128. Fractional counts are expectations. A real sample will fluctuate. Each test assumes the conditional error distributions stay fixed while you vary the mix. The counter comparison concerns separation in expected counts.</p>
+</details>
+<footer><span>Chris Pang · The fourth wire</span><span>Offline experiment · Exact binary fractions</span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let mode=0,triple=false,revealed=false;
+const digits=n=>n.toString(2).padStart(3,"0");
+const zero=n=>Array(n).fill(0);
+const profiles=[[[0,0],[1,1]],[[3/8,1/8],[5/8,7/8]]];
+// Rows are indexed by the number of copy faults, then by the voter flip.
+// Counts for each individual pattern, in 128ths. All arithmetic is dyadic.
+const endA=[[47,7],[16,2],[5,1],[2,0]],endB=[[48,6],[15,3],[6,0],[1,1]];
+const ones=n=>(n&1)+((n>>1)&1)+((n>>2)&1);
+function observe(pair,b){
+  const raw=zero(16),flags=zero(16);
+  let loss=0,q1=0,match=0;
+  for(let u=0;u<2;u++){
+    const x=pair[u];
+    for(let i=0;i<8;i++)for(let v=0;v<2;v++){
+      const k=ones(i),mass=((1-x)*endA[k][v]+x*endB[k][v])*(u?b:1-b);
+      const read=u?7-i:i;
+      const q=Number(ones(read)>=2)^v;
+      raw[2*read+q]+=mass;
+      flags[2*i+v]+=mass;
+      if(q!==u)loss+=mass;
+      if(q)q1+=mass;
+      if(q===Number(read!==0&&read!==7))match+=mass;
+    }
+  }
+  return {raw,flags,loss,q1,match};
+}
+function margin(flags,hide){
+  const result=zero(8);
+  flags.forEach((v,i)=>{
+    const s=i.toString(2).padStart(4,"0");
+    result[parseInt(s.slice(0,hide)+s.slice(hide+1),2)]+=v;
+  });
+  return result;
+}
+function cell(v,who,hit){
+  const t=document.createElement("td");
+  t.textContent=v;
+  t.className=who;
+  t.dataset.hit=String(hit);
+  t.style.setProperty("--bar",(100*v/64)+"%");
+  return t;
+}
+function renderTable(A,B){
+  $("hidden").hidden=!triple;
+  $("raw").setAttribute("aria-pressed",!triple);
+  $("trip").setAttribute("aria-pressed",triple);
+  const hide=Number($("hidden").value);
+  const a=triple?margin(A.flags,hide):A.raw;
+  const b=triple?margin(B.flags,hide):B.raw;
+  const equal=a.filter((v,i)=>v===b[i]).length;
+  $("same").textContent=equal+" / "+a.length+" cells match";
+  $("same").dataset.same=String(equal===a.length);
+  $("scope").textContent=triple?"Calibration":"Four taps";
+  $("subtitle").textContent=triple?
+    "Error flags from separate checks. Hide one flag at a time. All counts are per 128.":
+    "Read the three copies XYZ and the voter output Q together. Counts per 128, with the intended bit hidden.";
+  const row=triple?["C1","C2","C3","V"].filter((_,i)=>i!==hide).join(" · "):"XYZ";
+  $("head").innerHTML=triple?
+    "<tr><th style='width:38%'>"+row+"</th><th class='a'>A</th><th class='b'>B</th></tr>":
+    "<tr><th rowspan='2'>XYZ</th><th colspan='2'>Q = 0</th><th colspan='2'>Q = 1</th></tr><tr><th class='a'>A</th><th class='b'>B</th><th class='a'>A</th><th class='b'>B</th></tr>";
+  const rows=[];
+  for(let k=0;k<8;k++){
+    const tr=document.createElement("tr"),th=document.createElement("th");
+    th.scope="row";th.textContent=digits(k);tr.append(th);
+    if(triple)tr.append(cell(a[k],"a",false),cell(b[k],"b",false));
+    else for(let q=0;q<2;q++){
+      const marked=q===Number(k!==0&&k!==7);
+      tr.append(cell(a[2*k+q],"a",marked),cell(b[2*k+q],"b",marked));
+    }
+    rows.push(tr);
+  }
+  $("rows").replaceChildren(...rows);
+  $("foot").dataset.off=String(triple);
+  $("foot").textContent=triple?"C1–C3 are copy errors. V is a voter flip. The hidden column changes, the matching counts persist.":"Gold underlines mark the cells counted by Match.";
+}
+function update(){
+  const b=Number($("mix").value)/16;
+  const [A,B]=profiles[mode].map(p=>observe(p,b));
+  $("setup").textContent=mode?
+    "A new pair of rigs. Start at 25% ones, then change only the input mix to 75%. Judge both on a balanced job.":
+    "Start with equally many zeros and ones. Compare all 16 cells, then change the mix to 25% ones.";
+  $("common").setAttribute("aria-pressed",!mode);
+  $("conditional").setAttribute("aria-pressed",!!mode);
+  $("pct").textContent=(100*b)+"%";
+  document.querySelectorAll("[data-b]").forEach(t=>t.setAttribute("aria-pressed",Number(t.dataset.b)===16*b));
+  [["a",A],["b",B]].forEach(([id,t])=>{
+    $(id+"1").textContent=t.q1;
+    $(id+"2").textContent=t.match;
+  });
+  const delta=Math.abs(A.q1-B.q1),gap=Math.abs(A.match-B.match);
+  $("tip").textContent=gap===0?
+    "Every tap count agrees. "+(mode?"Try 75% ones without changing either rig.":"Try 25% ones without changing either rig."):
+    "The gap is "+delta+" per 128 for Output 1 and "+gap+" for Match. The counter doubles the separation.";
+  $("show").textContent=revealed?"Hide the balanced answers":"Reveal errors on a balanced job";
+  $("show").setAttribute("aria-expanded",revealed);
+  $("answer").hidden=!revealed;
+  const [ca,cb]=profiles[mode].map(p=>observe(p,1/2).loss);
+  $("errA").textContent=ca;
+  $("errB").textContent=cb;
+  $("equation").textContent=mode?
+    "Use Output 1 at 25% and 75%. A gives 64 + 48 − 81 = 31. B gives 64 + 48 − 79 = 33.":
+    "At 25% ones, subtract 36 from Match. A gives 66 − 36 = 30. B gives 70 − 36 = 34.";
+  renderTable(A,B);
+}
+function start(k){
+  mode=k;revealed=false;triple=false;$("mix").value=k?4:8;update();
+}
+$("common").onclick=()=>start(0);
+$("conditional").onclick=()=>start(1);
+$("show").onclick=()=>{revealed=!revealed;update()};
+$("mix").oninput=update;
+$("trip").onclick=()=>{triple=true;update()};
+$("raw").onclick=()=>{triple=false;update()};
+$("hidden").onchange=update;
+document.querySelectorAll("[data-b]").forEach(t=>t.onclick=()=>{$("mix").value=t.dataset.b;update()});
+start(0);
+</script>
+</body>
+</html>
