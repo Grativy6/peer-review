@@ -1,0 +1,33 @@
+{
+  "repository": "anthropics/formal-math",
+  "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+  "subdirectory": "isp-hilbert-spaces",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "git_blobs": {
+    "Challenge.lean": "ba59b1407a4c4bebec4d4e04c0ea063959c1f068",
+    "DEVIATIONS.md": "b629dee3c278f52c2508430ea84495a3c7e9ce76",
+    "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "Minimal.lean": "8514a90d9480d9d67553562077e941ffc94f327f",
+    "Minimal/Blocks.lean": "ac009640e2aba0d718f1debf0c420f3e5a57bd5d",
+    "Minimal/Construction.lean": "e6df52a9632f450c18ad86a85bbf409a3d961ac6",
+    "Minimal/Lemma1.lean": "a722f62104aa911ede420e4c1228cb33b986f8fb",
+    "Minimal/Lemma2.lean": "8446e3d75053975b90f667d0dd26e5aa5dc887ef",
+    "Minimal/Lemma2Reach.lean": "07ecd5ff6e652545899e684b2beecf5a80ce7ea4",
+    "Minimal/Lemma2Setup.lean": "faccfcf50c4e76138731ec49ab9256f65701f5a6",
+    "Minimal/Lemma2Split.lean": "ba86a59b7afe0709c59c01e6c6fd878dfdfeb852",
+    "Minimal/Limit.lean": "60103320b516e200275c209c1d4d3b7d6e6371df",
+    "Minimal/Main.lean": "3d2e98aacf4a9f2d23d56b464c68e822aefcf7b5",
+    "Minimal/Slots.lean": "9b565cd9792802a3df04123bd1b718e0e65f31d7",
+    "Minimal/Tower.lean": "6416c740f4040674cbdf41d1b4fa95e1cc82d5f2",
+    "NOTICE": "be6b05df96782b0f689935a4711e137e168dbbd4",
+    "README.md": "471d1819e34e3f618c354a8e97b75da693e6e86b",
+    "Solution.lean": "ddca7686324814d3a1959b1a1388ef683fea42fd",
+    "Statement.lean": "e45b1edc7cebccf330125c854400bb1d7b0626be",
+    "comparator.json": "347e0786bdd12b186aa0f5acefb1edc818a3b855",
+    "lake-manifest.json": "b5e93c903160bff2798e6ae63bed8ec47f0469df",
+    "lakefile.toml": "f9225ab8599b843be489ea5a2975e16a96111d5f",
+    "lean-toolchain": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+    "paper.tex": "f38332bbbb8824f48afba362b784ec708e7b7aa2",
+    "scripts/PrintAxioms.lean": "28edf81a856b5c89316ffc86461cf12c7697ef33"
+  }
+}

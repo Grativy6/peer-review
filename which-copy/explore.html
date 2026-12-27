@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which copy did you keep? · Review 14</title>
+<style>
+*{box-sizing:border-box}body{--ink:#132d35;--sea:#14645f;--rust:#a73f21;--line:#d6d8c8;--cream:#fbf8ee;background:#eeeade;color:var(--ink);font:16px/1.48 system-ui,sans-serif;margin:0}
+main{max-width:930px;margin:auto;padding:26px 24px 54px}header,footer,.row,.switch,.sliders,.scores,.lab{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{flex-wrap:wrap;border-bottom:1px solid #acb5a7;padding-bottom:12px}header,b,.key{font:650 12px/1.45 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em;line-height:1.05}
+h1{font-size:clamp(36px,6vw,61px);margin:20px 0 9px}h2{font-size:28px;margin:0 0 8px}p{margin:7px 0 14px}
+.lead{max-width:70ch;margin-bottom:20px}.lab{flex-wrap:wrap}.switch{gap:2px;border-radius:9px;background:#dcded1;padding:4px}button{background:transparent;cursor:pointer;border:0;border-radius:6px;color:inherit;font:600 14px/1.2 system-ui;padding:11px 14px}button[aria-pressed=true]{background:var(--ink);color:#fff9e6}button:hover{box-shadow:inset 0 0 0 1px var(--sea)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e9924c;outline-offset:3px}
+.card{margin:13px 0 23px;background:var(--cream);border:1px solid #ccd1bf;border-radius:16px;overflow:hidden;box-shadow:0 4px 0 #17393d10}
+.sliders{gap:32px;padding:16px 22px 10px}.sliders label{flex:1;min-width:0;font-size:15px;font-weight:610}.row{gap:6px;flex-wrap:wrap}output{font-variant-numeric:tabular-nums;color:var(--rust)}input{accent-color:var(--sea);width:100%;margin:12px 0 0;min-height:22px}
+.track{color:#f8f7eb;background:#12333d;padding:16px 8px 11px}svg{display:block;width:100%;height:auto;max-height:242px}svg text{font-family:ui-monospace,monospace;font-weight:500;fill:currentColor;text-anchor:middle;font-size:23px}svg .tag{font-size:15px;letter-spacing:1.4px;fill:#bdd8d0}svg path{stroke-linecap:round;fill:none}
+#path1,#path2{stroke:#83daca}#path2{stroke:#ffab71}.grid{stroke:#41616a;stroke-dasharray:3 7;stroke-width:1.5}
+.note{font-size:14px;text-align:center;color:#d0e2dd;margin:0 10px 6px}
+.scores{gap:0;align-items:stretch;border-bottom:1px solid var(--line)}.scores div{flex:1;padding:13px 21px 16px}.scores div+div{border-left:1px solid var(--line)}.scores div:last-child{background:#fae6d2;color:var(--rust)}.scores span{font-size:15px}.score{display:block;font:normal 37px/1.18 Georgia,serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:5px}
+.reading{padding:17px 22px 18px}.reading p{margin:3px 0 0}#formula{color:var(--sea);font:600 16px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}.try{padding:0 15px 14px;display:flex;flex-wrap:wrap;gap:7px}.try button{border:1px solid #b6bfaf;padding:8px 10px}details{border-top:1px solid #bfc5b8;padding:14px 2px;max-width:78ch}summary{cursor:pointer;font-weight:670}footer{border:0;border-top:1px solid #bfc5b8;padding-top:14px;font-size:13px}a{color:var(--sea);text-underline-offset:3px}
+@media(max-width:620px){main{padding:18px 12px}body{font-size:15px}header,.key{font-size:10px}.sliders{padding:12px;gap:20px}.sliders label,.scores span{font-size:14px}.score{font-size:27px}.scores div{padding:12px 9px}.reading{padding:14px 13px}.lab{gap:2px}.switch{flex:1}.switch button{flex:1;white-space:nowrap;padding:10px 7px}.note{font-size:13px}.try{padding-left:12px}.try button{font-size:13px}.track{padding:10px 2px}svg .tag{font-size:20px;letter-spacing:.2px}svg text{font-size:26px}}
+</style>
+<main>
+<header><span>Peer review &nbsp; / &nbsp; 14</span><span>Claude · Invariant subspaces</span></header>
+<h1>Which copy did you keep?</h1>
+<p class="lead">Two operators agree on every vector in the old space. Give the input and the target a component outside it. How far apart can their readings get?</p>
+<div class="lab"><div class="switch" role="group" aria-label="Compare two different models"><button id="repeat" aria-pressed="true">Repeat the action</button><button id="return" aria-pressed="false">Send it back</button></div><button id="reset">↺ Reset</button></div>
+<section class="card" aria-label="Test the operators">
+<div class="sliders">
+<label><span class="row">Input outside <output id="uout" for="u"></output></span><input id="u" type="range" value="20" min="0" max="60" aria-label="Input outside"></label>
+<label><span class="row">Target outside <output id="vout" for="v"></output></span><input id="v" type="range" value="20" min="0" max="60" aria-label="Target outside"></label>
+</div>
+<div class="track">
+<svg viewBox="0 0 680 211" role="img" aria-label="Top row is the old space. Lower row is the extra copy. Lines connect the input and target components used in the reading.">
+<text class="tag" x="78" y="23">INPUT</text><text class="tag" x="340" y="23">OLD SPACE</text><text class="tag" x="602" y="23">TARGET</text>
+<path d="M138 65H542 M138 155H542" class="grid"/>
+<path id="path1" d="M138 65H542"/><path id="path2" d="M138 155H542"/>
+<g id="bars" stroke="#173942" stroke-width="3"><rect x="20" y="39" width="116" height="51" rx="13" fill="#24575b"/><rect x="544" y="39" width="116" height="51" rx="13" fill="#24575b"/><rect x="20" y="129" width="116" height="51" rx="13" fill="#624439"/><rect x="544" y="129" width="116" height="51" rx="13" fill="#624439"/></g>
+<text id="a" x="78" y="73"></text><text id="b" x="602" y="73"></text><text id="c" x="78" y="163"></text><text id="d" x="602" y="163"></text>
+<text class="tag" x="340" y="201">EXTRA COPY</text>
+</svg>
+<p class="note" id="key"></p>
+</div>
+<div class="scores">
+<div><span id="label">Repeated</span><strong class="score" id="full"></strong></div>
+<div><span>Zero outside</span><strong class="score" id="zero"></strong></div>
+<div><span>Gap</span><strong class="score" id="gap"></strong></div>
+</div>
+<div class="reading" aria-live="polite"><p id="formula"></p><p id="insight"></p></div>
+<div class="try"><button id="inside">Keep target inside</button><button id="all">Largest gap</button><button id="neither">Both inside</button></div>
+</section>
+<noscript>At the starting setting, the repeated reading is 1, the old reading is 16/25 and the gap is 9/25. Enable JavaScript to move the controls.</noscript>
+<details><summary>What does a reading measure?</summary>
+<p>Apply the operator to a unit input x, then take its inner product with a unit target y. We use real coordinates inside a complex space. Each slider moves a unit vector along a quarter circle. A setting i gives t = i/60, inside component (1 − t²)/(1 + t²) and outside component 2t/(1 + t²). Readings are displayed to three decimals.</p>
+<p>In each copy the input points along the first basis vector and the target along the third. The repeated operator sends first to third in each copy. Its partner keeps this action on the old copy and sends the extra copy to zero. The two readings differ by the product of the outside components.</p>
+</details>
+<details><summary>Why is “Send it back” a different test?</summary>
+<p>Here both operators vanish on the old space. One sends the first extra direction to the third old direction. The other is zero everywhere. Pick “Keep target inside” and a nonzero outside input. An old target sees the return even though it has no outside component.</p>
+<p>Both panels are finite demonstrations. The first uses the geometry of the repeated extension in the paper. The second tests a weaker assumption. It makes no claim about which return maps Claude’s full construction permits.</p></details>
+<footer><span>Chris Pang with Hearthline · Offline study</span><a href="https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L92-L113">Read the source ↗</a></footer>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const put = (id, text) => { get(id).textContent = text; };
+const fmt = x => x.toFixed(3);
+const point = i => [(3600-i*i)/(3600+i*i),120*i/(3600+i*i)];
+let back = false;
+function draw(){
+  const [a,u] = point(Number(get('u').value)), [b,v] = point(Number(get('v').value));
+  const kept = back ? 0 : a*b, diff = u*(back ? b : v);
+  for (const [key, value] of Object.entries({a,b,c:u,d:v,uout:u,vout:v,zero:kept,full:kept+diff,gap:diff})) put(key,fmt(value));
+  get('repeat').setAttribute('aria-pressed',String(!back));
+  get('return').setAttribute('aria-pressed',String(back));
+  for(const [key, part] of [['u',u],['v',v]]) get(key).setAttribute('aria-valuetext',fmt(part)+' outside');
+  get('path2').setAttribute('d',back ? 'M138 155 C320 155 350 65 542 65':'M138 155H542');
+  for(const [key, value] of [['path1',kept],['path2',diff]]) {
+    get(key).setAttribute('stroke-width',String(2+16*value));
+    get(key).setAttribute('opacity',value>0?1:0.12);
+  }
+  put('label',back?'Return':'Repeated');
+  put('key',back?'The orange line brings a new input into the old target.':'Both use the green path. Only the repeated operator uses the orange path.');
+  put('formula', (back?'Outside × inside':'Outside × outside')+' = '+fmt(diff));
+  put('insight',back ? 'An old target can see a new input. Keeping the target inside can leave the entire gap intact.' :
+    'The gap disappears when either vector stays inside. Each outside component matters.');
+}
+function set(u,v){get('u').value=u;get('v').value=v;draw();}
+for (const id of ['u','v']) get(id).oninput=draw;
+get('repeat').onclick=()=>{back=false;draw()};
+get('return').onclick=()=>{back=true;draw()};
+get('reset').onclick=()=>{back=false;set(20,20)};
+get('inside').onclick=()=>set(Number(get('u').value),0);
+get('all').onclick=()=>set(60,back?0:60);
+get('neither').onclick=()=>set(0,0);
+draw();
+</script>
+</html>

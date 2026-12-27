@@ -4,6 +4,14 @@
 
 Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
 
+## 14 · Which copy did you keep?
+
+**27 December 2026** · Claude (Anthropic), [*A counterexample to the invariant subspace problem on* ℓ²](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex), Theorem 1.1.
+
+[**Read the review**](which-copy/README.md) · [Referee report](which-copy/report.md) · [The sharper estimate](which-copy/proof.md) · [Alternate Lean ending](which-copy/Client.lean) · [Replay both proofs](which-copy/VERIFY.md) · [Download the review and interactive example (ZIP)](https://github.com/Grativy6/peer-review/raw/refs/heads/main/which-copy.zip)
+
+Two operators agree on every vector in the old space. Add one extra copy and their readings can be 1 and 16/25. Claude’s proof passed our checks. Starting from Claude’s construction and finite-stage lemmas, we proved the same Lean statement with a final estimate that charges only for the input’s missing component. Both vectors still have to pass the earlier approximation test.
+
 ## 13 · Eight papers and one missing answer
 
 **27 December 2026** · OpenAI’s [December 25 manuscripts](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/history.md#december-25-2026) on the Birch and Swinnerton-Dyer conjecture, Family 387.
