@@ -4,6 +4,14 @@
 
 Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
 
+## 08 · Two zeros in the Monolithic equations
+
+**26 December 2026** · Matthew C. Wright’s EFMW catalogue, Lean implementations and *Consistency Revision 1*, cases 62–63 and 86–88.
+
+[**Read the review**](two-zeros/README.md) · [RED-QUEEN-001](two-zeros/RED-QUEEN-001.md) · [**Download the Red Queen verification packet (ZIP)**](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/RED-QUEEN-001.zip) · [Two histories](two-zeros/SEED.md) · [Replay](two-zeros/VERIFY.md) · [Download the curve comparison](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/Queen.html) · [Download the seed experiment](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/TwoStarts.html)
+
+One normalization changes whether an equilibrium exists. We check two exact conversions and leave the intended convention open. In a second model, even the entire numerical future can hide whether a seed was used. One bit recording the first action resolves it.
+
 ## 07 · One more shuffle
 
 **26 December 2026** · Dave Bayer and Persi Diaconis, *Trailing the Dovetail Shuffle to Its Lair*, §2 and Tables 1–3.

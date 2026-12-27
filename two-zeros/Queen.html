@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Does the Red Queen stop?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#232922;background:#faf7ec;font:16px/1.5 system-ui,sans-serif}
+main{max-width:810px;margin:auto;padding:clamp(13px,4vw,36px)}
+h1,p{margin:0}h1{font:normal clamp(2.05rem,6.2vw,3.7rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+.kicker{font:bold 11px/1.3 system-ui;letter-spacing:.11em;text-transform:uppercase;color:#125749;display:flex;align-items:center;gap:10px}
+.kicker:after{content:"";height:1px;background:#bcbcac;flex:1}
+.board{border-radius:16px;background:#123c36;color:#faf7ec;margin:18px 0 12px;padding:clamp(12px,3vw,22px)}
+.key{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:.9rem;font-weight:bold}
+#one,.source{color:#93edd4}#two,.helper{color:#ffbc87}
+svg{width:100%;display:block;overflow:visible;margin:4px 0}
+text{font:18px system-ui;fill:#e1ebe4}
+.cols,.controls{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.cols{border-top:1px solid #82b9ac75;padding-top:10px}
+.cols strong{font:normal 1.6rem/1.5 Georgia,serif;display:block}.cols span{font-size:.9rem}
+nav{display:flex;gap:8px;margin-bottom:16px}
+button{border:1px solid #cccbbc;color:inherit;background:#fffdf6;flex:1;border-radius:9px;font:600 .93rem/1.28 system-ui;padding:11px 5px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:#135447;border-color:#135447;color:white}
+button:hover{border-color:#16574d}
+input,button:focus-visible{outline-offset:3px}
+input{width:100%;accent-color:#12584b;cursor:pointer;display:block;margin-top:12px}
+label{font-weight:650}output{font-variant-numeric:tabular-nums;float:right}
+#verdict{padding:12px 14px;background:#f1ebd9;border-left:4px solid #ad5229;margin:17px 0 12px}
+#integer{color:#36594e;font-weight:600;margin-bottom:12px}
+details{border-top:1px solid #cfcebb;padding-top:10px}details p{margin:10px 0}summary{font-weight:bold;cursor:pointer}
+footer{margin-top:22px;color:#626158;font-size:.82rem}
+@media(max-width:500px){.board{padding:13px 10px}.key{font-size:.8rem;gap:4px 14px}.cols{gap:10px}.cols span{font-size:.79rem}.cols strong{font-size:1.22rem}.controls{font-size:.91rem}nav{gap:5px}button{font-size:.8rem}text{font-size:22px}}
+</style></head><body><main>
+<div class="kicker">Red Queen 001 &nbsp; / &nbsp; ME-062 × ME-063</div>
+<h1>Does the Red Queen stop?</h1>
+<p>Hold disorder at <b>K − 1</b>. Set the other two gains to one. Where the rate touches zero, coherence can stand still. Compare the two curves inside 0 ≤ C ≤ K.</p>
+<div class="board">
+<div class="key"><span id="one">━━ Catalogue</span><span id="two">┄┄ Integer helper · real extension</span></div>
+<svg id="plot" viewBox="0 0 640 292" role="img" aria-label="Rate versus coherence for the two equations"></svg>
+<div class="cols" aria-live="polite">
+<div><span>Catalogue at C = 1</span><strong id="f" class="source"></strong><span id="rf"></span></div>
+<div><span id="right">Helper at C = 1</span><strong id="g" class="helper"></strong><span id="rg"></span></div></div></div>
+<nav id="modes" aria-label="Parameter interpretation"><button>Same gain</button><button>Divide gain by K</button><button>Keep a fraction</button></nav>
+<div class="controls">
+<label>Capacity K <output id="kv"></output><input id="k" type="range" min="2" max="8" value="2"></label>
+<label>Source gain α <output id="av"></output><input id="a" type="range" min="1" max="8" value="1"></label></div>
+<p id="verdict"></p><p id="integer"></p>
+<details><summary>How to read this experiment</summary>
+<p>Solid green gives αC(1 − C/K) − (K − 1). The dashed line first uses αC(K − C) − (K − 1). The integer helper itself only takes integers. The dashed curve extends the polynomial to real states for comparison. A real root can fall between integer states.</p>
+<p>With fixed load the peak occurs at C = K/2. The two formulas agree at C = 0 and C = K even with the wrong gain. A test at either endpoint alone will miss this mismatch.</p>
+<p>The second setting gives the helper gain α/K. When that is fractional, the calculation shown requires real or rational arithmetic. The third setting stores the numerator αC(K − C) − K(K − 1) and denominator K. At integer inputs, testing the numerator for zero is exact.</p>
+<p>Root counts and the reading at C = 1 are calculated with integers. The curves are drawings of the polynomials. The intended parameter convention remains open.</p></details>
+<footer>Chris Pang with Hearthline · An illustration of the ME-062 translation test. No physical simulation.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let mode=0;
+function gcd(a,b){return b?gcd(b,a%b):Math.abs(a)}
+function frac(n,d){const h=gcd(n,d);return (n<0?'−':'')+Math.abs(n/h)+(d===h?'':'/'+d/h)}
+function roots(x){return x===0?'One double root':x<0?'No real roots':'Two real roots'}
+function paint(){
+ const k=+$('k').value,a=+$('a').value,d=k-1,h=mode===0?a:a/k;
+ const peak=a*k-4*d,other=mode===0?a*k*k-4*d:peak,n=a*d-k*d;
+ $('kv').textContent=k;$('av').textContent=a;
+ $('right').textContent=mode===0?'Helper at C = 1':'Converted at C = 1';
+ $('f').textContent=frac(n,k);$('g').textContent=mode===0?frac((a-1)*d,1):frac(n,k);
+ $('rf').textContent=roots(peak);$('rg').textContent=roots(other);
+ $('two').textContent=['┄┄ Helper · real extension','┄┄ Gain conversion','┄┄ Exact fraction'][mode];
+ [...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+ $('verdict').textContent=mode===0?
+ (a===1?'At C = 1 the helper returns zero. The source rate is strictly negative everywhere.':'The terms agree at both ends. Inspect the interior. The helper multiplies the growth term by '+k+' while leaving the disorder term alone.'):
+ mode===1?'Dividing the gain by '+k+' makes the two curves coincide. The solid curve shows through the gaps.':
+ 'Keep the original gain and scale the entire equation. The numerator is K times the source rate, so its sign and zeros agree.';
+ $('integer').textContent=mode===2?'At C = 1 the stored pair is ('+n+', '+k+').':
+  mode===1?'Helper gain '+frac(a,k)+(a%k?' is unavailable as an integer. Try “Keep a fraction.”':' is exactly representable as an integer.'):
+  'Try both conversions, then increase K.';
+ const lo=-d,hi=Math.max(0,other/4,peak/4),X=c=>64+548*c/k,Y=y=>230-182*(y-lo)/(hi-lo),zero=Y(0);
+ let s='<text x="8" y="22">rate</text>';
+ for(let j=0;j<=k;j++)s+='<path stroke="#518177" stroke-width="1" d="M'+X(j)+' 40V241"/><text text-anchor="middle" x="'+X(j)+'" y="268">'+j+'</text>';
+ s+='<text x="628" y="268">C</text><path d="M56 '+zero+'H620" stroke="#dfeddf" stroke-width="1.5"/><text x="51" text-anchor="end" y="'+(zero+6)+'">0</text>';
+ s+='<text x="51" text-anchor="end" y="236">−'+d+'</text>';
+ if(Y(0)>86)s+='<text x="53" text-anchor="end" y="54">'+hi+'</text>';
+ for(const [i,v] of [a/k,h].entries()){
+  const color=i?'#ffbc87':'#93edd4';
+  const p='M64 '+Y(lo)+'Q338 '+Y(lo+v*k*k/2)+' 612 '+Y(lo);
+  s+='<path d="'+p+'" stroke="'+color+'" fill="none" stroke-width="'+(i?4:6)+'" '+(i?'stroke-dasharray="10 9"':'')+'/>';
+  s+='<circle cx="'+X(1)+'" cy="'+Y(v*d-d)+'" r="'+(i?5:9)+'" fill="'+color+'" stroke="#143c36"/>';
+ }
+ $('plot').innerHTML=s;
+ $('plot').setAttribute('aria-label',roots(peak)+' for the source. '+roots(other)+' for the comparison.');
+}
+[...$('modes').children].forEach((b,i)=>b.onclick=()=>{mode=i;paint()});
+$('k').oninput=paint;$('a').oninput=paint;paint();
+</script></main></body></html>
