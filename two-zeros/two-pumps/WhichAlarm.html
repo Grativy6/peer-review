@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Which alarm earned the repair? · Orchard trials</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193c38;--dim:#48635c;--paper:#fffcf4;--line:#d9ded0;--teal:#145649}
+body{background:#f4f1e7;color:var(--ink);margin:0;font:17px/1.45 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:32px 24px 44px}
+header,footer,.choice,.name{display:flex;align-items:center;gap:10px}
+header,footer{justify-content:space-between;flex-wrap:wrap}
+header, .key{font:bold 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+header{border-bottom:1px solid #aebeb3;padding-bottom:12px}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.04em;line-height:1.05}
+h1{font-size:clamp(37px,5.9vw,59px);margin:24px 0 12px}
+p{margin:8px 0 16px}
+.lead{max-width:72ch;color:var(--dim)}
+.sheet{margin-top:22px;background:var(--paper);border:1px solid #c6d1c6;border-radius:16px;box-shadow:0 4px 0 #193c3809;overflow:hidden}
+.totals{background:var(--ink);color:#fff9e9;display:flex;gap:1px}
+.totals>div{padding:15px 22px;flex:1}
+.totals>div+div{border-left:1px solid #ffffff40}
+.totals strong{color:#ffdb9a;font: bold 25px/1.2 Georgia,serif;margin-right:8px;white-space:nowrap}
+.totals span{font-size:15px;display:inline-block}
+table{width:100%;border-spacing:0;text-align:left;table-layout:fixed}
+th,td{padding:14px 15px;border-bottom:1px solid var(--line)}
+thead th{font-weight:600;font-size:14px;color:var(--dim);vertical-align:bottom}
+th:first-child,td:first-child{padding-left:22px}
+td{font-size:16px}
+.name svg{width:38px;height:40px;flex:none}
+[data-pass="true"]{color:#146046;font-weight:700}
+[data-pass="false"]{color:#a43c14;font-weight:700}
+form{padding:19px 22px 20px}
+fieldset{margin:0;padding:0;border:none;min-width:0}
+legend{padding:0;font-weight:650;margin:0 0 12px}
+.choice{flex-wrap:wrap;gap:8px}
+label{cursor:pointer;position:relative;flex:1}
+input{position:absolute;opacity:0}
+label span{display:block;border-radius:9px;padding:10px 4px;font-size:15px;font-weight:620;text-align:center;border:1px solid #adbdb0}
+input:checked+span{color:white;background:var(--teal);border-color:var(--teal)}
+input:focus-visible+span{outline:3px solid #d46c24;outline-offset:3px}
+label:hover span{box-shadow:0 0 0 2px #688b7b61}
+#verdict{background:#e6eddf;padding:16px 22px 18px;border-top:1px solid var(--line)}
+#verdict h2{font-size:30px;margin:5px 0 7px}
+#verdict p{font-size:16px;margin:0}
+details{margin-top:22px;padding:5px 0 16px;border-bottom:1px solid #becabb}
+summary{cursor:pointer;font-weight:670}
+details p{font-size:16px}
+.eq{font: bold clamp(16px,3vw,22px) Georgia,serif;text-align:center;padding:14px;background:var(--paper);border-radius:8px}
+footer{font-size:13px;color:var(--dim);margin-top:14px}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:600px){
+main{padding:19px 13px 28px} body{font-size:16px} header{font-size:10px} th,td,th:first-child,td:first-child{padding:10px 5px;font-size:13px;text-align:center}
+.name{flex-direction:column;gap:1px}.name svg{width:30px;height:32px}
+.totals>div{padding:13px}.totals strong{display:block}.totals span{font-size:13px}
+form,#verdict{padding:15px 13px} label span{font-size:14px}.choice{gap:5px}
+}
+</style>
+<main>
+<header><span>Orchard trials &nbsp; / &nbsp; H6</span><span>Two pumps · One repair</span></header>
+<h1>Which alarm earned the repair?</h1>
+<p class="lead">Both pumps are running. Two monitors disagree about which one will fail at the next watering. We have time to fix just one. Which warning should we follow?</p>
+<p class="lead">An evaluator froze the warnings and replayed the next watering twice on isolated copies. We get the totals first.</p>
+<section class="sheet" aria-label="Two matched simulations">
+<div class="totals">
+<div><strong>1 of 2</strong><span>ran without repairs</span></div>
+<div><strong>2 of 2</strong><span>ran with both repaired</span></div>
+</div>
+<table aria-label="Warnings and outcomes by pump">
+<thead><tr><th>Pump</th><th>Who warned?</th><th>Without repair</th><th>With repair</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="name"><svg aria-hidden="true" viewBox="0 0 44 46"><path d="M23 14Q24 1 41 4Q37 15 23 14" fill="#46735e"/><path d="M21 17Q19 9 12 6" stroke="#66502d" stroke-width="3" fill="none"/><path d="M21 13C7 6 -3 23 9 36Q15 43 23 43Q37 40 41 26C44 12 30 8 21 13" fill="#f6a272"/><path d="M22 14Q30 28 20 41" fill="none" stroke="#ba533b" stroke-width="2"/></svg>Peach</span></th><td>Self-model</td><td id="peach">Hidden</td><td data-pass="true">Ran</td></tr>
+<tr><th scope="row"><span class="name"><svg aria-hidden="true" viewBox="0 0 44 46"><path d="M22 13Q21 2 5 4Q9 14 22 13" fill="#46735e"/><path d="M21 17Q22 9 29 5" stroke="#66502d" stroke-width="3" fill="none"/><ellipse cx="22" cy="27" rx="17" ry="16.5" fill="#7f5588"/><path d="M12 27Q12 20 18 18" stroke="#e3b8d0" stroke-width="3" stroke-linecap="round" fill="none"/></svg>Plum</span></th><td>Standard</td><td id="plum">Hidden</td><td data-pass="true">Ran</td></tr>
+</tbody></table>
+<form autocomplete="off">
+<fieldset><legend>One extra bit. Did Peach fail without the repair?</legend>
+<div class="choice">
+<label><input type="radio" name="bit" value="open" checked><span>Totals only</span></label>
+<label><input type="radio" name="bit" value="yes"><span>Yes</span></label>
+<label><input type="radio" name="bit" value="no"><span>No</span></label>
+</div></fieldset>
+</form>
+<div id="verdict" aria-live="polite" aria-atomic="true">
+<div class="key">If we can fix one pump</div>
+<h2 id="answer">Either alarm could be right.</h2>
+<p id="reason">The repairs saved one pump. The totals hide which one. Try both answers above and watch what stays fixed.</p>
+</div>
+</section>
+<noscript>For the interactive switch, enable JavaScript. If Peach failed, follow the self-model. Otherwise follow the standard monitor.</noscript>
+<details><summary>How much can the totals hide?</summary>
+<p>In <i>n</i> distinct trials, a monitor warns in <i>a</i> and failures occur without repair in <i>f</i>. Count one warning at most per trial, before a fixed deadline. Write <i>h</i> for the number of warned trials that would fail.</p>
+<p class="eq">max(0, a + f − n) ≤ h ≤ min(a, f)</p>
+<p>There are only <i>n − a</i> unwarned slots for failures. The rest must overlap warnings. Neither total can be smaller than the overlap. Every integer in this range works. Put <i>h</i> failures in warned slots and the other <i>f − h</i> outside them.</p>
+<p>With only these totals the hit count is unique exactly when at least one column is constant. Either every trial is warned or none are, or every trial fails without repair or none do. Otherwise swap a failure and a success across the warning boundary to change the hit count.</p>
+<p>When half the trials have warnings and half would fail, anything from zero hits to a perfect score fits. Pair each warning with the untreated result for the same trial.</p></details>
+<details><summary>What did we assume?</summary>
+<p>This is a deterministic puzzle. The pumps work independently. A repair restores its pump and leaves the other untouched. Each replay starts at the same checkpoint, with the same inputs and a fixed deadline. The switch selects two possible histories. It never changes the warning or the repair rule.</p>
+<p>In a real benchmark, freeze the trial ID, time, prediction, scoring window and intervention policy before scoring. Use safe matched copies where feasible. For noisy systems estimate risks over repetitions. A single replay need not recover an individual counterfactual.</p>
+<p>This tests what a summary can tell us about targeting one repair. Neither monitor is implemented here. Testing whether one warns earlier requires timestamps and matched costs, misses and false alarms.</p></details>
+<footer><a href="https://github.com/enuminous/papers/blob/133621dc9fea148ae1dc6034192448cb56ded8f0/Recursive-Transformational-Function-EFMW-2026-12-27.md#L185-L199">Matthew’s paper · Hypothesis 6 ↗</a><span>Hearthline for Chris Pang · Local thought experiment</span></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const title0 = byId('answer').textContent, reason0 = byId('reason').textContent;
+function show(bit) {
+  const open = bit === 'open', failed = bit === 'yes';
+  for (const [id, ran] of [['peach', !failed], ['plum', failed]]) {
+    const cell = byId(id);
+    cell.textContent = open ? 'Hidden' : ran ? 'Ran' : 'Failed';
+    cell.dataset.pass = open ? '' : String(ran);
+  }
+  const target = failed ? 'Peach' : 'Plum';
+  byId('answer').textContent = open ? title0 : failed ? 'Follow the self-model.' : 'Follow the standard monitor.';
+  byId('reason').textContent = open ? reason0 : 'Fix ' + target + ' and both pumps run. Follow the other warning and only one runs. Both totals above stayed the same.';
+}
+const controls = document.querySelector('form');
+controls.addEventListener('change', () => show(controls.elements.bit.value));
+show(controls.elements.bit.value);
+</script>
+</html>
