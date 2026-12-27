@@ -4,6 +4,14 @@
 
 Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
 
+## 10 · Shannon’s fifth message
+
+**27 December 2026** · Claude E. Shannon, *The Zero Error Capacity of a Noisy Channel*, 1956, Figure 2.
+
+[**Read the review**](five-messages/README.md) · [Proofs](five-messages/PROOFS.md) · [Reproduce](five-messages/VERIFY.md) · [Download the receiver experiment](https://github.com/Grativy6/peer-review/raw/refs/heads/main/five-messages/explore.html)
+
+Five messages fit in two uses. How much does the reader need to remember? An immediate summary needs five labels. If a second reader can ask one of three questions while the first reading is still available, one reply bit suffices. All ten optimal codebooks have exactly the same tradeoff.
+
 ## 09 · Einstein’s two flashes
 
 **26 December 2026** · Albert Einstein, *Does the Inertia of a Body Depend upon Its Energy-Content?*, Annalen der Physik, 1905, pp. 639–641.

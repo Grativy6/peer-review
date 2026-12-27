@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Shannon’s fifth message</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202a36;background:#f8f4e8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:clamp(12px,3.5vw,36px)}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(2.05rem,6.5vw,4.1rem)/1.08 Georgia,serif;letter-spacing:-.042em}h1{margin:11px 0 14px}
+h2{font-size:clamp(1.42rem,3.8vw,2rem);margin:13px 0 8px}
+.kicker,small{font:bold 11px/1.3 system-ui;color:#76572e;letter-spacing:.13em;text-transform:uppercase}
+.kicker{display:flex;gap:14px;align-items:center}.kicker:after{content:"";flex:1;height:1px;background:#c6baa2}
+header p{max-width:72ch}
+.strip{display:flex;align-items:center;gap:7px;margin:13px 0 19px}
+.strip b{font:600 1.12rem ui-monospace,monospace;display:block;border:1px solid #d0c1a6;border-radius:4px;background:#fffaf0;padding:6px 10px;color:#76421b}
+.strip span{font-size:.84rem;color:#604c33;margin-right:4px}
+nav{display:flex;gap:6px;margin:10px 0}
+button{font:600 .92rem/1.2 system-ui;color:#243943;background:#fffdf7;border:1px solid #bab6a7;border-radius:7px;min-height:42px;padding:9px 6px;cursor:pointer;flex:1;touch-action:manipulation}
+button[aria-pressed=true]{background:#19564d;color:white;border-color:#19564d}
+button:hover{border-color:#b45825}button:focus-visible,summary:focus-visible{outline:3px solid #d16631;outline-offset:2px}
+#choices button{font-variant-numeric:tabular-nums}
+#rule{font-size:.92rem;color:#4d5c5b}
+.board{margin:16px 0 12px;border-radius:16px;background:#152e40;color:#fffaf0;padding:20px;display:grid;grid-template-columns:1.35fr 1fr;gap:24px}
+#grid{display:grid;grid-template-columns:23px repeat(5,1fr);gap:6px;text-align:center;align-items:center}
+#grid button,#grid .empty{font:600 1.04rem ui-monospace,monospace;color:#143c40;background:#baebdd;border:2px solid transparent;margin:0;padding:0;min-height:0;height:clamp(38px,6.6vw,55px);display:grid;place-items:center}
+#grid button.bad{background:#ffac83;color:#531d12}
+#grid button.chosen{outline:2px solid #ffe091;outline-offset:1px}
+#grid button.partner{border-color:#fec654;box-shadow:inset 0 0 0 2px #183c50}
+#grid .empty{background:#213f51;color:#8ba4ad;border-radius:7px}
+#grid .idx{color:#dde7e6;font:500 .93rem ui-monospace,monospace}
+#grid button:hover{border-color:#fff}.board small{color:#c1dadd}
+.gridTitle{padding-left:26px;font-size:.83rem;text-align:center;color:#c2d8dd;margin-bottom:6px}
+.count{font:normal clamp(2.1rem,5vw,3.45rem)/1.2 Georgia,serif;margin:4px 0 11px;color:#ffdfa7;font-variant-numeric:tabular-nums}
+#explain{margin:10px 0;color:#d3e3e6;font-size:.94rem}
+#result{font-weight:600;color:#ffdea6}
+#history{font:bold 1.04rem ui-monospace,monospace;padding:10px 0;border-top:1px solid #56717f;}
+.legend{color:#beccd3;font-size:.82rem;margin-top:8px}
+#keys{font:normal .99rem/1.65 ui-monospace,monospace;padding:11px 14px;background:#e5e7d7;color:#1a4945;border-left:4px solid #33755e;margin:10px 0}
+#mapping{font-size:.93rem}details{padding-top:14px}details p{margin:8px 0}
+summary{cursor:pointer;font-weight:bold}
+footer{font-size:.83rem;color:#535b60;margin-top:18px;border-top:1px solid #d9cfbc;padding:13px 0}
+@media(max-width:650px){.board{grid-template-columns:1fr;gap:13px;padding:14px}.count{font-size:2rem;display:inline-block;margin:0 0 4px 7px}#grid button,#grid .empty{height:41px}.strip span{display:none}.strip b{flex:1;text-align:center;padding:6px 1px}button{font-size:.83rem}#keys{font-size:.83rem;padding:8px 7px}.legend{font-size:.77rem}}
+</style></head><body><main>
+<header>
+<div class="kicker">Review 10 &nbsp; / &nbsp; Claude Shannon, 1956</div>
+<h1>The fifth message</h1>
+<p>Each digit either arrives as sent or moves one step clockwise, with 4 wrapping to 0. Shannon chose five pairs that can always be distinguished. Can a reader forget part of the first reading and still decode the message?</p>
+<div class="strip"><span>Possible messages</span><b>00</b><b>12</b><b>24</b><b>31</b><b>43</b></div>
+</header>
+<nav id="mode"><button id="early">Save a label immediately</button><button id="ask">Let the second reader ask</button></nav>
+<nav id="choices" aria-label="Receiver options"></nav>
+<p id="rule"></p>
+<section class="board">
+<div>
+<div class="gridTitle">Second reading → &nbsp; · &nbsp; First reading ↓</div>
+<div id="grid"></div>
+<p class="legend">Cells show sent pairs. Orange = wrong guess. Dashes are impossible. Tap a cell to trace it.</p>
+</div>
+<div aria-live="polite">
+<small>Correct histories</small><div class="count" id="count"></div>
+<div id="history"></div><div id="result"></div><p id="explain"></p>
+</div>
+</section>
+<h2 id="which"></h2>
+<p id="mapping"></p>
+<div id="keys"></div>
+<details><summary>Why the timing matters</summary>
+<p>In the first mode the stored label is the only record of the first reading. The second reader gets that label and the full second digit. Each button uses an optimal partition for its size. Tied guesses favor the smaller message number.</p>
+<p>In the second mode the first reader holds the full first digit until a question arrives. The question comes from the second reader, who already knows the second digit. Both communications are internal to the receiver. No feedback reaches the sender.</p>
+<p>The count uses five equally likely messages and two independent, equally likely alternatives on each use. Always getting 20 right is a guarantee for every allowed history, regardless of the positive probabilities.</p>
+</details>
+<footer>Chris Pang with Hearthline · A receiver experiment using Shannon’s Figure 2. The receiver restriction is our addition. Everything runs offline.</footer>
+</main><script>
+'use strict';
+const el=id=>document.getElementById(id),sent=['00','12','24','31','43'];
+const records=[];
+for(let i=0;i<5;i++)for(let a=0;a<2;a++)for(let b=0;b<2;b++)records.push({i,y:(i+a)%5,z:(2*i+b)%5});
+const solo=['00000','00111','00112','00123','01234'];
+const paired=[
+ {ask:'00000',rules:['01234']},
+ {ask:'00011',rules:['00122','01110']},
+ {ask:'00112',rules:['00111','01100','00110']}
+];
+let question=false,index=3;
+function configure(){
+ for(const [id,yes] of [['early',!question],['ask',question]])el(id).setAttribute('aria-pressed',String(yes));
+ el('choices').replaceChildren();
+ const options=question?['1 question • 5 replies','2 questions • 3 replies','3 questions • 2 replies']:['1 label','2 labels','3 labels','4 labels','5 labels'];
+ options.forEach((txt,k)=>{const b=document.createElement('button');b.textContent=txt;b.onclick=()=>{index=k;paint()};el('choices').append(b)});
+ paint();
+}
+function paint(){
+ [...el('choices').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===index)));
+ const scheme=question?paired[index]:{ask:'00000',rules:[solo[index]]};
+ el('rule').textContent=question?'Keep the first reading available. The second reader chooses a question, and the first reader sends back one reply.':'Store just one of '+(index+1)+' possible labels for the first reading. Try four labels, then five.';
+ const lookup=new Map();
+ for(const r of records){
+   r.q=+scheme.ask[r.z];r.mark=+scheme.rules[r.q][r.y];r.key=r.z+'-'+r.mark;
+   if(!lookup.has(r.key))lookup.set(r.key,[0,0,0,0,0]);
+   lookup.get(r.key)[r.i]++;
+ }
+ for(const r of records){const counts=lookup.get(r.key);r.guess=counts.indexOf(Math.max(...counts))}
+ const good=records.filter(r=>r.i===r.guess).length;
+ el('count').textContent=good+' / 20';
+ el('which').textContent=question?'Choose a row rule after seeing the column':'What did the first reader keep?';
+ el('mapping').textContent=question?'Use the second digit to pick a rule. In that rule, look up the first digit to get the reply.':'Reading from left to right, look up the label for the first digit. If two digits have the same label, the second reader can’t tell those rows apart from the label alone.';
+ let key='Digit     0 1 2 3 4\n';
+ if(question)key+='Question  '+[...scheme.ask].join(' ')+'\n';
+ key+=scheme.rules.map((s,i)=>(question?'Rule '+i+'    ':'Label     ')+[...s].join(' ')).join('\n');
+ el('keys').style.whiteSpace='pre';el('keys').textContent=key;
+ const grid=el('grid');grid.replaceChildren();
+ function add(n,cls){let z=document.createElement('span');z.className=cls;z.textContent=n;grid.append(z)}
+ add('','idx');for(let c=0;c<5;c++)add(c,'idx');
+ for(let y=0;y<5;y++){
+   add(y,'idx');
+   for(let z=0;z<5;z++){
+    const r=records.find(v=>v.y===y&&v.z===z);
+    if(!r){add('–','empty');continue}
+    const button=document.createElement('button');button.textContent=sent[r.i];r.button=button;
+    button.setAttribute('aria-label','Read '+r.y+' then '+r.z+', sent '+sent[r.i]+(r.i===r.guess?', decoded correctly':', missed'));
+    button.classList.toggle('bad',r.guess!==r.i);button.onclick=()=>pick(r);grid.append(button);
+   }
+ }
+ pick(records.find(r=>r.guess!==r.i)||records.find(r=>r.y===0&&r.z===3));
+}
+function pick(r){
+
+ for(const t of records){t.button.classList.toggle('chosen',t===r);t.button.classList.toggle('partner',t!==r&&t.key===r.key)}
+ el('history').textContent='Sent '+sent[r.i]+' → saw '+r.y+r.z;
+ el('result').textContent=(question?'Question '+r.q+' · reply ':'Saved label ')+r.mark+' · guess '+sent[r.guess];
+ const other=[...new Set(records.filter(t=>t.key===r.key&&t.i!==r.i).map(t=>sent[t.i]))];
+ el('explain').textContent=other.length?'The same record also fits '+other.join(', ')+'. The reader must give the same answer each time it sees this record.':'This record identifies '+sent[r.i]+' uniquely. No other message can produce it.';
+}
+el('early').onclick=()=>{question=false;index=3;configure()};
+el('ask').onclick=()=>{question=true;index=2;configure()};configure();
+</script></body></html>
