@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The first digit · Turing’s correction</title>
+<style>
+:root{color-scheme:light;--ink:#1e2e42;--paper:#faf7ee;--rule:#ccc7b7;--rust:#ac421f;--green:#096253;--mono:Consolas,'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#ece9dd;color:var(--ink);font:17px/1.46 Georgia,serif}
+main{max-width:1072px;margin:auto;padding:30px 34px 20px}
+header,footer,.cap,.slider,.row,.buttons,.ruler,.label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,.cap,footer,.label,.ticketTitle{font:700 12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+header{border-bottom:2px solid;padding-bottom:10px}
+.mark{display:inline-block;vertical-align:middle;margin-right:7px;width:28px;height:15px;background:radial-gradient(circle at 37% 50%,var(--green) 30%,transparent 34%),radial-gradient(circle at 60% 50%,var(--rust) 30%,transparent 34%);border:1px solid;border-radius:10px}
+h1{font-size:clamp(36px,5.7vw,66px);font-weight:400;line-height:1.05;letter-spacing:-.043em;margin:28px 0 10px}
+h1 em{color:var(--rust);font-weight:400}
+p{margin:0 0 12px}
+.intro{max-width:740px;font-size:clamp(18px,2vw,21px);margin-bottom:20px}
+.slider{padding:12px 0;border-block:1px solid #aba998;margin-bottom:18px;gap:20px}
+label{font-size:18px;white-space:nowrap}
+output{font:bold 21px var(--mono);color:var(--rust);display:inline-block;min-width:3ch;text-align:right}
+input{accent-color:var(--rust);min-width:80px;flex:1;height:30px;cursor:ew-resize}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #196dcc;outline-offset:4px}
+.formula{font:16px var(--mono);min-width:14ch;text-align:right}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+section{min-width:0;padding:23px 26px 24px;border-radius:4px;background:var(--paper);box-shadow:0 2px 4px #67604a1c}
+.cap{border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:14px}
+a{color:inherit}
+.cap span+span{color:var(--rust)}
+.row{justify-content:flex-start;gap:16px;margin-bottom:7px}
+.big{font:normal 64px/1.12 Georgia;color:var(--rust);letter-spacing:-.05em}
+.row span{font:16px/1.3 var(--mono);max-width:200px}
+.meter{margin:20px 3px 18px}
+.ruler{background:linear-gradient(to right,var(--ink) 1px,transparent 1px) left bottom/6.25% 10px repeat-x;border-right:1px solid;height:58px;position:relative;isolation:isolate}
+.ruler:before{content:"";position:absolute;bottom:0;width:100%;height:2px;background:var(--ink)}
+.ruler:after{content:"";position:absolute;left:50%;top:0;height:66px;border-left:1px dashed var(--ink)}
+.bar{position:absolute;left:0;right:0;height:14px;top:15px;border:1px solid var(--ink);background:#e4ddc8;border-radius:2px}
+.later{position:absolute;top:11px;height:22px;background:#efbc91;width:50%;border:1px solid var(--rust)}
+.dot{position:absolute;top:14px;width:16px;height:16px;border-radius:50%;border:2px solid var(--paper);background:var(--rust);transform:translateX(-50%);z-index:1}
+#minus{left:37.5%}#plus{left:62.5%}
+.label{font-size:12px;letter-spacing:.03em;margin-top:9px;text-transform:none}
+.label span{width:33%}.label span:nth-child(2){text-align:center;font:bold 20px Georgia}.label span:last-child{text-align:right}
+.buttons{justify-content:flex-start;flex-wrap:wrap;gap:8px}
+button{border-radius:4px;padding:11px 17px;background:var(--ink);font:bold 16px var(--mono);color:var(--paper);cursor:pointer;border:1px solid var(--ink)}
+button:hover,button[aria-pressed=true]{background:var(--rust);border-color:var(--rust)}
+#clear{background:transparent;color:var(--ink);padding:11px;border-color:transparent;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#what{border-left:3px solid var(--rust);margin:17px 0 0;padding:0 0 0 13px;font-size:16px;min-height:72px}
+#what b{color:var(--rust)}
+.green{background:#103e3b;color:#fff8e7}
+.green .cap{border-color:#77948a}.green .big,.green .cap span+span{color:#b4e7cc}
+.green p{font-size:16px;}
+.ticket{background:#faf1d9;color:#173934;margin:18px 0 15px;position:relative;padding:18px 15px}
+.ticket:before,.ticket:after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle,#103e3b 2.6px,transparent 3px) center/15px 10px}
+.ticket:before{top:1px}.ticket:after{bottom:1px}
+.ticketTitle{font-size:11px;color:var(--green);padding-bottom:6px}
+#strip{font:700 16px/1.23 var(--mono);letter-spacing:1px;overflow-wrap:anywhere}
+#strip span{display:inline-block;margin-right:.46em}
+#strip .end{background:#f2cc9e}
+#next{color:#c5ebd6;margin-bottom:0;font-size:15px}
+#plan{margin-top:12px;padding:9px 12px;background:#ffe4b8;border-color:#ffe4b8;color:#183834;font-size:14px;white-space:normal}
+#plan:hover{background:white}#plan:focus-visible{outline-color:white}
+details{border-block:1px solid #aba998;margin-top:19px}
+summary{cursor:pointer;font-size:19px;padding:14px 0}
+.note{max-width:780px;padding:2px 1px 13px}
+.note p{margin-bottom:9px}
+footer{font-size:11px;letter-spacing:.04em;margin-top:16px;flex-wrap:wrap}
+@media(max-width:780px){
+main{padding:18px 16px}.grid{grid-template-columns:1fr}.slider{gap:7px 16px;flex-wrap:wrap}.formula{font-size:15px;min-width:auto}input{order:3;flex-basis:100%;margin:0}
+section{padding:19px 17px}.row span{font-size:14px}.big{font-size:56px}header,.cap{font-size:11px;letter-spacing:.06em}header .mark{display:none}h1{margin-top:21px}button{font-size:15px;padding:11px 13px}#clear{padding:10px 5px}
+}
+@media(max-width:384px){header,.cap{font-size:10px}.label{font-size:10px}.buttons{gap:6px}button{padding:11px 9px}label{font-size:16px}.formula{font-size:14px}#strip{font-size:14px}section{padding:17px 13px}}
+</style>
+</head>
+<body>
+<main>
+<header><span><i class="mark"></i>Peer review &nbsp; / &nbsp; 11</span><span>A. M. Turing &nbsp; · &nbsp; p. 546</span></header>
+<h1>Can you print <em>one digit</em> yet?</h1>
+<p class="intro">Each report halves the interval around ½. You can wait as long as you like. Once a digit hits the paper, you can’t take it back.</p>
+<div class="slider">
+<label for="n">Reports <output id="num" for="n">100</output></label>
+<input id="n" type="range" min="1" max="200" value="100" step="1">
+<div class="formula">Width 2<sup id="exp">−101</sup></div>
+</div>
+<noscript>Turn on JavaScript for the local arithmetic.</noscript>
+<div class="grid">
+<section aria-labelledby="binary">
+<div class="cap" id="binary"><span>01 / Ordinary binary</span><span>First place</span></div>
+<div class="row"><div class="big" id="guess">0.?</div><span>Which side<br>of halfway?</span></div>
+<p>Pick a digit. I’ll show you one way the reports could continue that would make you regret it.</p>
+<div class="meter" role="img" aria-label="The entire latest interval, magnified. Two possible limits lie on opposite sides of one half.">
+<div class="ruler"><div class="bar"></div><div class="later" id="later" hidden></div><div class="dot" id="minus"></div><div class="dot" id="plus"></div></div>
+<div class="label"><span>0.0…</span><span>½</span><span>0.1…</span></div>
+</div>
+<div class="buttons"><button id="zero" aria-pressed="false">Print 0</button><button id="one" aria-pressed="false">Print 1</button><button id="clear">Wait</button></div>
+<div id="what" aria-live="polite"></div>
+</section>
+<section class="green" aria-labelledby="signed">
+<div class="cap" id="signed"><span>02 / Signed digits</span><span>Header 0</span></div>
+<div class="row"><div class="big" id="count">174</div><span id="meaning">safe signs<br>at this width</span></div>
+<p>Use + or − with weights 2/3, 4/9, 8/27 and so on. The two choices overlap. Every number in your interval can start with the same signs.</p>
+<div class="ticket"><div class="ticketTitle">A shared beginning &nbsp; / &nbsp; groups of 8</div><div id="strip" aria-hidden="true"></div></div>
+<p id="next" aria-live="polite"></p>
+<button id="plan">Try a new tape at sign 173</button>
+</section>
+</div>
+<details><summary>How can both printers be right?</summary>
+<div class="note">
+<p><b>Ordinary binary.</b> Below ½ the first bit must be 0. Above ½ it must be 1. At ½ either spelling is allowed. The dots sit a quarter of the current radius to either side. After you print, the orange interval is a possible next report. It still crosses ½. Imagine every later report centered on the remaining dot, shrinking forever.</p>
+<p><b>Turing’s signed tail.</b> With the integer part fixed to zero the range is [−2, 2]. A first minus covers [−2, 2/3], a plus covers [−2/3, 2]. The printer moves toward the midpoint, choosing plus on a tie. After k signs the remaining radius is twice (2/3)<sup>k</sup>. Any window no wider than that radius can share k signs. The guarantee is sharp over all positions of the window.</p>
+<p><b>What the count means.</b> We start with the largest block guaranteed at this width, anywhere in range. A particular window may allow more. The overlap spends extra digits to keep future choices open. Each sign carries less precision than a binary place.</p>
+<p><b>Two tapes, one measurement.</b> At 100 reports, keep the first 172 signs. Going toward the midpoint ends in +− and stalls. On a new tape try −+++ instead. All 176 signs work for this window. A 177-sign prefix can span at most 4 × (2/3)<sup>177</sup>, less than the report width. No further sign is possible without narrowing the interval.</p>
+<p><b>Try it.</b> Move the slider back to one report. Print 0, then 1. The two runs use different continuations of the same history. The paper experiment tests a finite observer. The proof for a reader who can inspect the entire program needs an extra argument.</p>
+</div></details>
+<footer><span>Chris Pang &nbsp; / &nbsp; The first digit</span><span>Offline · Exact integer arithmetic</span></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const abs=x=>x<0n?-x:x;
+let planned=false;
+function report(usePlan=false){
+  const n=Number(el("n").value);
+  planned=usePlan&&n===100;
+  el("num").textContent=n;
+  el("exp").textContent="−"+(n+1);
+  const den=1n<<BigInt(n+2);
+  let a=1n,b=1n,c=0n,signs="";
+  // Prefix center c/b, next weight 2a/(3b), report radius 1/den.
+  function covers(x,u,v){return abs(2n*x-v)*den+2n*v<=4n*u*den}
+  while(planned?signs.length<176:3n*b<=2n*a*den){
+    const plus=planned&&signs.length>=172?signs.length>172:2n*c<=b;
+    signs+=plus?"+":"−";
+    a*=2n;b*=3n;c=3n*c+(plus?a:-a);
+    if(!covers(c,a,b))throw Error("Interval escaped");
+  }
+  el("count").textContent=signs.length;
+  el("meaning").innerHTML=planned?"safe signs<br>for this window":"safe signs<br>at this width";
+  const chunks=signs.match(/.{1,8}/gu);
+  el("strip").replaceChildren(...chunks.map((s,i)=>{
+    const t=document.createElement("span");
+    t.textContent=s;
+    if(i===chunks.length-1)t.className="end";
+    return t;
+  }));
+  const another=[-1n,1n].some(d=>covers(3n*c+d*2n*a,2n*a,3n*b));
+  if(planned&&(another||4n*a*den>=3n*b))throw Error("Unexpected extra room");
+  el("next").textContent=planned?
+    "Same first 172 signs. Change +− to −+++ on a new tape and two more fit. No 177-sign block spans this interval.":
+    "After these "+signs.length+" signs, "+(another?
+    "this window has room for at least one extra sign beyond the general guarantee.":
+    "neither next sign covers the whole window. Continuing this tape needs more evidence.");
+  el("plan").textContent=planned?"Compare with the 174-sign tape":n===100?"Try a new tape at sign 173":"Try two tapes at 100 reports";
+  choose(null);
+}
+function choose(i){
+  const n=Number(el("n").value),wait=i===null;
+  el("guess").textContent="0."+(wait?"?":i);
+  el("zero").setAttribute("aria-pressed",String(i===0));
+  el("one").setAttribute("aria-pressed",String(i===1));
+  el("later").hidden=wait;
+  el("later").style.left=i===0?"37.5%":"12.5%";
+  el("plus").hidden=i===1;el("minus").hidden=i===0;
+  const offset="2<sup>−"+(n+4)+"</sup>";
+  el("what").innerHTML=wait?
+    "<b>Both dots still fit.</b> We’ve magnified your latest report. The limits ½ ± "+offset+" agree with every report so far.":
+    "<b>It could start with "+(1-i)+".</b> Center report "+(n+1)+" and all later reports at ½ "+(i===0?"+":"−")+" "+offset+". Keep halving the width. That dot is the limit.";
+}
+el("n").oninput=()=>report();
+el("plan").onclick=()=>{el("n").value=100;report(!planned)};
+el("zero").onclick=()=>choose(0);
+el("one").onclick=()=>choose(1);
+el("clear").onclick=()=>choose(null);
+report();
+</script>
+</body>
+</html>

@@ -4,6 +4,14 @@
 
 Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
 
+## 11 · Turing and the first digit
+
+**27 December 2026** · A. M. Turing, *On Computable Numbers*, and its correction, pp. 545–546.
+
+[**Read the review**](first-digit/README.md) · [Proofs](first-digit/PROOFS.md) · [Reproduce](first-digit/VERIFY.md) · [Download the two printers](https://github.com/Grativy6/peer-review/raw/refs/heads/main/first-digit/explore.html)
+
+After 100 shrinking intervals, even the first ordinary binary digit can still be undecided. With Turing’s signed representation the same report supports 176 signs. A printer that always steps toward the midpoint stalls at 174. Those two signs are the largest possible loss for any fixed window. Check the bound by hand with a four-sign example.
+
 ## 10 · Shannon’s fifth message
 
 **27 December 2026** · Claude E. Shannon, *The Zero Error Capacity of a Noisy Channel*, 1956, Figure 2.
