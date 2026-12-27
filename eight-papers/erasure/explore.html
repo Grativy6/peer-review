@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What survives erasure? · APCI</title>
+<style>
+:root{color-scheme:light;--ink:#192f43;--muted:#425667;--rule:#bfc5bb;--paper:#fcf9ef;--green:#006551;--lit:#98f0cb;--clay:#a2401a;--mono:Consolas,'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#e9eae0;color:var(--ink);font:17px/1.44 Georgia,serif}
+main{max-width:1110px;padding:25px 32px;margin:auto}
+header,.row,footer,.actions,.presets,.stats,.controls{display:flex;justify-content:space-between;gap:10px;align-items:center}
+header,footer,.tag,label,.eyebrow,.preset,.rail,.tiny{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+header{border-bottom:2px solid var(--ink);padding-bottom:11px}
+header span:first-child:before{content:"";display:inline-block;width:24px;height:10px;margin-right:9px;background:repeating-linear-gradient(90deg,var(--green) 0 3px,transparent 3px 6px)}
+h1,h2{font-weight:400;line-height:1.05;letter-spacing:-.04em}
+h1{font-size:clamp(42px,5.8vw,66px);margin:25px 0 10px}h1 i{color:var(--green)}
+h2{font-size:28px;margin:12px 0}
+p{margin:9px 0 12px}.intro{max-width:785px;font-size:19px;margin-bottom:19px}
+button,select{font:600 14px/1.35 'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);border:1px solid #aab4aa;border-radius:5px;padding:9px 13px;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#d8ede0}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #2581ec;outline-offset:3px}
+.presets{justify-content:flex-start;flex-wrap:wrap;gap:7px;margin:12px 0 16px}
+.presets button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.preset{margin-right:4px}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:17px;align-items:start}
+section{min-width:0;border:1px solid #c3c9bb;background:var(--paper);border-radius:7px;padding:19px 22px 21px;box-shadow:0 2px 5px #142c3810}
+.eyebrow{color:var(--green);border-bottom:1px solid var(--rule);padding-bottom:10px}
+.text,.note{font:15px/1.45 'Segoe UI',Arial,sans-serif;color:var(--muted)}
+.board{background:#142f40;border-radius:5px;margin:15px 0;padding:15px 16px 18px}
+.rail{display:flex;align-items:center;color:#cfddd8;gap:7px;font-size:11px;margin:0 0 8px}
+.rail:after{content:"";border-top:1px solid #749799;flex:1}
+.bank{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.bank+.rail{margin-top:17px}
+.bank button{border:1px solid #669887;background:#1a4c4f;color:#ecfff6;display:flex;flex-direction:column;gap:5px;align-items:center;padding:9px 3px;position:relative;min-height:95px}
+.bank button:hover{border-color:white}
+.bank button[aria-pressed=false]{background:#233943;color:#d6dcda;border:1px dashed #839794}
+.bank button b{font:normal 30px/1 var(--mono);color:var(--lit)}.bank button[aria-pressed=false] b{color:#ffbf89}
+.bank button small,.bank button span{font:600 11px/1.3 var(--mono);letter-spacing:.035em}
+.bank button small:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lit);margin-right:6px}
+.bank button[aria-pressed=false] small:before{background:#eea470}
+.bank button[data-key=yes]:after{content:"◆";font-size:10px;color:#ffc687;position:absolute;right:8px;top:8px}
+.stats{align-items:stretch;gap:6px}
+.stats div{flex:1;text-align:center;border-right:1px solid var(--rule)}
+.stats div:last-child{border:0}
+.stats b{font:normal clamp(24px,3.4vw,35px)/1.2 Georgia;display:block}
+.tiny{font-size:11px;letter-spacing:.03em}.note{font-size:14px;margin:10px 0}
+.controls{margin:15px 0 0;flex-wrap:wrap}
+select{flex:1;min-width:170px}
+.tag{display:inline-block;color:#963610;background:#f4dcc6;font-size:11px;padding:4px 8px;border-radius:3px;letter-spacing:.04em}
+.tag[data-exact=true]{background:#d4efdf;color:#005440}
+#outcome{font-size:clamp(27px,3.2vw,36px);margin-bottom:10px}
+.reads{margin:15px 0 13px;padding:13px 0 8px;border-block:1px solid var(--rule)}
+.labels,.world{display:grid;grid-template-columns:.6fr 1.65fr 1.5fr;gap:7px;align-items:center}
+.labels{font:700 11px var(--mono);letter-spacing:.03em;text-transform:uppercase;margin-bottom:7px}
+.world{font:600 16px/1.4 var(--mono);padding:4px 0}
+.world span:last-child,.labels span:last-child{text-align:right}
+.world .val{color:var(--clay)}
+.world .val[data-ok=true]{color:var(--green)}
+#common{font:14px/1.4 var(--mono);overflow-wrap:anywhere;margin:8px 0}
+#reason{font:14px/1.45 'Segoe UI',Arial,sans-serif;margin:10px 0 12px;color:var(--muted)}
+#repair{background:#ffdb91;border-color:#d5ac5f;flex:1}
+#repair:hover{background:#ffc96a}
+.actions{flex-wrap:wrap}.actions button{padding:9px 11px}
+[hidden]{display:none!important}
+details{border-block:1px solid var(--rule);margin:19px 0 16px;padding:13px 0}
+summary{cursor:pointer;font-size:19px}
+details p{max-width:810px}
+code{font:15px var(--mono)}
+footer{font-size:11px;flex-wrap:wrap}
+@media(max-width:900px){main{padding:21px 18px}.grid{gap:12px}section{padding:16px}.bank{gap:6px}.bank button[data-key=yes]:after{right:3px}.world{font-size:15px}}
+@media(max-width:770px){.grid{grid-template-columns:minmax(0,1fr)}main{padding:18px 13px}header,.eyebrow{font-size:11px}.bank button{min-height:80px}.intro{font-size:18px}.preset{width:100%}h1{margin-top:17px}.presets button{padding:8px 10px}section{padding:15px}.stats b{font-size:29px}}
+@media(max-width:410px){header,footer,.eyebrow{font-size:10px;letter-spacing:.045em}header span:first-child:before{display:none}.rail,.bank button small,.bank button span,.tiny{font-size:10px;letter-spacing:0}.bank button[data-key=yes]:after{font-size:7px;right:4px;top:4px}.board{padding:12px 9px}.world{font-size:13px}.stats b{font-size:24px}.labels{font-size:10px}section{padding:13px}h1{font-size:39px}.actions button{font-size:13px}}
+</style></head>
+<body><main>
+<header><span>APCI / Review 13</span><span>Paper 7 · Lemma 5.2</span></header>
+<h1>What survives <i>erasure?</i></h1>
+<p class="intro">Eight edges report on four hidden numbers. Six edges are still live. Can you tell what edge 8 would have said?</p>
+<noscript>Enable JavaScript for the offline experiment.</noscript>
+<div class="presets" id="presets"><span class="preset">Try a pattern</span>
+<button data-m="119" data-q="8">Keep six</button><button data-m="141" data-q="2">Keep 1, 3, 4, 8</button><button data-m="170" data-q="1">Keep 2, 4, 6, 8</button><button data-m="15" data-q="8">Side A</button><button data-m="255" data-q="all">All</button><button data-m="0" data-q="all">None</button></div>
+<div class="grid">
+<section>
+<div class="eyebrow">01 / Evidence</div>
+<h2>Switch the edges</h2>
+<p class="text">Select an edge to cut or restore it. Live numbers are the only readings a decoder receives.</p>
+<div class="board"><div class="rail">Side A</div><div class="bank" id="left"></div><div class="rail">Side B</div><div class="bank" id="right"></div></div>
+<div class="stats"><div><b id="kept"></b><span class="tiny">Kept weight</span></div><div><b id="rank"></b><span class="tiny">Source rank</span></div><div><b id="size"></b><span class="tiny">Inputs left</span></div></div>
+<p class="note">Each edge weighs ¼. Only 4 and 8 (◆) include the fourth number directly. Either complete side is sufficient.</p>
+</section>
+<section>
+<div class="eyebrow">02 / Requested answer</div>
+<div class="controls"><label for="target">Recover</label><select id="target"><option value="8">Edge 8</option><option value="4">Edge 4</option><option value="low">Low part at 4</option><option value="d">Fourth number d</option><option value="all">All four numbers</option><option value="1">Edge 1</option><option value="2">Edge 2</option><option value="3">Edge 3</option><option value="5">Edge 5</option><option value="6">Edge 6</option><option value="7">Edge 7</option></select></div>
+<div aria-live="polite"><h2 id="outcome"></h2><span class="tag" id="status"></span></div>
+<div class="reads"><div class="labels"><span>Case</span><span>a · b · c · d</span><span>Answer</span></div><div class="world"><span>I</span><span id="u"></span><span class="val" id="ans1"></span></div>
+<div class="world" id="pair"><span>II</span><span id="v"></span><span class="val" id="ans2"></span></div>
+<div id="common"></div></div>
+<div id="reason"></div>
+<div class="actions"><button id="repair"></button><button id="sample">Change input</button></div>
+<p id="tip" class="note"></p>
+</section>
+</div>
+<details><summary>What are these readings measuring?</summary>
+<p>All arithmetic wraps at 11. Write the source as (a, b, c, d). At position t, a plain edge reads <code>a + bt + ct²</code>. Edges 4 and 8 add <code>dt³</code>. Three different plain edges determine the quadratic. With one more edge carrying the last term the source is determined.</p>
+<p>In the opening pattern, try asking for the low part at 4. It is determined even though edge 4 itself is missing. Then ask about edge 8 and restore edge 4. The repair is exact for every input.</p>
+<p>In the two mixed patterns, changes to the first three numbers can cancel an actual change in d at both 4 and 8. Among all 70 four-edge selections, 17 lose a dimension, including those two.</p>
+<p>The demonstration enumerates all 14,641 possible inputs to find the ones with the live readings. Suggested repairs minimize the number of restored edges. If another edge works just as well, it is preferred to the requested edge itself.</p>
+<p>This is a finite model of a rank estimate. It does not reconstruct the arithmetic graph or decide the Birch and Swinnerton-Dyer conjecture.</p>
+</details>
+<footer><span>Chris Pang · That does not follow</span><span>Field of 11 elements · exact arithmetic</span></footer>
+</main>
+<script>
+"use strict";
+const g=id=>document.getElementById(id);
+const mod=x=>((x%11)+11)%11;
+const index=Array.from({length:8},(_,i)=>i);
+const indices=m=>index.filter(i=>m&(1<<i));
+const low=([a,b,c],t)=>mod(a+b*t+c*t*t);
+const read=(x,i)=>mod(low(x,i+1)+([3,7].includes(i)?x[3]*(i+1)**3:0));
+const outputs=x=>index.map(i=>read(x,i));
+const answer=(x,q)=>q==="all"?x.join(" "):q==="d"?x[3]:q==="low"?low(x,4):read(x,+q-1);
+const inputs=Array.from({length:11**4},(_,n)=>{
+ const x=[3,2,1,0].map(i=>Math.floor(n/(11**i))%11);
+ const zeros=outputs(x).reduce((s,y,i)=>y===0?s|(1<<i):s,0);
+ return {x,zeros}
+});
+const cache=[];
+const valid=(m,q)=>{
+  const k=kernel(m);
+  return q==="all"?k.length===1:!k.some(r=>answer(r,q)!==0);
+};
+function kernel(m){
+  if(!cache[m])cache[m]=inputs.filter(r=>(r.zeros&m)===m).map(r=>r.x);
+  return cache[m];
+}
+function best(m,q){
+ const available=255^m,unwanted=Number.isInteger(+q)?(1<<(+q-1)):0;
+ const all=[];
+ for(let z=available;z;z=(z-1)&available)all.push(z);
+ all.sort((x,y)=>indices(x).length-indices(y).length||Number(!!(x&unwanted))-Number(!!(y&unwanted))||x-y);
+ return all.find(z=>valid(m|z,q))||0;
+}
+let mask=119,sample=0;
+const bases=[[0,0,0,0],[3,1,2,9],[7,4,6,2],[10,9,5,1]];
+function render(){
+ const base=bases[sample],y=outputs(base),q=g("target").value,sel=indices(mask);
+ const k=kernel(mask),rank=4-[1,11,121,1331,14641].indexOf(k.length);
+ const ok=valid(mask,q),number=q==="all"?k.length:ok?1:11;
+ const different=x=>q==="all"||answer(x,q)!==0;
+ const delta=k.find(x=>x[3]===1&&different(x))||k.slice(1).find(different)||k[1];
+ const other=delta&&base.map((v,j)=>mod(v+delta[j]));
+ const actor=(id,key,x)=>{
+   g(id).textContent=x.join(" ");
+   g(key).textContent=answer(x,q);
+   g(key).dataset.ok=String(ok)
+ };
+ actor("u","ans1",base);
+ g("pair").hidden=!other;
+ if(other)actor("v","ans2",other);
+ for(const i of index){
+   const el=g("e"+(i+1)),on=sel.includes(i);
+   el.setAttribute("aria-pressed",String(on));
+   el.setAttribute("aria-label","Edge "+(i+1)+(on?", live, reads "+y[i]:", erased"));
+   el.querySelector("b").textContent=on?y[i]:"–";
+   el.querySelector("small").textContent=on?"LIVE":"OFF";
+ }
+ document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.m===mask)));
+ g("kept").textContent=sel.length+" / 4";
+ g("rank").textContent=rank+" / 4";
+ g("size").textContent=k.length;
+ g("status").dataset.exact=String(ok);
+ g("status").textContent=ok?"Exact on this evidence":"Same evidence · different answers";
+ g("outcome").textContent=ok?"One possible answer":number.toLocaleString("en-US")+" possible answers";
+ g("common").textContent=(!other?"Receipt": "Both receipts")+" = ["+y.map((x,i)=>sel.includes(i)?x:"·").join(" ")+"]";
+ g("reason").textContent=ok?
+  (other?"The sources can differ, but the requested value is the same throughout this set.":"Only one source fits. Every question about it has a fixed answer."):
+  "Every deterministic reader gets the same live values in I and II. Its answer must be wrong in at least one case.";
+ if(other&&sel.some(i=>y[i]!==read(other,i)))throw Error("different receipts");
+ if(!ok&&(!other||answer(base,q)===answer(other,q)))throw Error("invalid collision");
+ g("repair").hidden=ok;
+ if(!ok){
+  const z=best(mask,q),edges=indices(z).map(i=>i+1);
+  g("repair").textContent="Restore "+(edges.length===1?"edge ":"edges ")+edges.join(", ");
+  g("repair").onclick=()=>{mask|=z;render()};
+  g("repair").dataset.restore=String(z);
+ }
+ g("tip").textContent=mask===119?"Try asking for the low part at 4. Does the answer survive the same erasure?":
+  (mask===141||mask===170)?"Both special edges are live. Other terms can hide a change in d.":"Changing the input leaves the erasure pattern and the requested question fixed.";
+}
+for(const i of index){
+ const e=document.createElement('button');e.id='e'+(i+1);
+ e.dataset.key=[3,7].includes(i)?"yes":"no";
+ e.innerHTML="<span>EDGE "+(i+1)+"</span><b></b><small></small>";
+ e.onclick=()=>{mask^=1<<i;render()};
+ g(i<4?'left':'right').append(e)
+}
+document.querySelectorAll('[data-m]').forEach(btn=>btn.onclick=()=>{
+ mask=Number(btn.dataset.m);sample=0;g("target").value=btn.dataset.q;render()
+});
+g("sample").onclick=()=>{sample=(sample+1)%bases.length;render()};
+g("target").onchange=render;
+render();
+</script></body></html>

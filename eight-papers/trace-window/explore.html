@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>One row · Proposition 1.4</title>
+<style>
+:root{color-scheme:light;--paper:#fbf8ee;--ink:#162d42;--teal:#006353;--orange:#a33e1a;--rule:#c8cbbe;--mono:Consolas,'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#e9eae0;font:17px/1.42 Georgia,serif}
+main{max-width:1100px;padding:26px 32px;margin:auto}
+header,footer,.row,.value,.metrics,.options,.numbers{display:flex;gap:10px;align-items:center;justify-content:space-between}
+header,footer,.kicker,.cap,label,.tag{font:700 12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+header{border-bottom:2px solid;padding-bottom:10px}header span:first-child:before{content:"";display:inline-block;background:var(--teal);width:9px;height:9px;border-radius:50%;margin-right:8px}
+h1,h2{font-weight:400;letter-spacing:-.045em;line-height:1.04}
+h1{font-size:clamp(39px,5.6vw,62px);margin:24px 0 12px}
+h1 em{color:var(--teal)}h2{font-size:30px;margin:12px 0}
+p{margin:9px 0 13px}.intro{font-size:19px;max-width:815px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px;align-items:start}
+section{min-width:0;background:var(--paper);border:1px solid var(--rule);border-radius:7px;padding:19px 22px 20px;box-shadow:0 2px 6px #132d3f10}
+.kicker{color:var(--teal);padding-bottom:8px;border-bottom:1px solid var(--rule)}.orange{color:var(--orange)}
+#knobs{margin-top:17px}input{width:100%;accent-color:var(--teal);margin:3px 0 9px;cursor:ew-resize;height:24px}
+output{font:700 19px var(--mono);color:var(--orange)}
+button{font:600 14px/1.3 'Segoe UI',Arial,sans-serif;border:1px solid #b8bfb9;color:var(--ink);border-radius:5px;padding:9px 10px;background:#f6f4e9;cursor:pointer}
+button:hover{background:#cfe8dc}button[aria-pressed=true]{background:var(--ink);color:#fff9ed;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #296dcc;outline-offset:3px}
+.options{gap:6px}.options button{flex:1}
+.metrics{background:#173a40;color:#f6f4e8;padding:16px 18px 15px;border-radius:5px;margin:6px 0 13px;gap:8px}
+.metrics div{flex:1}.metrics div+div{border-left:1px solid #52706a;padding-left:17px}
+strong.giant{display:block;font:normal clamp(28px,4vw,44px)/1.03 Georgia,serif;letter-spacing:-.04em;color:#92efd1;margin-bottom:5px}
+.metrics div:last-child .giant{color:#ffcc92}
+.cap{font-size:11px;letter-spacing:.03em}
+.note,#comparison,#meaning{font:15px/1.45 'Segoe UI',Arial,sans-serif}
+#comparison{border-left:3px solid var(--teal);padding-left:10px;margin-top:12px}
+#chart{height:80px;display:flex;gap:3px;border-bottom:1px solid var(--ink);align-items:flex-end;margin-top:12px}
+#chart span{min-width:0;flex:1;border-radius:2px 2px 0 0;background:#76b2a0}
+#chart .chosen{background:var(--orange)}
+#chart .out{height:6px;background:#b2b4a9}
+#chart .out.chosen{background:var(--orange)}
+#board{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;background:#16333f;border-radius:5px;padding:12px;margin:10px auto 12px}
+#board i{display:block;aspect-ratio:1.38;border-radius:2px;background:#f7db9c}
+#board i:nth-child(even){opacity:.92}
+#board i.cool{background:#90dec5}
+.numbers{border-block:1px solid var(--rule);padding:10px 0;margin:8px 0 13px;gap:7px}
+.numbers span{font:600 14px 'Segoe UI',Arial,sans-serif}.numbers b{font:normal 25px Georgia,serif;margin-right:4px;color:var(--orange)}
+details{margin:18px 0 12px;border-block:1px solid #b8beb4;padding:13px 0}summary{cursor:pointer;font-size:19px}
+details p{max-width:845px}.tag{font-size:10px;color:var(--teal)}footer{font-size:11px;flex-wrap:wrap}
+a{color:var(--teal)}
+@media(max-width:780px){main{padding:17px 14px}.grid{grid-template-columns:minmax(0,1fr)}section{padding:17px}header,footer,.cap,label{font-size:11px;letter-spacing:.025em}.intro{font-size:18px}button{font-size:13px}h1{margin-top:16px}#board{max-width:425px}#chart{gap:2px}}
+@media(max-width:390px){main{padding:14px 10px}header,footer{font-size:10px}section{padding:13px}button{padding:9px 5px}.cap{font-size:10px}.metrics{padding:14px 10px}.metrics div+div{padding-left:10px}h2{font-size:27px}#board{padding:9px;gap:2px}.numbers span{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Review 13 · Follow-up</span><span>Paper 7 / Prop. 1.4</span></header>
+<h1>How small can <em>the graph</em> get?</h1>
+<p class="intro">The proof turns a large prime sum into a polynomial response. A shorter polynomial uses fewer source sides. To get it, we search a longer list of derivatives before choosing the test.</p>
+<noscript>Enable JavaScript to run the offline controls.</noscript>
+<div class="grid">
+<section>
+<div class="kicker">01 / Choose the precision</div>
+<h2>One active row</h2>
+<div class="options"><button id="loose" aria-pressed="true">Endpoint &nbsp; 1/Q</button><button id="strict" aria-pressed="false">Printed &nbsp; 1/Q²</button></div>
+<div id="knobs">
+<div class="row"><label for="loss">Exponent allowance ε</label><output id="eps" for="loss"></output></div>
+<input type="range" min="1" max="25" value="1" id="loss">
+<div class="row"><label for="degree">Polynomial degree</label><output id="k" for="degree"></output></div>
+<input type="range" min="1" max="39" value="2" id="degree">
+</div>
+<div class="metrics"><div><strong id="sides" class="giant"></strong><span class="cap">Source sides</span></div><div><strong id="cost" class="giant"></strong><span class="cap">Derivative order</span></div></div>
+<div class="options"><button id="few">Fewest sides</button><button id="low">Fewest derivatives</button></div>
+<div id="chart" role="img" aria-label="Derivative order by polynomial degree, from 1 to 39. Clay marks the current selection and gray the excluded degrees."></div>
+<div class="row"><span class="tag">Degree 1</span><span class="tag">Degree 39</span></div>
+<p id="comparison" aria-live="polite"></p>
+<p class="note">Worst-case translation rank four. These are exact integer budgets in our conditional argument. They do not measure runtime or give a lower bound for other proofs.</p>
+</section>
+<section>
+<div class="kicker orange">02 / Inspect the rounding</div>
+<h2>Where the digits go</h2>
+<p>One hidden word <i>m</i> runs from 0 to 255. An error of 1/D changes the reading by floor(<i>m</i>/D). Each square is one possible word.</p>
+<div class="row"><label for="bits">Error size</label><output id="frac" for="bits"></output></div>
+<input type="range" id="bits" min="0" max="8" value="4">
+<div class="options"><button id="unit">1 / 256</button><button id="root">1 / 16</button><button id="full">1</button></div>
+<div id="board" role="img"></div>
+<div class="numbers"><span><b id="blocks"></b> shifts</span><span><b id="words"></b> words each</span><span><b id="missing"></b> bits</span></div>
+<p id="meaning" aria-live="polite"></p>
+</section></div>
+<details><summary>What is conditional here?</summary>
+<p>Let m be one more than the polynomial degree, and p be 1 or 2 according to the precision choice. With ε = s/100, the graph uses m + 4 source sides. This parameter plan works exactly when m &gt; 2p. Its least derivative order is m + floor(5m(50−s) / (2s(m−2p))). The buttons search degrees 1 through 39.</p>
+<p>The printed option keeps the paper’s precision requirement with our derivative selection. The endpoint option also uses a relaxation justified by the endpoint lemma for one full word. Both still need the paper’s synthetic graph and energy estimates. The paper’s later Fourier route trades additional arguments for a lower derivative order.</p>
+<p>The right panel is a separate floor-rounding example with a word of fixed size Q = 256. Colors alternate between successive values of floor(m/D), in row-major order. For an arbitrary fractional offset, a perturbation of 1/Q can cross a rounding boundary, but by at most one unit.</p>
+</details>
+<footer><span>Chris Pang · One response</span><a href="https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L2332-L2379">Read the original reduction ↗</a></footer>
+</main>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+let p=1;
+function cost(s,k){
+  const m=k+1;
+  if(m<=2*p)return Infinity;
+  return m+Math.floor((5*m*(50-s))/(2*s*(m-2*p)));
+}
+function draw(){
+  const s=+get('loss').value,k=+get('degree').value;
+  const values=Array.from({length:39},(_,i)=>cost(s,i+1));
+  const usable=values.filter(Number.isFinite),height=Math.max(...usable),c=values[k-1];
+  const best=values.indexOf(Math.min(...usable))+1;
+  get('eps').textContent=(s/100).toFixed(2);get('k').textContent=k;
+  get('sides').textContent=Number.isFinite(c)?k+5:'—';
+  get('cost').textContent=Number.isFinite(c)?c:'—';
+  get('loose').setAttribute('aria-pressed',p===1);
+  get('strict').setAttribute('aria-pressed',p===2);
+  get('chart').replaceChildren(...values.map((value,i)=>{
+    const el=document.createElement('span');
+    if(Number.isFinite(value))el.style.height=100*value/height+'%';else el.className='out';
+    if(k===i+1)el.classList.add('chosen');
+    el.title='Degree '+(i+1)+' · '+(Number.isFinite(value)?value+' derivatives':'excluded');
+    return el;
+  }));
+  get('comparison').textContent=Number.isFinite(c)?
+    'Look through derivative '+(c-k-1)+', reserving '+(k+1)+' more orders for the approximation. The lowest order in this chart is '+values[best-1]+' at degree '+best+(values.filter(x=>x===values[best-1]).length>1?' and tied degrees.':'.'):
+    'This degree cannot meet both precision and digit requirements. Choose at least degree '+(2*p)+'.';
+  get('low').onclick=()=>{get('degree').value=best;draw()};
+}
+function words(){
+  const j=+get('bits').value,D=2**j,M=256/D;
+  get('frac').textContent=D===1?'1':'1 / '+D;
+  get('blocks').textContent=M;get('words').textContent=D;get('missing').textContent=8-j;
+  get('board').replaceChildren(...Array.from({length:256},(_,i)=>{
+    const el=document.createElement('i'),t=Math.floor(i/D);
+    if(t%2===1)el.className='cool';
+    el.title='Word '+i+' · shift '+t;
+    return el;
+  }));
+  get('board').setAttribute('aria-label',M+' possible shifts, each with '+D+' words.');
+  get('meaning').textContent=M===1?
+    'All 256 words give the same shift, zero. This aligned example stays inside one rounding cell.':
+    'Holding the original reading fixed still leaves '+M+' equally likely shifts. That costs '+(8-j)+' bit'+(j===7?'':'s')+' of additional information.';
+}
+get('strict').onclick=()=>{p=2;get('degree').value=4;draw()};
+get('loose').onclick=()=>{p=1;get('degree').value=2;draw()};
+get('few').onclick=()=>{get('degree').value=2*p;draw()};
+get('loss').oninput=get('degree').oninput=draw;
+get('bits').oninput=words;
+for(const [id,n] of [['unit',8],['root',4],['full',0]])get(id).onclick=()=>{get('bits').value=n;words()};
+draw();words();
+</script></body></html>

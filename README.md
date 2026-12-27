@@ -4,6 +4,14 @@
 
 Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
 
+## 13 · Eight papers and one missing answer
+
+**27 December 2026** · OpenAI’s [December 25 manuscripts](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/history.md#december-25-2026) on the Birch and Swinnerton-Dyer conjecture, Family 387.
+
+[**Read the review**](eight-papers/README.md) · [All eight papers](eight-papers/family/report.md) · [Proposition 1.4](eight-papers/trace-window/README.md) · [APCI and erasure](eight-papers/erasure/README.md) · [Download the edge experiment](https://github.com/Grativy6/peer-review/raw/refs/heads/main/eight-papers/erasure/explore.html)
+
+Six of eight readings survive. One question has an exact answer. Another still has eleven. Our review traces selected arguments across the eight manuscripts, reconstructs the 194-symbol calculation and follows Paper 7 from moving tests to edge erasure. The full BSD claim remains unverified by this review.
+
 ## 12 · Von Neumann and the fourth wire
 
 **27 December 2026** · John von Neumann, *Probabilistic Logics and the Synthesis of Reliable Organisms From Unreliable Components*, 1956, Figure 26 and equation (9).

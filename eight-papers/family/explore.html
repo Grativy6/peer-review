@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Eight papers, eight checks · Family 387</title>
+<style>
+:root{--paper:#faf7ee;--ink:#182e42;--teal:#006353;--ochre:#a03d21;--line:#c5c8bb;--mono:Consolas,'Courier New',monospace}
+*{box-sizing:border-box}body{background:#eae9df;color:var(--ink);font:17px/1.47 Georgia,serif;margin:0}
+main{max-width:1110px;padding:26px 34px;margin:auto}
+header,footer,.row,.step,.pair{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header,footer,.meta,.tag,.serial,.small{font:700 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.075em}
+header{padding-bottom:11px;border-bottom:2px solid}.tag,.serial{color:var(--teal)}header .tag:before{content:"";display:inline-block;width:22px;height:10px;background:repeating-linear-gradient(90deg,var(--teal) 0 2px,transparent 2px 5px);margin-right:8px}
+h1,h2{font-weight:400;line-height:1.06;letter-spacing:-.04em}
+h1{font-size:clamp(40px,5.7vw,64px);margin:25px 0 10px}h1 i{color:var(--teal)}h2{font-size:clamp(28px,3.4vw,40px);margin:12px 0}
+p{margin:8px 0 14px}.intro{max-width:794px;font-size:19px;margin-bottom:24px}
+.workspace{display:grid;grid-template-columns:minmax(225px,28%) 1fr;gap:18px}
+nav{display:flex;flex-direction:column;gap:6px}
+button{color:inherit;cursor:pointer;font:inherit;border:1px solid #b9bdb3;background:#f5f3e9;border-radius:4px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #0079ce;outline-offset:3px}
+button:hover{background:#d6e7dd}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.step{padding:14px 12px;text-align:left;font:600 15px/1.22 'Segoe UI',Arial,sans-serif;min-height:59px;flex:1;justify-content:flex-start}
+.step span:first-child{font:14px var(--mono);color:var(--ochre);border-right:1px solid var(--line);padding:3px 10px 3px 0}
+.step[aria-pressed=true] span:first-child{color:#ffd899}.card{min-width:0;background:var(--paper);padding:22px 26px 21px;border-radius:6px;border:1px solid var(--line);box-shadow:0 3px 7px #19333b10}
+.meta{color:var(--ochre);text-align:right;font-size:11px}
+.screen{border-radius:6px;color:var(--paper);background-color:#173641;background-image:linear-gradient(#91c6c311 1px,transparent 1px),linear-gradient(90deg,#91c6c311 1px,transparent 1px);background-size:20px 20px;padding:18px 19px;margin:18px 0 16px}
+.pair{align-items:flex-start;gap:16px}.pair div{flex:1;min-width:0}.pair div+div{padding-left:16px;border-left:1px solid #7a948f}
+.big{display:block;color:#8de8ce;font:normal clamp(26px,3.5vw,41px)/1.2 Georgia;letter-spacing:-.035em;overflow-wrap:anywhere}.pair div+div .big{color:#ffcd91}.small{display:block;font-size:11px;margin-top:5px;letter-spacing:.035em}
+#bars{display:flex;align-items:flex-end;gap:3px;height:57px;margin:14px 0 7px;border-bottom:1px solid #73918d}
+#bars span{display:block;flex:1;background:#9ce5d1;min-height:1px;border-radius:1px 1px 0 0}
+#bars span.here{background:#ffbd83}.caption{font:13px/1.36 'Segoe UI',Arial,sans-serif;color:#e2eee6}
+label{font-size:17px}output{font:700 17px/1.3 var(--mono);color:var(--ochre);text-align:right}
+input{width:100%;margin:6px 0 7px;cursor:ew-resize;accent-color:var(--teal);height:25px}
+#result{font-size:16px;margin:4px 0 14px}
+#limit{font:14px/1.42 'Segoe UI',Arial,sans-serif;border-left:3px solid var(--ochre);padding-left:11px;margin:10px 0}
+a{color:var(--teal);font:600 14px/1.3 'Segoe UI',Arial,sans-serif;text-underline-offset:3px}
+#next{font:600 14px 'Segoe UI',Arial,sans-serif;padding:8px 12px}
+footer{margin-top:22px;padding:13px 0;border-top:1px solid var(--line);font-size:11px;flex-wrap:wrap}
+@media(max-width:775px){main{padding:18px 14px}.workspace{display:flex;flex-direction:column;gap:12px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}.step{padding:8px;min-height:42px;font-size:13px;gap:7px}.step span:first-child{padding-right:6px;font-size:12px}.card{padding:17px}.intro{font-size:17px;margin-bottom:14px}header,footer{font-size:10px;letter-spacing:.03em}.screen{padding:13px}.small{font-size:10px}h1{margin-top:17px}.meta{font-size:10px}.serial{font-size:11px}}
+@media(max-width:400px){main{padding:13px 10px}.step{font-size:12px}.card{padding:13px}.pair,.row{gap:7px}.pair div+div{padding-left:9px}.big{font-size:22px}header .tag:before{display:none}#bars{gap:2px}.small{font-size:9px}.card p{font-size:16px}label{font-size:15px}output{font-size:14px}}
+</style></head>
+<body><main>
+<header><span class="tag">Peer review / 13</span><span>OpenAI · Family 387</span></header>
+<h1>Eight papers. <i>What follows?</i></h1>
+<p class="intro">Try one calculation from each stop on the way to the Birch and Swinnerton-Dyer formula. Each card tells you what the calculation leaves open.</p>
+<noscript>Enable JavaScript for the offline controls.</noscript>
+<div class="workspace"><nav id="nav" aria-label="Choose a paper"></nav>
+<div class="card">
+<div class="row"><span class="serial" id="paper"></span><span class="meta" id="loc"></span></div>
+<h2 id="title"></h2><p id="lead"></p>
+<div class="screen">
+<div class="pair"><div><span class="big" id="a"></span><span class="small" id="aa"></span></div>
+<div><span class="big" id="b"></span><span class="small" id="bb"></span></div></div>
+<div id="bars" aria-hidden="true"></div><div class="caption" id="caption"></div></div>
+<div class="row"><label id="label" for="knob"></label><output id="value" for="knob"></output></div>
+<input type="range" id="knob" min="1" max="100" value="10">
+<div id="result" aria-live="polite"></div><div id="limit"></div>
+<div class="row"><a id="source" target="_blank" rel="noopener noreferrer">Read this passage ↗</a><button id="next">Next paper →</button></div>
+</div></div>
+<footer><span>Chris Pang · Hearthline</span><span>Illustrative controls · Rounded display · 25 Dec 2026 edition</span></footer>
+</main><script>
+"use strict";
+const src=["https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/build/main.tex","https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex","https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex","https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/build/main.tex","https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex","https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex","https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex","https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex"];
+const entries=[
+["Artin positivity","Proposition 5.2","1506-L1572","Can the cost keep up?","The proof accumulates amplitude A. A quadratic form scales like A², while the controlled cost grows only linearly. Try one unit of target weight and allow the full overshoot of two.","Amplitude A",1,100,10,"This checks the normalization after the uniform list estimate is granted. The arithmetic estimate itself needs a separate audit."],
+["Recovering zeros","Corollary 13.13","8984-L9079","Two different waves, almost in step","On a regular grid, frequencies differing by an integer agree. The paper samples at n + √2 n² turns instead. Try a frequency difference of 18,457,556,052.","Last sample n",1,100,100,"This is a single pair of scalar waves. The paper recovers a weighted spectrum by an infinite average."],
+["Spanning","Theorem 52.21","30445-L30566","When does the growth stop?","Two abstract length lists are m and min(m, N). One has rank one, the other has a single finite contribution of length N. Watch how long they agree.","Finite length N",1,24,12,"These are possible numerical profiles in the length formula. No claim that a particular variety realizes both."],
+["Periods & heights","Section 90","52336-L52408","What can survive at the center?","After removing the regular part, the only allowed singularity here is c log |z|. Approach zero through the radii exp(−n) and watch a small coefficient become visible.","Coefficient c",-10,10,1,"The locally finite curvature hypothesis is essential to this argument. The panel illustrates the final limit step only."],
+["Elliptic samples","Corollary 15.7","9012-L9071","How much can the center hide?","A bounded analytic test function vanishes at all chosen sample points. Compare its sharp central bound in the paper’s chart for the first N integers and the first N positive powers of two.","Samples N",1,100,20,"A reviewer’s analytic control with a unit bound. These are not candidate arithmetic potentials. The paper uses an entire progression."],
+["Moving disks","Proposition 7.3","2330-L2370","How fast can a signal disappear?","The maximum principle on a moving annulus bounds the allowed decay of a nonzero harmonic function. For a fixed real test point t = 1, watch the rescaled logarithm approach −2.","Disk center T",2,100,5,"This checks the scaling in the lower bound. The upper decay estimates needed in the application are separate."],
+["Leading coefficient","Window estimate","343-L392","Why stop at the boundary?","At real part σ above 1, take ε = (σ−1)/2. The exponential part of the prime-window bound is exp(−m(σ−1)/2). Its margin disappears at 1.","Real part σ",0,50,10,"At σ = 1 there is no admissible positive ε from this argument. The paper uses additional work to cross the center."],
+["Artin twists","§1 · Four simple zeros","239-L270","Can four zeros hide two doubles?","The product has order four. Conjugate pairs have equal order. Move the first order a to test every nonnegative integer allocation consistent with just those facts.","First order a",0,2,0,"The multiplicity theorem selects the middle row. The modular-symbol replay checks a later calculation, conditional on the analytic identifications."]
+];
+const $=x=>document.getElementById(x);
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i+1));
+const fmt=x=>Math.abs(x)<1e-5&&x!==0?x.toExponential(3):String(+x.toFixed(6));
+function productBound(n,powers){
+ let z=1;
+ for(let j=1;j<=n;j++){
+  const x=powers?2**j:j;
+  const s=(Math.sqrt(9+4*x+4*Math.SQRT2)-1)/2;
+  z*=1-1/(s*s-1);
+ }
+ return z;
+}
+let active=0;
+function show(){
+ const n=Number($("knob").value);
+ let a,aa,b,bb,curve,cap,ex,v=n,at=-1;
+ switch(active){
+ case 0:{
+  const f=j=>(1+2*(j+2))/(j*j);
+  a=fmt(f(n));aa="Normalized cost cap";b=n*n;bb="Quadratic scale";
+  curve=seq(32,j=>f(j));at=n-1;cap="Cost cap for A = 1 to 32, with the common constant set to one.";
+  ex="The bound is (1 + 2(A + 2)) / A². Even the overshoot disappears after dividing by A².";break}
+ case 1:{
+  const f=j=>j*j*1e6/(26102926097+18457556052*Math.SQRT2);
+  a="0";aa="Grid gap · turns";b=fmt(f(n));bb="New gap · millionths of a turn";
+  curve=seq(50,j=>f(j*2));at=Math.ceil(n/2)-1;cap="Gap at even samples through 100, magnified. Every bar is below one millionth of a turn.";
+  ex="The integer relation p² − 2q² = 1 turns the gap into n²/(p + q√2). This avoids subtracting nearly equal large numbers.";break}
+ case 2:
+  a=n+" / "+n;aa="At level N";b=(n+1)+" / "+n;bb="At level N + 1";
+  curve=seq(28,j=>Math.min(j,n));at=n-1;cap="The finite profile at levels 1 through 28. Gold marks its last increase.";
+  ex="The lists agree through "+n+". Seeing a plateau certifies zero rank in this model. A long run of growth alone cannot certify positive rank.";break;
+ case 3:{
+  v=n/1000;a=fmt(-10*v);aa="Residual at n = 10";b=fmt(-100*v);bb="Residual at n = 100";
+  curve=seq(36,j=>Math.abs(3*v*j));cap="Absolute size at steps 3 to 108, normalized to the last bar.";
+  ex=n===0?"The logarithmic term is gone. The harmonic remainder has a finite central value.":"However small the nonzero coefficient, the residual −cn grows without bound in magnitude.";break}
+ case 4:
+  a=fmt(productBound(n,false));aa="Integer samples";b=fmt(productBound(n,true));bb="Doubling samples";
+  curve=seq(50,j=>productBound(j,false));at=n-1;cap="Central upper bound for 1 through 50 consecutive samples. Each factor is a disk distance from zero.";
+  ex="Consecutive integer samples give a bound at most 1/(N+1). The doubling product stays positive even after infinitely many samples.";break;
+ case 5:{
+  const g=j=>j*Math.log1p(-2/(j+1));
+  a=fmt(g(n));aa="T log |(1−T)/(1+T)|";b=fmt(-g(n)-2);bb="Distance to −2";
+  curve=seq(40,j=>Math.abs(g(j+1)+2));at=n-2;cap="Absolute difference from the limit for T = 2 to 41.";
+  ex="The transformed disk shrinks at exactly the scale that leaves room for exponential decay in T.";break}
+ case 6:{
+  v=(1+n/100).toFixed(2);const f=m=>Math.exp(-m*n/200);
+  a=fmt(f(10));aa="Window 10";b=fmt(f(100));bb="Window 100";
+  curve=seq(50,j=>f(2*j));cap="Exponential factor only, at even windows through 100.";
+  ex=n===0?"The exponential saving has vanished. The remaining 1/m alone is not summable.":"For a fixed positive margin the geometric ratio is "+fmt(f(1))+". The estimate relies on cancellation uniform in the moving tests.";break}
+ case 7:
+  curve=[n,2-n,2-n,n];a=curve.join(" · ");aa="Four orders";b=curve.reduce((x,y)=>x+y,0);bb="Order of product";
+  cap="In character order 1, 2, 3, 4. A flat line at the bottom means order zero.";
+  ex=n===1?"The sum-zero part of a five-cycle contains each nontrivial character once. With the rank theorem that gives four simple zeros.":"The product and conjugation alone allow this. To exclude it, the paper uses a separate representation-by-representation result.";break;
+ }
+ const values={value:v,a,aa,b,bb,caption:cap,result:ex};
+ for(const [k,t] of Object.entries(values))$(k).textContent=t;
+ const max=Math.max(...curve,1e-15);
+ $("bars").replaceChildren(...curve.map((x,i)=>{let w=document.createElement("span");w.style.height=(100*x/max)+"%";w.style.minHeight=x>0?"1px":"0";if(i===at)w.className="here";return w}));
+}
+function load(i){
+ active=i;let [name,loc,lines,title,lead,label,min,max,init,limit]=entries[i];
+ for(const [k,v] of Object.entries({title,loc,lead,label,limit}))$(k).textContent=v;
+ $("paper").textContent="Paper 0"+(i+1)+" / 08";$("source").href=src[i]+"#L"+lines;
+ $("next").textContent=i===7?"First paper ↺":"Next paper →";
+ Object.assign($("knob"),{min,max,value:init});
+ [...$("nav").children].forEach((el,j)=>el.setAttribute("aria-pressed",String(i===j)));show();
+}
+entries.forEach(([name],i)=>{const t=document.createElement("button");t.className="step";t.innerHTML="<span>0"+(i+1)+"</span><span>"+name+"</span>";t.onclick=()=>load(i);$("nav").append(t)});
+$("next").onclick=()=>load((active+1)%8);$("knob").oninput=show;load(0);
+</script>
+</body></html>

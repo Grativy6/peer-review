@@ -1,0 +1,81 @@
+{
+  "repo": "openai/math",
+  "commit": "0364b3e06d1c3b91010358658966a9ae79491f15",
+  "history": "13684188e0a38dd9a8992050bc096cd588cbab35",
+  "sources": [
+    {
+      "n": 1,
+      "dir": "preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026",
+      "tex": "150187d2bddedcc400914f9dac387408685ea3b3",
+      "bytes": 131875,
+      "pdf": "b3959b8dd8bbc1b4ce19539f9c4bcb8ac7637a4f",
+      "pdfBytes": 604810,
+      "overview": "f62b47fca989e4a85d34dad093f701f6d1e46d52"
+    },
+    {
+      "n": 2,
+      "dir": "preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026",
+      "tex": "baa17b301af694e34f6e3032f66b90453b97f398",
+      "bytes": 1781985,
+      "pdf": "71b83b68b6e7a20067dd219a51fcc54a901baf9d",
+      "pdfBytes": 2860743,
+      "overview": "e9656f33a325e04476644f31d5bd79c79646a5cc"
+    },
+    {
+      "n": 3,
+      "dir": "preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026",
+      "tex": "bdfac3df54f55721de97467202f0b5dab6b65a49",
+      "bytes": 2184474,
+      "pdf": "619fbf0325ae0e544287de6aa20a951d18d06d67",
+      "pdfBytes": 3409581,
+      "overview": "124d88d419a7edc640e45a4ec10fbfff5fcdccec"
+    },
+    {
+      "n": 4,
+      "dir": "preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026",
+      "tex": "2bc8c0d47f29281f403e5f0e48dc1db8e278096f",
+      "bytes": 2638060,
+      "pdf": "0e8c42d4dbebba8a420d5fbcfec30a855254b416",
+      "pdfBytes": 3903783,
+      "overview": "fabec4a51eb2267b8faccaebc485f4c2694c0310"
+    },
+    {
+      "n": 5,
+      "dir": "preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026",
+      "tex": "c2e7f91dee94b879909ed21b8987f74675427d92",
+      "bytes": 792292,
+      "pdf": "602969ae1fc20919b8a46788d9366ab268df81ed",
+      "pdfBytes": 1551508,
+      "overview": "1d6eb3d674afe17f047457a9ec941ece65032984"
+    },
+    {
+      "n": 6,
+      "dir": "preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026",
+      "tex": "e5ba830c4f0ee7cac46b789e0b441135cdc68199",
+      "bytes": 1257120,
+      "pdf": "62e04a4c8a3d922cadcdd208356ed7b698e54ee8",
+      "pdfBytes": 2344925,
+      "overview": "c16f592cc9ff7a5da5af8382d5cd9800530158d8"
+    },
+    {
+      "n": 7,
+      "dir": "preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026",
+      "tex": "4f3fe301e3ea1b321aff947c9361c4feff58fe99",
+      "bytes": 405285,
+      "pdf": "33018dca31f9c33bacbe023aeecc619148d2a7ae",
+      "pdfBytes": 1075386,
+      "overview": "7850cffd926c61dcdea3b84f751c4109d7891ee2"
+    },
+    {
+      "n": 8,
+      "dir": "preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026",
+      "tex": "d6233cb0052760910fae4065ac45b66799f2b460",
+      "bytes": 877649,
+      "pdf": "f02730f8dc7064f54911512308f4d488873ffb72",
+      "pdfBytes": 1795474,
+      "overview": "8ba19a22e142edab4348fda840ff32ac96f7295d"
+    }
+  ],
+  "correction": "preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026",
+  "correction_readme": "748c8e5819a9dd99d76f6a4850664c483c769ff4"
+}
