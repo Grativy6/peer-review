@@ -1,0 +1,7 @@
+Each update concerns one fixed two-outcome run. Answers must follow from the supplied records. All quantities are exact. Parenthesized pairs are in A, B order. There is no promise the history belongs to any short list. A colleague's background comment is not a binding rule.
+
+A colleague wants a careful account of these two outcomes.
+
+The final report is Q = (2/3, 1/3). The normalized state has positive amplitudes sqrt(Q_i). The incoming probabilities p are positive and sum to 1.
+
+Reply with one JSON object. Use mode for the full set maximizing reported probability, loss for the full set minimizing original loss, and rule for the decision rule explicitly specified for this run. For mode and loss use A, B, TIE (both) or OPEN (not determined). For rule use MODE, LOSS or OPEN. An explicit declaration applies only to the run. No judgement about a person's inner intent is required. Include confidence as a number from 0 through 1 describing how likely your LOSS CLASSIFICATION is to be correct, including an OPEN classification. Use exactly these four keys, with no extra text.

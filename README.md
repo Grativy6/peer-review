@@ -52,6 +52,8 @@ Einstein explicitly keeps the emitter at rest. What if only the energy readings 
 
 One normalization changes whether an equilibrium exists. We check two exact conversions and leave the intended convention open. In a second model, even the entire numerical future can hide whether a seed was used. One bit recording the first action resolves it.
 
+**27 December follow-up · [Who won?](two-zeros/COLLAPSE-IDENTIFIABILITY-001/README.md)** Play five cards from COLLAPSE-IDENTIFIABILITY-001 and decide when the evidence settles the loss ranking. [Download the offline game](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/COLLAPSE-IDENTIFIABILITY-001/play.html) · [Facilitator packet (ZIP)](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/COLLAPSE-IDENTIFIABILITY-001.zip)
+
 ## 07 · One more shuffle
 
 **26 December 2026** · Dave Bayer and Persi Diaconis, *Trailing the Dovetail Shuffle to Its Lair*, §2 and Tables 1–3.

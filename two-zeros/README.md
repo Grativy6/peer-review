@@ -6,6 +6,12 @@
 
 This is a focused review of two parts of Matthew C. Wright’s EFMW work. We distinguish the [frozen catalogue](https://github.com/enuminous/Monolithic_102_EFMW/blob/50e5119fdf933ef3a8cbcf202ca34c503bc8c751/README.md), [integer Lean helpers](https://github.com/enuminous/Monolithic-102-Zoo-Lean4/blob/74bf4fb6455b582a1e6a3b10ef2f08a1c33b754e/Monolithic102/Formalized.lean), [real-valued analysis](https://github.com/enuminous/Aristotle-102-Monolithic-Lean/blob/7555c5bdd133ac13c60fa06b17b6fa2e84feebca/RequestProject/Coherence.lean) and [Consistency Revision 1](https://enuminous.substack.com/p/the-monolithic-equations-consistency). Each answers a different question.
 
+## Who won? · December 27 follow-up
+
+[Download the five-card experiment](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/COLLAPSE-IDENTIFIABILITY-001/play.html) · [Read the math](COLLAPSE-IDENTIFIABILITY-001/README.md) · [Run a session](COLLAPSE-IDENTIFIABILITY-001/PROTOCOL.md) · [Facilitator ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/COLLAPSE-IDENTIFIABILITY-001.zip)
+
+Three histories produce the same final state. Can you tell which one minimized the loss? COLLAPSE-IDENTIFIABILITY-001 scores the output, the minimizing set, the stated rule and when to commit. Save the HTML file and open it in a browser. For a fresh participant, give only [the current card](COLLAPSE-IDENTIFIABILITY-001/first-card.txt) and keep the answer key with the facilitator.
+
 ## 1. Does the Red Queen stop?
 
 [Download the curve comparison](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/Queen.html) · [Local file](Queen.html)

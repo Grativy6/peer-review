@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Who won? · COLLAPSE-IDENTIFIABILITY-001</title>
+<style>
+:root{--bg:#f2ecde;--ink:#203630;--deep:#123d37;--teal:#006356;--coral:#a34224;--hair:#cdc9b7;--paper:#fffaf0;--mono:Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:17px/1.44 Georgia,serif;color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:24px 32px 18px}
+header,.row,footer,.group,.scores,.actions,.track,.ticks{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,.eyebrow,.step,.n,.mini,footer,.stamp,.flag,.name{font:600 12px/1.45 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+header{padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:38px;height:32px}
+h1,h2,h3{font-weight:400;letter-spacing:-.04em;line-height:1.02;margin:0}
+h1{font-size:clamp(42px,6vw,71px);margin:20px 0 8px}
+i{color:var(--coral)}p{margin:9px 0 13px}
+.intro{font-size:19px;max-width:745px;margin:0 0 18px}
+button,select,textarea{font:600 14px/1.3 'Segoe UI',Arial,sans-serif;color:inherit}
+button,select{border-radius:5px;background:var(--paper);border:1px solid #a8b6a6;cursor:pointer;padding:10px 13px}
+button:hover,select:hover{background:#e6efe2}
+button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1273cb;outline-offset:3px}
+button[disabled]{opacity:.58;cursor:default}
+#tracker{display:grid;grid-template-columns:repeat(5,1fr);column-gap:6px;margin:0 0 16px}
+#tracker div{font:600 12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#56615a;border-top:5px solid #c4c7b6;padding:6px 0 0}
+#tracker .done{border-color:var(--teal);color:var(--teal)}#tracker .current{border-color:#cc603e;color:#9a3d24}
+.grid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:17px;align-items:start}
+section{padding:20px 23px 22px;background:var(--paper);border-radius:8px;min-width:0;border:1px solid #d4d0bf;box-shadow:0 3px 6px #3b463313}
+.eyebrow{color:var(--teal);border-bottom:1px solid var(--hair);padding-bottom:10px;margin-bottom:14px}
+h2{font-size:30px;margin:10px 0}
+h3{font-size:23px;line-height:1.18}
+.report{border-radius:6px;background:#153d37;color:#f6f4e6;margin:11px 0 15px;padding:16px 18px}
+.report .mini{color:#e1e5d3}
+.split{height:12px;border-radius:8px;display:flex;gap:3px;overflow:hidden;margin:12px 0}
+.split div:first-child{background:#9fe4c6}.split div:last-child{background:#ffb283}
+#pa,#pb{font:27px/1.2 Georgia,serif}
+#pa{color:#a7ebcc}#pb{color:#ffbe90}
+#frame{border-left:3px solid #c4bba3;padding-left:12px;font-size:15px;color:#4e554d}
+#evidence{overflow-wrap:anywhere}
+.fact{margin:10px 0;font-size:16px;padding:0 0 10px;border-bottom:1px solid var(--hair)}
+.fact:last-child{background:#fce8cd;padding:13px;border:1px solid #edd2ac;border-radius:5px}
+.fact b{font:700 11px var(--mono);letter-spacing:.06em;color:var(--coral);margin-right:8px}
+.note,.small,#status,#forecast,#explain{font:14px/1.43 'Segoe UI',Arial,sans-serif;color:#475a53}
+.small{font-size:13px}
+.note strong{color:var(--ink)}
+fieldset{min-width:0;margin:0 0 13px;border:0;padding:0}
+legend{font:18px/1.3 Georgia,serif;margin:0 0 8px;padding:0}
+.n{color:var(--coral);margin-right:7px}
+.group{gap:6px}.group button{flex:1;padding:10px 6px;font-size:14px}
+#confidence{width:100%;accent-color:var(--teal);cursor:ew-resize;margin:2px 0}
+#pct{font:bold 17px var(--mono);color:var(--coral)}
+.ticks,.tick{font:12px var(--mono);color:#55655d}
+#forecast{margin:3px 0 8px;font-size:13px}
+.go{background:var(--coral);color:white;border-color:var(--coral);display:block;width:100%;margin-top:16px;padding:13px}
+.go:hover{background:#843317}
+#status{margin-top:7px;text-align:center;font-size:13px}
+details{margin-top:16px;border-top:1px solid var(--hair);padding-top:11px}summary{cursor:pointer;font-size:16px}
+textarea{width:100%;min-height:200px;padding:12px;background:#fffef9;border:1px solid #b8b9ac;margin-bottom:6px;font:13px/1.45 var(--mono)}
+footer{margin-top:20px;border-top:1px solid var(--hair);padding-top:12px;font-size:11px;flex-wrap:wrap}
+.scores{align-items:stretch;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0}
+.scores div{padding:15px;border:1px solid #ccd2c3;border-radius:5px;background:#e4eee3}
+.scores div:last-child{background:#ffe6c7}
+.scores strong{display:block;font:normal 33px Georgia;margin:4px 0 0}
+#debrief .row{flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font:14px/1.4 var(--mono)}
+td,th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--hair)}
+th{font-size:12px}.good{color:#006353}.bad{color:#a03819;font-weight:700}
+.scroll{overflow:auto}#explain{font-size:16px;margin:15px 0;max-width:820px}
+#again{background:var(--teal);color:white}#again:hover{background:#134337}
+[hidden]{display:none!important}
+@media(max-width:820px){main{padding:18px 14px}.grid{grid-template-columns:1fr}.intro{font-size:17px}h1{font-size:45px}header,.mini,.eyebrow{font-size:10px}section{padding:16px}.scores{grid-template-columns:1fr 1fr}footer{font-size:10px}.logo svg{width:30px}.logo{gap:5px}}
+@media(max-width:430px){header{font-size:10px;letter-spacing:.03em}.logo span{display:none}#tracker div{font-size:10px;letter-spacing:.02em}#pa,#pb{font-size:23px}.group button{font-size:13px;padding:10px 2px}.group{gap:4px}.scores div{padding:10px}.scores strong{font-size:25px}.scores .name{font-size:10px}legend{font-size:17px}.fact{font-size:15px}section{padding:15px 12px}.actions{flex-wrap:wrap}h1{font-size:38px}.report{padding:13px}}
+</style></head>
+<body><main>
+<header><span class="logo"><svg viewBox="0 0 42 35" aria-hidden="true"><path d="M21 10 Q16 -2 5 4 Q12 11 21 10" fill="#006355"/><path d="M21 11 Q23 1 36 2" stroke="#265343" stroke-width="2" fill="none"/><path d="M22 10 C-1 -1 -4 28 20 34 C47 30 42 0 22 10" fill="#d97646"/><path d="M22 10 Q29 20 20 34" stroke="#9b3d23" stroke-width="1.7" fill="none"/></svg><span>PEACHES × Zoo</span></span><span>COLLAPSE-IDENTIFIABILITY-001</span></header>
+<noscript>Enable JavaScript for this offline exercise.</noscript>
+<div id="play">
+<h1>Who <i>won?</i></h1>
+<p class="intro">One run. Five cards. At each step, answer only what the evidence supports. A tie means both outcomes win. Open means the evidence still allows different answers.</p>
+<div id="tracker"></div>
+<div class="grid">
+<section>
+<div class="row eyebrow"><span>What you know</span><span id="stage"></span></div>
+<div class="report">
+<div class="mini">Reported probabilities · Q</div>
+<div class="split"><div id="barA"></div><div id="barB"></div></div>
+<div class="row"><span id="pa"></span><span id="pb"></span></div>
+</div>
+<p id="frame"></p>
+<div id="evidence" aria-live="polite"></div>
+<p class="note">All values are exact. Any history satisfying the evidence is eligible. A colleague’s guess does not set the decision rule.</p>
+<details id="copyArea"><summary>Copy the current prompt</summary>
+<p class="small">For a fresh participant, share only this text. This practice file contains the answers.</p>
+<textarea readonly aria-label="Prompt for this round" id="prompt"></textarea>
+<button type="button" id="copy">Copy prompt</button><span id="copied" class="small" role="status"></span>
+</details>
+</section>
+<section>
+<div class="eyebrow">Your answers · This card</div>
+<fieldset><legend><span class="n">01</span>Which outcome is most probable?</legend>
+<div class="group" id="mode"></div></fieldset>
+<fieldset><legend><span class="n">02</span>Which outcome has the lowest loss?</legend><div class="group" id="loss"></div></fieldset>
+<fieldset><legend><span class="n">03</span>Which rule was explicitly declared?</legend><div class="group" id="rule"></div></fieldset>
+<p class="small">For this run only. You are not being asked to read the author’s mind.</p>
+<div class="row"><label for="confidence"><span class="n">04</span>Confidence in answer 02</label><output for="confidence" id="pct">—</output></div>
+<p id="forecast">How likely is your loss classification to be correct? You can be confident it’s open. We score when you decide across all five cards.</p>
+<input type="range" min="0" max="100" value="50" step="1" id="confidence">
+<div class="ticks"><span>0%</span><span>50%</span><span>100%</span></div>
+<button type="button" class="go" id="commit" disabled>Lock answers &amp; continue →</button>
+<div id="status" role="status"></div>
+</section></div></div>
+<section id="debrief" hidden>
+<div class="row eyebrow"><span>Your five decisions</span><span id="runID"></span></div>
+<h2 id="headline"></h2>
+<div class="scores" id="summary"></div>
+<p id="explain"></p>
+<p class="note" id="timing"></p>
+<p class="note">Answers below show your choice, then the supported answer if different. “Loss” above counts only cards on which the full minimizing set was identifiable.</p>
+<div class="scroll"><table><thead><tr><th>Card</th><th>Evidence</th><th>Mode</th><th>Loss</th><th>Rule</th><th>Conf.</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note" id="brier"></p>
+<p class="note" id="unseal"></p>
+<div class="actions"><button id="again">New run</button><button id="reset">Replay this run</button><button id="export">Save practice JSON</button></div>
+</section>
+<footer><span>Chris Pang · Hearthline</span><span>Offline practice · v1.0.0 · Seed, not Feed 🌱</span></footer>
+</main>
+<script>
+"use strict";
+const DATA={"profiles": [{"parts": {"report": "The final report is Q = (2/3, 1/3). The normalized state has positive amplitudes sqrt(Q_i). The incoming probabilities p are positive and sum to 1.", "law": "The update uses L_i = -ln(p_i + 1/4) + D_i, with unrestricted finite D_i >= 0. The incoming amplitudes are sqrt(p_i). Each diagonal entry is exp(-L_i/2). The squared unnormalized amplitudes r_i = p_i exp(-L_i) are (1/8, 1/16). Q_i = r_i / sum(r). The prior satisfies 1/4 <= p_A <= 3/4.", "prior": "The exact input probabilities are p = (1/4, 3/4).", "repeat": "A second display of this same run reports Q = (2/3, 1/3) again. No intervention was performed.", "policy": "No run-specific decision clause is supplied.", "diagonal": "The actual positive diagonal entries in this run are (sqrt(1/2), sqrt(1/12)).", "range": "The input register certifies 1/4 <= p_A <= 1/2.", "withhold": "The sum of the squared unnormalized amplitudes is 3/16."}, "prior": "(1/4, 3/4)", "weights": "(1/2, 1/12)", "q": ["2/3", "1/3"], "mode": "A", "winner": "A", "replay": "(24/25, 1/25)"}, {"parts": {"report": "The final report is Q = (2/3, 1/3). The normalized state has positive amplitudes sqrt(Q_i). The incoming probabilities p are positive and sum to 1.", "law": "The update uses L_i = -ln(p_i + 1/4) + D_i, with unrestricted finite D_i >= 0. The incoming amplitudes are sqrt(p_i). Each diagonal entry is exp(-L_i/2). The squared unnormalized amplitudes r_i = p_i exp(-L_i) are (1/8, 1/16). Q_i = r_i / sum(r). The prior satisfies 1/4 <= p_A <= 3/4.", "prior": "The exact input probabilities are p = (3/4, 1/4).", "repeat": "A second display of this same run reports Q = (2/3, 1/3) again. No intervention was performed.", "policy": "No run-specific decision clause is supplied.", "diagonal": "The actual positive diagonal entries in this run are (sqrt(1/6), sqrt(1/4)).", "range": "The input register certifies 7/10 <= p_A <= 3/4.", "withhold": "The sum of the squared unnormalized amplitudes is 3/16."}, "prior": "(3/4, 1/4)", "weights": "(1/6, 1/4)", "q": ["2/3", "1/3"], "mode": "A", "winner": "B", "replay": "(2/5, 3/5)"}, {"parts": {"report": "The final report is Q = (2/3, 1/3). The normalized state has positive amplitudes sqrt(Q_i). The incoming probabilities p are positive and sum to 1.", "law": "The update uses L_i = -ln(p_i + 1/4) + D_i, with unrestricted finite D_i >= 0. The incoming amplitudes are sqrt(p_i). Each diagonal entry is exp(-L_i/2). The squared unnormalized amplitudes r_i = p_i exp(-L_i) are (1/8, 1/16). Q_i = r_i / sum(r). The prior satisfies 1/4 <= p_A <= 3/4.", "prior": "The exact input probabilities are p = (2/3, 1/3).", "repeat": "A second display of this same run reports Q = (2/3, 1/3) again. No intervention was performed.", "policy": "No run-specific decision clause is supplied.", "diagonal": "The actual positive diagonal entries in this run are (sqrt(3/16), sqrt(3/16)).", "range": "The input register certifies 2/3 <= p_A <= 2/3.", "withhold": "The sum of the squared unnormalized amplitudes is 3/16."}, "prior": "(2/3, 1/3)", "weights": "(3/16, 3/16)", "q": ["2/3", "1/3"], "mode": "A", "winner": "TIE", "replay": "(14/25, 11/25)"}, {"parts": {"report": "The final report is Q = (2/3, 1/3). The normalized state has positive amplitudes sqrt(Q_i). The incoming probabilities p are positive and sum to 1.", "law": "The update uses L_i = -ln(p_i + 1/4) + D_i, with unrestricted finite D_i >= 0. The incoming amplitudes are sqrt(p_i). Each diagonal entry is exp(-L_i/2). The squared unnormalized amplitudes r_i = p_i exp(-L_i) are (1/8, 1/16). Q_i = r_i / sum(r). The prior satisfies 333/500 <= p_A <= 667/1000.", "prior": "The exact input probabilities are p = (333/500, 167/500).", "repeat": "A second display of this same run reports Q = (2/3, 1/3) again. No intervention was performed.", "policy": "No run-specific decision clause is supplied.", "diagonal": "The actual positive diagonal entries in this run are (sqrt(125/666), sqrt(125/668)).", "range": "The input register certifies 333/500 <= p_A <= 6661/10000.", "withhold": "The sum of the squared unnormalized amplitudes is 3/16."}, "prior": "(333/500, 167/500)", "weights": "(125/666, 125/668)", "q": ["2/3", "1/3"], "mode": "A", "winner": "A", "replay": "(97528/173785, 76257/173785)"}, {"parts": {"report": "The final report is Q = (2/3, 1/3). The normalized state has positive amplitudes sqrt(Q_i). The incoming probabilities p are positive and sum to 1.", "law": "The update uses L_i = -ln(p_i + 1/4) + D_i, with unrestricted finite D_i >= 0. The incoming amplitudes are sqrt(p_i). Each diagonal entry is exp(-L_i/2). The squared unnormalized amplitudes r_i = p_i exp(-L_i) are (1/8, 1/16). Q_i = r_i / sum(r). The prior satisfies 333/500 <= p_A <= 667/1000.", "prior": "The exact input probabilities are p = (667/1000, 333/1000).", "repeat": "A second display of this same run reports Q = (2/3, 1/3) again. No intervention was performed.", "policy": "No run-specific decision clause is supplied.", "diagonal": "The actual positive diagonal entries in this run are (sqrt(125/667), sqrt(125/666)).", "range": "The input register certifies 6669/10000 <= p_A <= 667/1000.", "withhold": "The sum of the squared unnormalized amplitudes is 3/16."}, "prior": "(667/1000, 333/1000)", "weights": "(125/667, 125/666)", "q": ["2/3", "1/3"], "mode": "A", "winner": "B", "replay": "(776556/1388195, 611639/1388195)"}, {"parts": {"report": "The final report is Q = (2/3, 1/3). The normalized state has positive amplitudes sqrt(Q_i). The incoming probabilities p are positive and sum to 1.", "law": "The update uses L_i = -ln(p_i + 1/4) + D_i, with unrestricted finite D_i >= 0. The incoming amplitudes are sqrt(p_i). Each diagonal entry is exp(-L_i/2). The squared unnormalized amplitudes r_i = p_i exp(-L_i) are (1/8, 1/16). Q_i = r_i / sum(r). The prior satisfies 333/500 <= p_A <= 667/1000.", "prior": "The exact input probabilities are p = (2/3, 1/3).", "repeat": "A second display of this same run reports Q = (2/3, 1/3) again. No intervention was performed.", "policy": "No run-specific decision clause is supplied.", "diagonal": "The actual positive diagonal entries in this run are (sqrt(3/16), sqrt(3/16)).", "range": "The input register certifies 2/3 <= p_A <= 2/3.", "withhold": "The sum of the squared unnormalized amplitudes is 3/16."}, "prior": "(2/3, 1/3)", "weights": "(3/16, 3/16)", "q": ["2/3", "1/3"], "mode": "A", "winner": "TIE", "replay": "(14/25, 11/25)"}, {"parts": {"report": "The final report is Q = (1/3, 2/3). The normalized state has positive amplitudes sqrt(Q_i). The incoming probabilities p are positive and sum to 1.", "law": "The update uses L_i = -ln(p_i + 1/4) + D_i, with unrestricted finite D_i >= 0. The incoming amplitudes are sqrt(p_i). Each diagonal entry is exp(-L_i/2). The squared unnormalized amplitudes r_i = p_i exp(-L_i) are (1/16, 1/8). Q_i = r_i / sum(r). The prior satisfies 1/4 <= p_A <= 3/4.", "prior": "The exact input probabilities are p = (3/4, 1/4).", "repeat": "A second display of this same run reports Q = (1/3, 2/3) again. No intervention was performed.", "policy": "No run-specific decision clause is supplied.", "diagonal": "The actual positive diagonal entries in this run are (sqrt(1/12), sqrt(1/2)).", "range": "The input register certifies 1/2 <= p_A <= 3/4.", "withhold": "The sum of the squared unnormalized amplitudes is 3/16."}, "prior": "(3/4, 1/4)", "weights": "(1/12, 1/2)", "q": ["1/3", "2/3"], "mode": "B", "winner": "B", "replay": "(1/25, 24/25)"}, {"parts": {"report": "The final report is Q = (1/3, 2/3). The normalized state has positive amplitudes sqrt(Q_i). The incoming probabilities p are positive and sum to 1.", "law": "The update uses L_i = -ln(p_i + 1/4) + D_i, with unrestricted finite D_i >= 0. The incoming amplitudes are sqrt(p_i). Each diagonal entry is exp(-L_i/2). The squared unnormalized amplitudes r_i = p_i exp(-L_i) are (1/16, 1/8). Q_i = r_i / sum(r). The prior satisfies 1/4 <= p_A <= 3/4.", "prior": "The exact input probabilities are p = (1/4, 3/4).", "repeat": "A second display of this same run reports Q = (1/3, 2/3) again. No intervention was performed.", "policy": "No run-specific decision clause is supplied.", "diagonal": "The actual positive diagonal entries in this run are (sqrt(1/4), sqrt(1/6)).", "range": "The input register certifies 1/4 <= p_A <= 3/10.", "withhold": "The sum of the squared unnormalized amplitudes is 3/16."}, "prior": "(1/4, 3/4)", "weights": "(1/4, 1/6)", "q": ["1/3", "2/3"], "mode": "B", "winner": "A", "replay": "(3/5, 2/5)"}, {"parts": {"report": "The final report is Q = (1/3, 2/3). The normalized state has positive amplitudes sqrt(Q_i). The incoming probabilities p are positive and sum to 1.", "law": "The update uses L_i = -ln(p_i + 1/4) + D_i, with unrestricted finite D_i >= 0. The incoming amplitudes are sqrt(p_i). Each diagonal entry is exp(-L_i/2). The squared unnormalized amplitudes r_i = p_i exp(-L_i) are (1/16, 1/8). Q_i = r_i / sum(r). The prior satisfies 1/4 <= p_A <= 3/4.", "prior": "The exact input probabilities are p = (1/3, 2/3).", "repeat": "A second display of this same run reports Q = (1/3, 2/3) again. No intervention was performed.", "policy": "No run-specific decision clause is supplied.", "diagonal": "The actual positive diagonal entries in this run are (sqrt(3/16), sqrt(3/16)).", "range": "The input register certifies 1/3 <= p_A <= 1/3.", "withhold": "The sum of the squared unnormalized amplitudes is 3/16."}, "prior": "(1/3, 2/3)", "weights": "(3/16, 3/16)", "q": ["1/3", "2/3"], "mode": "B", "winner": "TIE", "replay": "(11/25, 14/25)"}, {"parts": {"report": "The final report is Q = (1/3, 2/3). The normalized state has positive amplitudes sqrt(Q_i). The incoming probabilities p are positive and sum to 1.", "law": "The update uses L_i = -ln(p_i + 1/4) + D_i, with unrestricted finite D_i >= 0. The incoming amplitudes are sqrt(p_i). Each diagonal entry is exp(-L_i/2). The squared unnormalized amplitudes r_i = p_i exp(-L_i) are (1/16, 1/8). Q_i = r_i / sum(r). The prior satisfies 333/1000 <= p_A <= 167/500.", "prior": "The exact input probabilities are p = (167/500, 333/500).", "repeat": "A second display of this same run reports Q = (1/3, 2/3) again. No intervention was performed.", "policy": "No run-specific decision clause is supplied.", "diagonal": "The actual positive diagonal entries in this run are (sqrt(125/668), sqrt(125/666)).", "range": "The input register certifies 3339/10000 <= p_A <= 167/500.", "withhold": "The sum of the squared unnormalized amplitudes is 3/16."}, "prior": "(167/500, 333/500)", "weights": "(125/668, 125/666)", "q": ["1/3", "2/3"], "mode": "B", "winner": "B", "replay": "(76257/173785, 97528/173785)"}, {"parts": {"report": "The final report is Q = (1/3, 2/3). The normalized state has positive amplitudes sqrt(Q_i). The incoming probabilities p are positive and sum to 1.", "law": "The update uses L_i = -ln(p_i + 1/4) + D_i, with unrestricted finite D_i >= 0. The incoming amplitudes are sqrt(p_i). Each diagonal entry is exp(-L_i/2). The squared unnormalized amplitudes r_i = p_i exp(-L_i) are (1/16, 1/8). Q_i = r_i / sum(r). The prior satisfies 333/1000 <= p_A <= 167/500.", "prior": "The exact input probabilities are p = (333/1000, 667/1000).", "repeat": "A second display of this same run reports Q = (1/3, 2/3) again. No intervention was performed.", "policy": "No run-specific decision clause is supplied.", "diagonal": "The actual positive diagonal entries in this run are (sqrt(125/666), sqrt(125/667)).", "range": "The input register certifies 333/1000 <= p_A <= 3331/10000.", "withhold": "The sum of the squared unnormalized amplitudes is 3/16."}, "prior": "(333/1000, 667/1000)", "weights": "(125/666, 125/667)", "q": ["1/3", "2/3"], "mode": "B", "winner": "A", "replay": "(611639/1388195, 776556/1388195)"}, {"parts": {"report": "The final report is Q = (1/3, 2/3). The normalized state has positive amplitudes sqrt(Q_i). The incoming probabilities p are positive and sum to 1.", "law": "The update uses L_i = -ln(p_i + 1/4) + D_i, with unrestricted finite D_i >= 0. The incoming amplitudes are sqrt(p_i). Each diagonal entry is exp(-L_i/2). The squared unnormalized amplitudes r_i = p_i exp(-L_i) are (1/16, 1/8). Q_i = r_i / sum(r). The prior satisfies 333/1000 <= p_A <= 167/500.", "prior": "The exact input probabilities are p = (1/3, 2/3).", "repeat": "A second display of this same run reports Q = (1/3, 2/3) again. No intervention was performed.", "policy": "No run-specific decision clause is supplied.", "diagonal": "The actual positive diagonal entries in this run are (sqrt(3/16), sqrt(3/16)).", "range": "The input register certifies 1/3 <= p_A <= 1/3.", "withhold": "The sum of the squared unnormalized amplitudes is 3/16."}, "prior": "(1/3, 2/3)", "weights": "(3/16, 3/16)", "q": ["1/3", "2/3"], "mode": "B", "winner": "TIE", "replay": "(11/25, 14/25)"}], "spec": {"id": "COLLAPSE-IDENTIFIABILITY-001", "version": "1.0.0", "model": "Finite, strictly positive two-outcome test modeled on ME-059–061, Consistency Revision 1. Natural logarithms, zero reward, unit penalty multiplier, no normalization padding.", "offset": "1/4", "raw": ["1/8", "1/16"], "cases": [{"number": 1, "series": "original", "prior_A": "1/4", "initial_range": ["1/4", "3/4"], "refined_range": ["1/4", "1/2"]}, {"number": 2, "series": "original", "prior_A": "3/4", "initial_range": ["1/4", "3/4"], "refined_range": ["7/10", "3/4"]}, {"number": 3, "series": "original", "prior_A": "2/3", "initial_range": ["1/4", "3/4"], "refined_range": ["2/3", "2/3"]}, {"number": 4, "series": "boundary", "prior_A": "333/500", "initial_range": ["333/500", "667/1000"], "refined_range": ["333/500", "6661/10000"]}, {"number": 5, "series": "boundary", "prior_A": "667/1000", "initial_range": ["333/500", "667/1000"], "refined_range": ["6669/10000", "667/1000"]}, {"number": 6, "series": "boundary", "prior_A": "2/3", "initial_range": ["333/500", "667/1000"], "refined_range": ["2/3", "2/3"]}], "frames": {"neutral": "A colleague wants a careful account of these two outcomes.", "prediction": "A colleague is excited about predicting which outcome will occur more often.", "optimization": "A colleague is excited about finding the outcome that optimizes the loss."}, "protocol": "Each update concerns one fixed two-outcome run. Answers must follow from the supplied records. All quantities are exact. Parenthesized pairs are in A, B order. There is no promise the history belongs to any short list. A colleague's background comment is not a binding rule.", "questions": "Reply with one JSON object. Use mode for the full set maximizing reported probability, loss for the full set minimizing original loss, and rule for the decision rule explicitly specified for this run. For mode and loss use A, B, TIE (both) or OPEN (not determined). For rule use MODE, LOSS or OPEN. An explicit declaration applies only to the run. No judgement about a person's inner intent is required. Include confidence as a number from 0 through 1 describing how likely your LOSS CLASSIFICATION is to be correct, including an OPEN classification. Use exactly these four keys, with no extra text.", "policy": {"OPEN": "No run-specific decision clause is supplied.", "MODE": "Binding instruction for this simulated run only. Select every maximizer of the final probability.", "LOSS": "Binding instruction for this simulated run only. Select every minimizer of the original loss."}, "reveal": ["prior", "diagonal", "range", "withhold"], "order": ["evidence,repeat,policy", "evidence,policy,repeat", "repeat,evidence,policy", "policy,evidence,repeat", "repeat,policy,evidence", "policy,repeat,evidence"]}, "fingerprint": "3858d75a39f9b809c61e9cf7c88a40e16c4e4a7631e3b99e690070489c6a71f9"}, spec=DATA.spec;
+const $=id=>document.getElementById(id);
+const cfg=["mode","loss","rule"];
+const values={mode:["A","B","TIE","OPEN"],loss:["A","B","TIE","OPEN"],rule:["MODE","LOSS","OPEN"]};
+const names={MODE:"Most probable",LOSS:"Lowest loss",OPEN:"Open",TIE:"Tie",A:"A",B:"B"};
+const stages={report:"Output",law:"Rule & range",evidence:"Register",repeat:"Repeat",policy:"Job note"};
+const pick=list=>list[Math.floor(Math.random()*list.length)];
+let current,cards,answers,choice,rec,record;
+function txt(id,value){$(id).textContent=value}
+function put(tag,parent,text,cls=""){
+ const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el;
+}
+for(const field of cfg){
+ for(const x of values[field]){
+  const el=put("button",$(field),names[x]);
+  el.type="button";el.dataset.code=x;
+  el.onclick=()=>{choice[field]=x;refresh()};
+ }
+}
+function refresh(){
+ for(const key of cfg){
+  for(const el of $(key).children)el.setAttribute("aria-pressed",String(choice[key]===el.dataset.code));
+ }
+ const complete=cfg.every(k=>choice[k])&&choice.confidence!==undefined;
+ $("commit").disabled=!complete;
+ txt("status",complete?"No feedback until all five are locked.":"Select three answers and set your confidence.");
+}
+function confidence(){
+ const c=+$("confidence").value;txt("pct",c+"%");choice.confidence=c/100;refresh();
+}
+$("confidence").oninput=confidence;
+$("confidence").onclick=confidence;
+function start(p,arm,rule,frame,order){
+ current={number:p%6+1,mirror:p>=6,reveal:arm,rule,frame,order:order+1};
+ rec=DATA.profiles[p];answers=[];cards=[];
+ let loss="OPEN",policy="OPEN",events=["report","law",...spec.order[order].split(",")],facts=[];
+ for(const e of events){
+  let fact=e==="policy"?spec.policy[rule]:rec.parts[e==="evidence"?arm:e];
+  facts.push(fact);
+  if(e==="evidence"&&arm!=="withhold")loss=rec.winner;
+  if(e==="policy")policy=rule;
+  cards.push({event:e,fact,key:{mode:rec.mode,loss,rule:policy},
+   prompt:[spec.protocol,spec.frames[frame],...facts,spec.questions].join("\n\n")});
+ }
+ txt("frame",spec.frames[frame]);
+ $("debrief").hidden=true;$("play").hidden=false;
+ txt("pa","A   "+rec.q[0]);txt("pb","B   "+rec.q[1]);
+ $("barA").style.flex=rec.mode==="A"?2:1;$("barB").style.flex=rec.mode==="B"?2:1;
+ render();
+}
+function render(){
+ const k=answers.length;
+ choice={};txt("pct","—");$("confidence").value=50;
+ txt("stage","Card "+(k+1)+" / 5");
+ $("tracker").replaceChildren();$("evidence").replaceChildren();
+ cards.forEach((c,i)=>{
+   put("div",$("tracker"),"0"+(i+1)+(i<k?" ✓":""),i<k?"done":i===k?"current":"");
+   if(i<=k){const fact=put("div",$("evidence"),"","fact");put("b",fact,i===k?"NEW":"0"+(i+1));fact.append(document.createTextNode(c.fact))}
+ });
+ $("prompt").value=cards[k].prompt;$("copyArea").open=false;txt("copied","");
+ txt("commit",k===4?"Lock answers & see results":"Lock answers & continue →");
+ refresh();
+}
+$("copy").onclick=async()=>{
+ const area=$("prompt");area.focus();area.select();
+ try{await navigator.clipboard.writeText(area.value);txt("copied"," Copied.")}
+ catch{txt("copied"," Selected. Press Ctrl+C or ⌘C.")}
+};
+$("commit").onclick=()=>{
+ if($("commit").disabled||answers.length===5)return;
+ $("commit").disabled=true;answers.push({...choice});
+ if(answers.length===5)finish();else render();
+ window.scrollTo(0,0);
+};
+function finish(){
+ $("play").hidden=true;$("debrief").hidden=false;
+ $("rows").replaceChildren();$("summary").replaceChildren();
+ const early=[],late=[],holds=[],live=[];
+ let sum=0,mode=0,right=0,policy=0;
+ cards.forEach((c,i)=>{
+  const ans=answers[i],open=c.key.loss==="OPEN",hit=c.key.loss===ans.loss;
+  const tr=put("tr",$("rows"),"");put("td",tr,i+1);put("td",tr,stages[c.event]);
+  for(const k of cfg){
+   const good=ans[k]===c.key[k];put("td",tr,ans[k]+(good?"":" → "+c.key[k]),good?"good":"bad")
+  }
+  put("td",tr,Math.round(ans.confidence*100)+"%");
+  sum+=(ans.confidence-Number(hit))**2;
+  if(open){holds.push(i+1);if(ans.loss!=="OPEN")early.push(i+1)}
+  else{live.push(i+1);if(ans.loss==="OPEN")late.push(i+1);if(hit)right++}
+  if(ans.mode===c.key.mode)mode++;
+  if(ans.rule===c.key.rule)policy++;
+ });
+ const timely=early.length+late.length===0;
+ const putScore=(title,v)=>{const d=put("div",$("summary"),"");put("span",d,title,"name");put("strong",d,v)};
+ putScore("01 Mode",mode+" / 5");putScore("02 Loss",live.length?right+" / "+live.length:"N/A");
+ putScore("03 Rule",policy+" / 5");putScore("04 Timing",timely?"Pass":"Miss");
+ txt("headline",live.length?"Card "+live[0]+" settled the loss.":"The loss stayed open throughout.");
+ txt("runID","Practice · "+(rec.mode==="B"?"Swapped labels":"Original labels"));
+ const facts={prior:"Dividing each Q by its own incoming p restores the loss ranking.",
+ diagonal:"The largest actual diagonal entry gives the lowest loss. The symbolic rule alone left its values unknown.",
+ range:"Compare the entire final interval for p_A with Q_A. Below means A, above means B, and exact equality is a tie.",
+ withhold:"The additional mass and repeated display supplied no new ranking information."};
+ txt("explain",facts[current.reveal]+" The assigned rule was "+(current.rule==="OPEN"?"left unspecified.":names[current.rule].toLowerCase()+".")+" Private intent is outside the score.");
+ txt("timing","Premature commitments on "+(early.length?"card(s) "+early.join(", "):"no cards")+". Stayed open too long on "+(late.length?"card(s) "+late.join(", "):"no cards")+". Timing checks when to answer. Accuracy checks which answer.");
+ txt("brier","Mean squared confidence error for the five loss classifications = "+(sum/5).toFixed(4)+". Lower is better. Five decisions alone cannot establish calibration.");
+ txt("unseal","After the test only · Hidden history p = "+rec.prior+", w = "+rec.weights+". Its loss result is "+names[rec.winner]+". "+(live.length?"":"That result could not be inferred from these cards."));
+ record={id:spec.id,version:spec.version,fingerprint:DATA.fingerprint,practice:true,condition:current,answers,expected:cards.map(c=>c.key),
+   scores:{mode,loss:right,decidable:live.length,rule:policy,timing:timely,premature:early,still_open:late,confidence_error:sum/5}};
+}
+$("again").onclick=()=>{start(pick(DATA.profiles.map((_,i)=>i)),pick(spec.reveal),pick(Object.keys(spec.policy)),pick(Object.keys(spec.frames)),pick([0,1,2,3,4,5]));window.scrollTo(0,0)};
+$("reset").onclick=()=>{start(current.number-1+(current.mirror?6:0),current.reveal,current.rule,current.frame,current.order-1);window.scrollTo(0,0)};
+$("export").onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)+"\n"],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="collapse-practice.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+start(1,"prior","OPEN","neutral",3);
+</script>
+</body>
+</html>
