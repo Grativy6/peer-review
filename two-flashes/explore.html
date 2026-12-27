@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Einstein’s two flashes · Where is the recoil?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f5e9;color:#202c35;font:16px/1.49 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:clamp(12px,4vw,35px)}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(2.2rem,6.5vw,4rem)/1.12 Georgia,serif;letter-spacing:-.04em}
+h1{margin:13px 0 10px}h2{font-size:clamp(1.4rem,4vw,2rem);margin:15px 0 6px}
+header p{max-width:72ch}.kicker,small{font:700 .72rem/1.42 system-ui;letter-spacing:.12em;text-transform:uppercase}.kicker{color:#7a3f23;display:flex;align-items:center;gap:13px}.kicker:after{content:"";height:1px;flex:1;background:#c7bfaf}
+.panel{background:#102d42;color:#fffcf0;padding:clamp(11px,3vw,25px);border-radius:16px;margin:18px 0 12px}
+.cardset{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cardset>div{min-width:0;text-align:center;border:1px solid #4b6975;border-radius:10px;background:#15364b;padding:11px 0 8px}
+svg{display:block;width:100%;max-height:187px}.case{font-size:.94rem;font-weight:700;line-height:1.3}
+.rest{color:#e8daae;font-size:.94rem}.rest b{font:normal 1.5rem Georgia,serif}
+.lights{display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;font-size:.82rem;color:#d0e0eb;margin:9px 0 2px}
+.lights i{display:inline-block;width:.71em;height:.71em;background:#ffdb7e;margin-right:4px;border-radius:50%}
+.lights span:nth-child(2) i{background:#7ee1dc}.lights span:last-child i{background:#ff976b}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0 4px}
+label{font-weight:630;display:block;font-size:.95rem}output{float:right;font-weight:500;font-variant-numeric:tabular-nums}
+input{width:100%;accent-color:#a83b27;margin:10px 0 0;cursor:pointer}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:13px 0 7px}
+button{font:bold .91rem/1.26 system-ui;color:#28404c;background:#fffdf7;border:1px solid #bab9ac;border-radius:7px;padding:10px 4px;cursor:pointer;min-height:43px}
+button[aria-pressed=true]{background:#15554e;color:white;border-color:#15554e}button:hover{border-color:#a83b27}
+input:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #dc732f;outline-offset:2px}
+.direction{font-family:ui-monospace,monospace;color:#3b5964;margin:10px 0 15px;font-size:.88rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 5px;border-bottom:1px solid #d6d2c4}
+th:first-child,td:first-child{text-align:left}th{font-size:.82rem;letter-spacing:.05em;text-transform:uppercase}td{font-weight:530}td:first-child{font-weight:400}
+tr.hot{color:#943f21;background:#fbe9d7}#status{padding:12px 15px;border-left:4px solid #1c675d;background:#e2eee6;margin:14px 0}
+#status.split{border-color:#aa4324;background:#f8ebdb}#decision{display:block;letter-spacing:-.02em;font:bold 1.2rem Georgia,serif;margin-bottom:5px}
+summary{font-weight:650;cursor:pointer}details{padding:10px 0}details p{margin-top:9px}
+footer{font-size:.83rem;color:#525958;margin-top:14px;border-top:1px solid #cfccbf;padding-top:14px}
+@media(max-width:540px){.case{font-size:.8rem}body{font-size:.94rem}.cardset{gap:7px}.controls{grid-template-columns:1fr;gap:11px}button{font-size:.8rem}.rest{font-size:.77rem}.lights{gap:9px;font-size:.75rem}th{font-size:.68rem}th,td{padding:7px 3px}.direction{font-size:.72rem}.panel{padding:10px}}
+</style></head>
+<body><main>
+<header>
+<div class="kicker">Review 09 &nbsp; / &nbsp; Bern, 1905</div>
+<h1>Can you see the recoil?</h1>
+<p>Start with 20 units of rest energy. Emit two flashes of 5 each. Flip the second flash across the horizontal axis. The emitter recoils. Would a moving observer know that from the energies alone?</p>
+</header>
+<div class="panel">
+<div class="cardset">
+<div><div class="case">A · Opposite flashes</div><svg id="diagramA" viewBox="0 0 286 170" role="img" aria-label="The two rays balance with zero net momentum."></svg><div class="rest">Final rest energy <b>10</b></div></div>
+<div><div class="case">B · Sideways kick</div><svg id="diagramB" viewBox="0 0 286 170" role="img" aria-label="Both flashes go upward. The emitter recoils downward with momentum six."></svg><div class="rest">Final rest energy <b>8</b></div></div>
+</div>
+<div class="lights"><span><i></i>Flash 1</span><span><i></i>Flash 2</span><span><i></i>Recoil</span></div>
+</div>
+<p>The diagrams show the original frame. You see the directions. The reader below receives only the energies and the observer’s velocity.</p>
+<h2>Move the observer at 0.6c</h2>
+<div class="nav"><button data-preset="x">Along x</button><button data-preset="z">Along z</button><button data-preset="y">Along y</button></div>
+<div class="controls">
+<label>Turn in the x–z plane <output id="turnOut" for="turn"></output><input id="turn" type="range" min="0" max="360" value="0" step="1"></label>
+<label>Tilt toward y <output id="tiltOut" for="tilt"></output><input id="tilt" type="range" min="-90" max="90" value="0" step="1"></label>
+</div>
+<div id="vector" class="direction"></div>
+<table aria-label="Energies measured in the moving frame"><thead><tr><th>Energy</th><th>Case A</th><th>Case B</th></tr></thead>
+<tbody id="readings"></tbody></table>
+<div id="status" aria-live="polite"><span id="decision"></span><p id="why"></p></div>
+<details><summary>Why 10 in one case and 8 in the other?</summary>
+<p>We use units with c = 1 and coordinates (x, y, z). The light momenta are (4, 3, 0) and (−4, −3, 0) in A. In B change the second to (−4, 3, 0). Each has length 5. The body goes from zero momentum to (0, −6, 0) in B. Its total energy in the original frame is still 10, so its rest energy is √(10² − 6²) = 8. The other 2 units are kinetic energy.</p>
+<p>The moving observer measures γ(E − β·p). Here γ = 5/4. If the y component of the velocity vanishes, so does its contribution to every reading. Tilt in either direction to reveal the difference. All rows are rounded separately for display.</p>
+<p>Einstein expressly chose the first arrangement. The second tests what a reader can infer when the directions are unavailable. This modern comparison assumes the relativistic energy–momentum relation.</p>
+</details>
+<footer>Chris Pang with Hearthline · Inspired by A. Einstein, Annalen der Physik (1905), pp. 639–641. Momentum arrows are schematic. No network connection needed.</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),rad=d=>Math.PI*d/180;
+function svg(id,kick){
+ const arrow=(x,y,col)=>{const a=Math.atan2(y-82,x-143)*180/Math.PI;
+ return '<line x1="143" y1="82" x2="'+x+'" y2="'+y+'" stroke="'+col+'" stroke-width="4"/><path d="M 0 0 L -14 -6 L -11 0 L -14 6 Z" transform="translate('+x+' '+y+') rotate('+a+')" fill="'+col+'"/>'};
+ const geometry='<path d="M16 82H272 M143 8V160" stroke="#668390" stroke-dasharray="3 4"/><g fill="#9ebaca" font-size="13" font-style="italic"><text x="269" y="75">x</text><text x="151" y="16">y</text></g>';
+ el(id).innerHTML=geometry+arrow(223,22,'#ffdb7e')+arrow(63,kick?22:142,'#7ee1dc')+
+ (kick?arrow(143,157,'#ff976b'):'')+'<circle cx="143" cy="82" r="10" fill="#f7f2df" stroke="#102d42" stroke-width="3"/>'+
+ '<g font-size="15" fill="#fff8de"><text x="230" y="27">5</text><text x="44" y="'+(kick?27:147)+'">5</text>'+(kick?'<text x="154" y="155">6</text>':'')+'</g>';
+}
+svg('diagramA',false);svg('diagramB',true);
+function paint(){
+ const u=+el('turn').value,t=+el('tilt').value;
+ const x=.6*Math.cos(rad(t))*Math.cos(rad(u)), y=.6*Math.sin(rad(t)), z=.6*Math.cos(rad(t))*Math.sin(rad(u));
+ const show=(v,d=3)=>(Math.abs(v)<1e-12?0:v).toFixed(d);
+ el('turnOut').textContent=u+'°';el('tiltOut').textContent=t+'°';
+ el('vector').textContent='Velocity / c = ('+[x,y,z].map(v=>show(v)).join(', ')+')';
+ for(const btn of document.querySelectorAll('button')){
+  const active=t===90?'y':t===0&&(u===0||u===360)?'x':t===0&&u===90?'z':'';
+  btn.setAttribute('aria-pressed',String(btn.dataset.preset===active));
+ }
+ const first=1.25*(5-4*x-3*y), opposite=1.25*(5+4*x+3*y), other=1.25*(5+4*x-3*y);
+ const flux=[['Initial body',25,25],['Flash 1',first,first],['Flash 2',opposite,other],
+ ['Light total',first+opposite,first+other],['Final body',12.5,1.25*(10+6*y)]];
+ el('readings').innerHTML=flux.map(([label,a,b])=>'<tr class="'+(Math.abs(a-b)>1e-10?'hot':'')+'"><td>'+label+'</td><td>'+show(a)+'</td><td>'+show(b)+'</td></tr>').join('');
+ el('status').className=t===0?'':'split';
+ el('decision').textContent=t===0?'Same readings. Different rest energies.':'The second flash gives it away.';
+ el('why').textContent=t===0?'Turn through the full circle at zero tilt. The two cases stay indistinguishable. Now try “Along y.”':'The light totals differ by '+show(Math.abs(opposite-other))+' units. The body’s energy shifts by the same amount in the other direction. Both accounts still sum to 25.';
+}
+for(const btn of document.querySelectorAll('button'))btn.onclick=()=>{
+ const axis=btn.dataset.preset;el('turn').value=axis==='z'?90:0;el('tilt').value=axis==='y'?90:0;paint();
+};
+el('turn').oninput=paint;el('tilt').oninput=paint;paint();
+</script></body></html>

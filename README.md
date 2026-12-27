@@ -4,6 +4,14 @@
 
 Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
 
+## 09 · Einstein’s two flashes
+
+**26 December 2026** · Albert Einstein, *Does the Inertia of a Body Depend upon Its Energy-Content?*, Annalen der Physik, 1905, pp. 639–641.
+
+[**Read the review**](two-flashes/README.md) · [Proofs](two-flashes/PROOFS.md) · [Sources and replay](two-flashes/VERIFY.md) · [Download the moving-observer experiment](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-flashes/explore.html)
+
+Einstein explicitly keeps the emitter at rest. What if only the energy readings survive? Two emissions look identical to every observer moving in a plane, yet the losses of rest energy are 10 and 12. We prove exactly which directions suffice and check two transcription signs against the printed page.
+
 ## 08 · Two zeros in the Monolithic equations
 
 **26 December 2026** · Matthew C. Wright’s EFMW catalogue, Lean implementations and *Consistency Revision 1*, cases 62–63 and 86–88.
