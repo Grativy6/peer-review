@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Office of Lost Deadlines · Form 17ω</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eae5d8;color:#183934;font:17px/1.52 Georgia,serif}main{max-width:980px;margin:24px auto;background:#fffcf3;padding:28px 42px 34px;box-shadow:0 5px 24px #32240012}header,footer,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{font:600 12px/1.5 Consolas,monospace;letter-spacing:.06em;border-bottom:4px double #22463f;padding-bottom:12px}header b{color:#a53b21;padding:4px 10px;border:2px solid;transform:rotate(-4deg)}
+h1,h2,p{margin:0}h1{font:normal clamp(38px,6.4vw,56px)/1.03 Georgia;letter-spacing:-.04em;margin:26px 0 13px}
+h2{font:normal 28px/1.13 Georgia;letter-spacing:-.025em;margin:0 0 13px}p{margin:9px 0 16px}.note{font:14px/1.57 system-ui,sans-serif;color:#455d56}
+nav{display:flex;gap:4px;margin:24px 0;border-bottom:2px solid #163d36}nav button{flex:1;border:0;border-radius:5px 5px 0 0}
+label,button,small,.mono{font:600 14px/1.4 Consolas,monospace}button,input{cursor:pointer}button{border:1px solid #79938e;border-radius:6px;background:transparent;color:inherit;padding:10px 12px}
+button:hover{box-shadow:inset 0 0 0 1px #1b6354}button[aria-pressed=true],.go{background:#163d36;color:#fffaf0}button:disabled{cursor:default;opacity:.45}input{accent-color:#246952;max-width:100%;vertical-align:middle}
+input[type=range]{width:100%;margin:12px 0 18px}
+[hidden]{display:none!important}.card{background:#fffef9;padding:18px;border:1px solid #cccbbb;border-radius:7px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}small{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:#496259}
+strong{display:block;font:normal 29px/1.17 Georgia;color:#9a3620;margin:8px 0}.soft{background:#eff3e9;border-left:4px solid #477967;padding:13px 18px;margin:18px 0}
+.tools{justify-content:flex-start;margin:14px 0 0}.bits{display:flex;gap:4px;flex-wrap:wrap;margin:9px 0}.bits span,.bits button{display:grid;place-items:center;min-width:27px;padding:4px;border-radius:4px;background:#e0e9de;font:600 15px/1.5 Consolas,monospace}
+.bits .hide{background:#e7e5df;color:#60645f}.bits .hit{background:#ffbc86;color:#503224;outline:2px solid #a83f1f}.bits button[aria-pressed=true]{background:#16443a;color:white}
+.num{color:#9a3620}footer{margin-top:27px;border-bottom:0;border-top:4px double #22463f;padding-top:14px}a{color:#165643;text-underline-offset:3px}
+@media(max-width:720px){main{margin:0;padding:16px}.pair{grid-template-columns:1fr}.card{padding:13px}nav button{font-size:12px;padding:9px 4px}header{font-size:11px}.bits span,.bits button{min-width:24px}}
+</style></head><body><main>
+<header>DEPARTMENT OF FINISHED MATHEMATICS<b>FORM 17ω</b></header>
+<h1>The Office of Lost Deadlines</h1>
+<p>Every visitor will be seen before closing. Management regrets it cannot offer a single earlier time by which everyone will have been seen.</p>
+<nav aria-label="Filing windows"><button id="tab0" aria-pressed="true">01 · One missing file</button><button id="tab1" aria-pressed="false">02 · Two infinities</button><button id="tab2" aria-pressed="false">03 · Pass a note</button></nav>
+<section id="desk0">
+<h2>Who gets in at ω?</h2>
+<p>Fix the original subset. Give each new receipt a bit. Suppose the office allows every infinite history except <b>1111…</b>. Ask whether the first zero comes on an even receipt number, starting at 1.</p>
+<div class="card">
+<label for="ones">Leading ones seen so far &nbsp; <output id="k" class="num"></output></label>
+<input type="range" id="ones" min="0" max="17" value="3">
+<div class="line"><small>Applicant A</small><span class="mono" id="pa"></span></div><div class="bits" id="A"></div>
+<div class="line"><small>Applicant B</small><span class="mono" id="pb"></span></div><div class="bits" id="B"></div>
+<div class="tools"><button id="later" class="go">Wait one more receipt</button><button id="admit" aria-pressed="false">Admit the all-ones file</button></div>
+</div>
+<div class="soft" id="gap" aria-live="polite"></div>
+<p class="note">Both displayed histories continue with zeros. If the all-ones file is admitted, define its answer as NO. Every finite run of ones can still lead to either verdict. No single finite page shows that the ones continue forever.</p>
+</section>
+<section id="desk1" hidden>
+<h2>A drawer after the first infinity</h2>
+<p>Read two infinite blocks in order. The first 1 in the first block gives a drawer number, starting at 0. An all-zero block selects drawer 0. The answer is the bit in that drawer of the second block.</p>
+<div class="card">
+<label for="address">First 1 at index &nbsp; <output class="num" id="n"></output></label>
+<input type="range" id="address" min="0" max="24" value="17">
+<label><input type="checkbox" id="zero"> Specify an all-zero first block</label>
+<div class="bits" id="first"></div>
+<p class="note">This is a specified infinite input. The unshown tail is all zeros by definition. A preview alone cannot certify that.</p>
+<label for="time">Time after the first block &nbsp; <output class="num" id="m"></output></label>
+<input type="range" id="time" min="0" max="25" value="17">
+<div class="bits" id="second"></div>
+<div class="tools"><button class="go" id="advance">Open next drawer</button><button id="toggle">Flip selected bit</button><button id="defeat">Defeat this deadline</button></div>
+</div>
+<div class="pair"><div class="card"><small>Answer from visible bits</small><strong id="verdict" aria-live="polite"></strong></div><div class="card"><small>Exact first decision time</small><strong id="when"></strong></div></div>
+<p id="why"></p>
+<p class="note">The highlighted drawer can be flipped without moving any earlier bit. At a proposed cutoff ω + m, choose drawer m. Its bit becomes visible at ω + m + 1. The controls show indices through 24. The proof allows every natural number.</p>
+</section>
+<section id="desk2" hidden>
+<h2>Reverse the order of the instructions</h2>
+<p>Now the first clerk knows a table of possible answers. The second clerk receives the address later. The first clerk must seal a single message before seeing that address.</p>
+<div class="card">
+<label for="width">Address bits &nbsp; <output class="num" id="length"></output></label>
+<input type="range" id="width" min="0" max="17" value="17">
+<small>Pick an address by changing bits</small><div id="key" class="bits"></div>
+<p id="selected"></p>
+<div class="line"><div><small>First table</small><strong>0</strong></div><div><small>Second table</small><strong>1</strong></div><button id="move" class="go">Move the disagreement</button></div>
+<p id="test" aria-live="polite"></p>
+</div>
+<div class="pair"><div class="card"><small>Possible addresses</small><strong id="rows"></strong></div><div class="card"><small>Worst-case message</small><strong id="cost"></strong></div></div>
+<p>The two tables differ only at your chosen address. If two different tables shared a message, the second clerk could ask exactly where they differ. Every table needs its own message.</p>
+<p class="note">This is the worst case over all questions settled by that many second-block bits. For a particular question the actual number of distinct response tables can be much smaller.</p>
+</section>
+<footer><a href="README.md">Read the argument</a><a href="Admission.lean">First failure</a><a href="Price.lean">17 again</a><a href="VERIFY.md">Replay</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function bit(v,c=''){const b=document.createElement('span');b.className=c;b.textContent=v;return b}
+const fmt=n=>n.toLocaleString('en-US');
+let all=false,pick=1,index=0;
+function one(){
+ const k=+$('ones').value;$('k').textContent=k;$('later').disabled=k>=17;
+ for(const [id,p,n] of [['A','pa',k+1],['B','pb',k+2]]){
+   const t=$(id);t.replaceChildren();
+   for(let i=1;i<=k+2;i++)t.append(bit(i<n?1:0,i===n?'hit':''));
+   t.append('…');$(p).textContent='First zero #'+n+' · '+(n%2?'NO':'YES')
+ }
+ $('admit').textContent=all?'Exclude the all-ones file':'Admit the all-ones file';
+ $('admit').setAttribute('aria-pressed',String(all));
+ $('gap').textContent=all?'The newly admitted visitor never shows a zero. The promise of an individually finite decision now fails for this question.':'Both visitors pass the first '+k+' receipts identically. Every allowed visitor eventually shows a zero, but someone can always wait longer.';
+}
+function two(){
+ const z=$('zero').checked,n=z?0:+$('address').value,m=+$('time').value;
+ $('address').disabled=z;$('n').textContent=z?'none · default 0':n;
+ $('m').textContent='ω + '+m;
+ $('first').replaceChildren();$('second').replaceChildren();
+ for(let j=0;j<25;j++){
+   $('first').append(bit(!z&&j===n?1:0,!z&&j===n?'hit':''));
+   $('second').append(bit(j<m?(j===n?pick:j%2):'?',j===n?'hit':j<m?'':'hide'))
+ }
+ $('first').append('…');$('second').append('…');
+ $('advance').disabled=m>=25;$('defeat').disabled=m>=25;
+ $('when').textContent='ω + '+(n+1);
+ $('verdict').textContent=m<=n?'PENDING':pick?'YES':'NO';
+ $('why').textContent=m<=n?'Drawer '+n+' is still closed. Flip its bit. All visible answers stay fixed.':'Drawer '+n+' is open. Flipping its bit changes an observed answer.';
+}
+function three(){
+ const n=+$('width').value,r=2**n;index%=r;$('length').textContent=n;
+ const w=$('key');w.replaceChildren();
+ for(let i=n-1;i>=0;i--){
+  const b=document.createElement('button');b.textContent=(index>>i)&1;b.setAttribute('aria-label','Address bit '+(n-i));b.setAttribute('aria-pressed',String(!!((index>>i)&1)));
+  b.onclick=()=>{index^=1<<i;three();w.children[n-1-i].focus()};w.append(b)
+ }
+ if(!n)w.append('Empty address');
+ $('selected').textContent='Address '+fmt(index)+' of '+fmt(r)+' possible addresses (numbered from 0).';
+ $('move').disabled=n===0;
+ $('test').textContent='The tables agree everywhere except row '+fmt(index)+'. Any exact message must distinguish them.';
+ $('rows').textContent=fmt(r);$('cost').textContent=fmt(r)+(r===1?' bit':' bits');
+}
+for(let i=0;i<3;i++)$('tab'+i).onclick=()=>{for(let j=0;j<3;j++){$('desk'+j).hidden=j!==i;$('tab'+j).setAttribute('aria-pressed',i===j)}};
+$('ones').oninput=one;$('later').onclick=()=>{$('ones').stepUp();one()};$('admit').onclick=()=>{all=!all;one()};
+$('time').oninput=$('address').oninput=$('zero').onchange=two;
+$('advance').onclick=()=>{$('time').stepUp();two()};$('toggle').onclick=()=>{pick=1-pick;two()};
+$('defeat').onclick=()=>{$('zero').checked=false;$('address').value=$('time').value;two()};
+$('width').oninput=three;$('move').onclick=()=>{index++;three()};one();two();three();
+</script><script>
+if (location.protocol === 'https:' && location.hostname === 'grativy6.github.io') {
+  for (const link of document.querySelectorAll('footer a[href]')) {
+    const name = link.getAttribute('href');
+    if (/^[\w.-]+\.(md|lean)$/.test(name)) link.href = 'https://github.com/Grativy6/peer-review/blob/main/universal-set/finished-math/after-omega/' + name;
+  }
+  const home = document.createElement('a');
+  home.href = '../../../#experiments';
+  home.textContent = 'All experiments';
+  document.querySelector('footer').append(home);
+}
+</script></body></html>

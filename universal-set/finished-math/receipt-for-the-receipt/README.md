@@ -80,6 +80,8 @@ A proof about the future changes the evidence. A verified cutoff after which the
 
 ## What counts as an archive matters
 
+**Next experiment · [The Office of Lost Deadlines](https://grativy6.github.io/peer-review/universal-set/finished-math/after-omega/explore.html)** · Decide who is admitted at the first infinite stage. Does the office still have a common deadline? [Read the argument](../after-omega/README.md).
+
 If the department keeps **the tree of all finite pages** and accepts every infinite path through that tree by definition, it includes every history. That is a different membership rule from asking for one file that acquired its identity at a finite date. The tree and the permanent files pass the same finite requests. Their answers about the infinite visitor differ.
 
 Here “forever” means one receipt at each natural-number step. We do not introduce an extra receipt issued after all those steps. The cardinal counts make no probabilistic assumption.

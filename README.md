@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 23 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 17 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 24 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 17 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -45,6 +45,12 @@ We try the same argument on $2=3$, stamp both sides of a dispute, then finish a 
 **[File another receipt](https://grativy6.github.io/peer-review/universal-set/finished-math/receipt-for-the-receipt/explore.html)** · [Read the argument](universal-set/finished-math/receipt-for-the-receipt/README.md) · [The PENDING theorem](universal-set/finished-math/receipt-for-the-receipt/Pending.lean) · [Replay](universal-set/finished-math/receipt-for-the-receipt/VERIFY.md) · [Offline ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/universal-set/finished-math/receipt-for-the-receipt.zip)
 
 The department passes every finite inspection. Can it produce one file that matches forever? After any finite page, the repaired archive has countably many matching files and misses a continuum of matching histories.
+
+### The Office of Lost Deadlines
+
+**[Try the three windows](https://grativy6.github.io/peer-review/universal-set/finished-math/after-omega/explore.html)** · [Read the argument](universal-set/finished-math/after-omega/README.md) · [First failure](universal-set/finished-math/after-omega/Admission.lean) · [Message cost](universal-set/finished-math/after-omega/Price.lean) · [Replay](universal-set/finished-math/after-omega/VERIFY.md) · [Offline ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/universal-set/finished-math/after-omega.zip)
+
+Every visitor gets an answer before closing. Can one earlier deadline work for everyone? Admitting a single missing history can move the first failure from $\omega$ to $\omega+\omega$.
 
 ## 16 · Did the flash register?
 
