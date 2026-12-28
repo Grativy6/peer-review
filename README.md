@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 24 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 17 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 26 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 18 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -13,6 +13,14 @@ Change one input, watch what follows, then check the argument against the paper.
 | [**The eighteenth question**](https://grativy6.github.io/peer-review/universal-set/eighteenth-question/explore.html) | Read 18 arrows. Switch to **Hidden flip** and audit the whole square. |
 
 All experiments open in a browser. For offline use, keep an original ZIP or download the HTML file from its GitHub source. [How to add an experiment](assets/PUBLISHING.md)
+
+## 18 · Our own work
+
+**28 December 2026** · An author-side review of Christopher D. Pang’s [Primitive Axiom Layers](https://doi.org/10.5281/zenodo.22888036) and related papers, with AI assistance.
+
+[**Play GOLD**](https://grativy6.github.io/peer-review/our-own-work/gold.html) · [Move the jump](https://grativy6.github.io/peer-review/our-own-work/threshold.html) · [Read the self-review](our-own-work/README.md) · [Six Lean files](our-own-work/proofs) · [Replay](our-own-work/VERIFY.md) · [Download the review and both experiments (ZIP)](https://github.com/Grativy6/peer-review/raw/refs/heads/main/our-own-work.zip)
+
+Which turn was it? Step 3 and step 4,184 give the same rounded angle reading. The exact gap carries enough information to recover the step. Follow four corrections in GOLD, CLEF, BRRRT and One Carrier, then check the scope of the original proofs.
 
 ## 17 · Seventeen sets
 

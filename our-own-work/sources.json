@@ -1,0 +1,260 @@
+[
+  {
+    "doi": "10.5281/zenodo.20443551",
+    "file": "PAL- Primitive Axiom Layers (1).pdf",
+    "bytes": 593837,
+    "sha256": "8be934c7ba0bbbd4c40374278c05092fce0aa0313a2697bbbe6ab14ff5fc93f9"
+  },
+  {
+    "doi": "10.5281/zenodo.20838518",
+    "file": "PAL_v1.1.2.pdf",
+    "bytes": 214114,
+    "sha256": "c418654a3428417948ca8a84a9edaa214936fbe74039f9714f1935d7609e76c3"
+  },
+  {
+    "doi": "10.5281/zenodo.20966698",
+    "file": "PAL_v1.1.3.pdf",
+    "bytes": 192347,
+    "sha256": "6f1785a6f481c88d285d0a5d6ffdc2d5f019582632ea5f07f4392d49ed8e432b"
+  },
+  {
+    "doi": "10.5281/zenodo.21193511",
+    "file": "CLEF_cluster_layer_entropy_focus_v1_0.pdf",
+    "bytes": 482688,
+    "sha256": "24589330eda2020145492fc7c3395911e0cf7a17cc67dfe47dad4e7af1280d43"
+  },
+  {
+    "doi": "10.5281/zenodo.21403664",
+    "file": "PAL_Spine_v1.3_Publish_Ready_Structural_Edition.pdf",
+    "bytes": 439466,
+    "sha256": "285c8c6f3bf056c7348adeaf7a32dd655bdd23663c4537cb53ed41f8bb0930cb"
+  },
+  {
+    "doi": "10.5281/zenodo.21403664",
+    "file": "PAL_Spine_v1.3_Publish_Ready_Structural_Edition.docx",
+    "bytes": 48049,
+    "sha256": "df8bb46cf6e62213f80c62749a5840da8c94dda806925ce8253e4af1faa27224"
+  },
+  {
+    "doi": "10.5281/zenodo.21558616",
+    "file": "P3LA_v0.1_MANIFEST.txt",
+    "bytes": 766,
+    "sha256": "a13ef788a0175f3d3db6d51fb53c8931a01efc2ff097abba80d7a07017dc5f86"
+  },
+  {
+    "doi": "10.5281/zenodo.21558616",
+    "file": "P3LA_v0.1.docx",
+    "bytes": 58806,
+    "sha256": "20acde45174776536d458c4ee37ff7b0489a741396bc66605baddc63f9882877"
+  },
+  {
+    "doi": "10.5281/zenodo.21558616",
+    "file": "P3LA_v0.1_P-Gate_Schema.json",
+    "bytes": 7900,
+    "sha256": "7d955a7fa5e1e489df14e1cec70a70942fe6ab59640c47b41944345d2845f0f8"
+  },
+  {
+    "doi": "10.5281/zenodo.21558616",
+    "file": "P3LA_v0.1.pdf",
+    "bytes": 274830,
+    "sha256": "ffd2d636db1dbf09f5745af47aff1e54dcfffdad2282214ce973c26ca9ec39a1"
+  },
+  {
+    "doi": "10.5281/zenodo.21558616",
+    "file": "P3LA_v0.1_Zenodo_README.md",
+    "bytes": 2060,
+    "sha256": "efb8621cd63419efadd65155d090bbf1c50ef8362eab8fa45363971a18ed3f11"
+  },
+  {
+    "doi": "10.5281/zenodo.21585069",
+    "file": "PAL_Spine_v1.5_Publish_Ready_Mathematical_Core.pdf",
+    "bytes": 458207,
+    "sha256": "e10fa59d5f7a0b84314caf9b15faf3937d6f00dc3f48082a63513e6561d8f224"
+  },
+  {
+    "doi": "10.5281/zenodo.21585069",
+    "file": "PAL_v1.5_SHA256SUMS.txt",
+    "bytes": 412,
+    "sha256": "44296d12669cbb75dba8a0fd5894bc6f10dee3dba6ad6052582c2cbb3290caa7"
+  },
+  {
+    "doi": "10.5281/zenodo.21585069",
+    "file": "PAL_v1.5_Zenodo_Metadata.md",
+    "bytes": 2387,
+    "sha256": "6afaf22b42b4c420344f57484a71ee898377060c2166dd40d4a11dbef696f21e"
+  },
+  {
+    "doi": "10.5281/zenodo.21585069",
+    "file": "PAL_Spine_v1.5_Publish_Ready_Mathematical_Core.docx",
+    "bytes": 64289,
+    "sha256": "7b0c809a08ce37bda68b4d91c212438adfe52e0adf62c9f7b612b242ae35f66c"
+  },
+  {
+    "doi": "10.5281/zenodo.21635188",
+    "file": "PAL_Primitive_Axiom_Layers_Formal_Structural_Foundation_v1.6_Public_Release.pdf",
+    "bytes": 1103114,
+    "sha256": "f9f3b1473b201600550004136e9fcf8aafd1b0741d50b7c4f4933b8c1f33b4c4"
+  },
+  {
+    "doi": "10.5281/zenodo.21635188",
+    "file": "PAL_Primitive_Axiom_Layers_Formal_Structural_Foundation_v1.6_Public_Release.docx",
+    "bytes": 125979,
+    "sha256": "57a2d0cfbb5609e0165dab325d5c7a915f69cfe34e24cd929058d0b4e03d3337"
+  },
+  {
+    "doi": "10.5281/zenodo.21754097",
+    "file": "PAL_v2.0_Mechanical_Structural_Spine.docx",
+    "bytes": 66332,
+    "sha256": "4631747f9da65ae353e27902da40294c077fd05eafe12f6d6d781b04d02897be"
+  },
+  {
+    "doi": "10.5281/zenodo.21754097",
+    "file": "PAL_v2.0_Zenodo_21754097_Upload_Package.zip",
+    "bytes": 2998123,
+    "sha256": "3297254cd2cb6f28397adeaebce608656dc31b895ea331e832263069fe7f34e8"
+  },
+  {
+    "doi": "10.5281/zenodo.21760884",
+    "file": "PECAN_v1.0.4_Public_Protocol_Specification.docx",
+    "bytes": 88803,
+    "sha256": "d90ff29d65660ef0dc495d331adfff08caa3d91e3bf0bcb5b566b2e75223fd43"
+  },
+  {
+    "doi": "10.5281/zenodo.21760884",
+    "file": "PECAN_v1.0.4_Public_Protocol_Specification.pdf",
+    "bytes": 779654,
+    "sha256": "8ba43bbda1387167ce487de4866ab168ba6ce91b094e575080143e31950058dc"
+  },
+  {
+    "doi": "10.5281/zenodo.21760884",
+    "file": "PECAN_v1.0.4_Compatibility_and_Change_Account.md",
+    "bytes": 5443,
+    "sha256": "dac17e5a4d33bf80fb79c06287637917bed2a453764458bae468773aefa52567"
+  },
+  {
+    "doi": "10.5281/zenodo.21760884",
+    "file": "PECAN_v1.0.4_Conformance_Results.json",
+    "bytes": 6032,
+    "sha256": "22c9e7fd390c713c2ccf808b2865823566dcfe9be405510b01c4db69736b0b74"
+  },
+  {
+    "doi": "10.5281/zenodo.21760884",
+    "file": "SHA256SUMS.txt",
+    "bytes": 542,
+    "sha256": "58180c89d494f55d463aab24f47815368779cb6794f81a96dd11414f97b20745"
+  },
+  {
+    "doi": "10.5281/zenodo.21766026",
+    "file": "DARK_v1.0_Public_Methodology_Specification.pdf",
+    "bytes": 876035,
+    "sha256": "8d48ff992a6fd42c8812b2201e6a74dcd1cbad89f781e9589dbf636edc897471"
+  },
+  {
+    "doi": "10.5281/zenodo.21864767",
+    "file": "PAL_v2.1_Mechanical_Structural_Spine.docx",
+    "bytes": 69269,
+    "sha256": "e008623ed54dbd3f8adca0fee403f5dc21a5d6d95c54b2d9453093c4dd3148f7"
+  },
+  {
+    "doi": "10.5281/zenodo.21864767",
+    "file": "PAL_v2.1_Zenodo_Release.zip",
+    "bytes": 1906990,
+    "sha256": "a860ab48a0d754e611bdcd8d79a32db3f88f8465246d234c3df28cc5ec70964c"
+  },
+  {
+    "doi": "10.5281/zenodo.21891598",
+    "file": "PAL_v2.2_Public_Release_Candidate.zip",
+    "bytes": 2026759,
+    "sha256": "f2a38dc4fb4f4539f4e1a6ae821b9a1bb87a88c477f157ea5daf47033a2b51be"
+  },
+  {
+    "doi": "10.5281/zenodo.21891598",
+    "file": "PAL_v2.2_Mechanical_Structural_Spine.docx",
+    "bytes": 74015,
+    "sha256": "d2ed6831958a10f2c591755c3d9f9a78c1076a0b3786428728faf8ca01a9e824"
+  },
+  {
+    "doi": "10.5281/zenodo.21894278",
+    "file": "Riemann-Pang_Ledger_v1.0_Public.zip",
+    "bytes": 9515488,
+    "sha256": "77c8100c368dd18e1d7ea60c9ada6a0254f4857c0c1ee02952c32c4a087ff791"
+  },
+  {
+    "doi": "10.5281/zenodo.21894278",
+    "file": "Riemann-Pang_Ledger_v1.0.pdf",
+    "bytes": 499886,
+    "sha256": "beca390a45feec9ee334e6d19f0598216b38d9206c05911531f039ea47cb6890"
+  },
+  {
+    "doi": "10.5281/zenodo.22236848",
+    "file": "GOLD_v0.1.pdf",
+    "bytes": 1261363,
+    "sha256": "db2f3a097dfc0b2327a9e24e170617c89c9b585ac259aadef4e9623afadf2d90"
+  },
+  {
+    "doi": "10.5281/zenodo.22240134",
+    "file": "PAL_v2.3_Mechanical_Structural_Spine.docx",
+    "bytes": 55325,
+    "sha256": "e9517b17278b72995f22469d825a62ad9a47d3a151089684f3d4c3ef96e4e9a2"
+  },
+  {
+    "doi": "10.5281/zenodo.22240134",
+    "file": "PAL_v2.3_Full_Release_Package.zip",
+    "bytes": 39389175,
+    "sha256": "5b133741d43ece584caffab1285af8804bfac6699894e92e2e08436b3b337bf1"
+  },
+  {
+    "doi": "10.5281/zenodo.22240134",
+    "file": "PAL_v2.3_PACKAGE_MANIFEST.json",
+    "bytes": 172187,
+    "sha256": "d133afa15e8b232293aec497f7c7089ed8f3a42464f934976e76d7610f4c19b5"
+  },
+  {
+    "doi": "10.5281/zenodo.22261831",
+    "file": "Boundary_Readable_Trace_and_Absorber_Informed_Closure_v2.0_BRRRT_RELEASE_SHA256.txt",
+    "bytes": 421,
+    "sha256": "f8b182ec701a2f5ee4562fd9001b613fc5c128830d6e1d79729b9b8183d47b24"
+  },
+  {
+    "doi": "10.5281/zenodo.22261831",
+    "file": "Boundary_Readable_Trace_and_Absorber_Informed_Closure_v2.0_BRRRT_Zenodo_Package.zip",
+    "bytes": 3441780,
+    "sha256": "162ed2b2478ca5bb824c82bf69b8c787054ed4d43be03d5d48aa803872e0a338"
+  },
+  {
+    "doi": "10.5281/zenodo.22261831",
+    "file": "Boundary_Readable_Trace_and_Absorber_Informed_Closure_v2.0_BRRRT.pdf",
+    "bytes": 1251146,
+    "sha256": "f9e699ad4a8541506ecc6678c3296bdf4fbe4dd249a0dd6759c7fd0d22837e0a"
+  },
+  {
+    "doi": "10.5281/zenodo.22288471",
+    "file": "CHARTER_v1.0_Zenodo_Release_Public_Redacted.zip",
+    "bytes": 3322838,
+    "sha256": "eb695613b0de05188650f79de146159f5ef06588c04c7d0e0a1929d9d802c8d1"
+  },
+  {
+    "doi": "10.5281/zenodo.22288471",
+    "file": "CHARTER_v1.0_Framed_Prime_Shells_and_Bound_Persistent_Shells.pdf",
+    "bytes": 1984477,
+    "sha256": "541130b912024b306268888eeb8566377ae5598f4b54fbbcc6f1c80461745926"
+  },
+  {
+    "doi": "10.5281/zenodo.22778603",
+    "file": "One_Carrier_Many_Blocks_v1.0.pdf",
+    "bytes": 416167,
+    "sha256": "75dd26665bb20f775adabf1310f1bba4ae21adbeefbfcabb657facf6986c43de"
+  },
+  {
+    "doi": "10.5281/zenodo.22888036",
+    "file": "PAL_v2.4_Mechanical_Structural_Spine.docx",
+    "bytes": 58372,
+    "sha256": "692d260363c273d525979fd7766accaa848f143677711a879a0d930ad763fee9"
+  },
+  {
+    "doi": "10.5281/zenodo.22888036",
+    "file": "PAL_v2.4_Publication.zip",
+    "bytes": 3271945,
+    "sha256": "683213e0976e03a18d72d856b46c08901ea84c443948d280d641dfb3745918ac"
+  }
+]

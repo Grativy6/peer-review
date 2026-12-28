@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which turn was it? · GOLD · Review 18</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#143f38;--paper:#fffaf0;--a:#006c68;--b:#aa3c1d;--rule:#d7d2bf;--honey:#f7c164;--muted:#536359}
+body{margin:0;background:#eceadd;color:var(--ink);font:17px/1.45 Georgia,serif}
+main{max-width:1030px;margin:auto;padding:24px clamp(14px,4vw,42px) 40px}
+a{color:inherit;text-underline-offset:.22em}
+header,footer,.cap,.control,.tools{display:flex;gap:12px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer,.cap,small,button,select,label,.pill{font:600 14px/1.4 system-ui,sans-serif}
+header,.cap,small{letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+header{padding:0 0 14px;border-bottom:3px double var(--ink)}
+h1,h2,p{margin:0}
+h1{font-weight:normal;font-size:clamp(40px,6vw,72px);letter-spacing:-.05em;line-height:1.02;margin:23px 0 10px}
+.lead{font-size:clamp(17px,2vw,21px);max-width:760px}
+.device{margin:22px 0 14px;background:var(--paper);border:1px solid #b1b7a5;box-shadow:0 6px 15px #223f3510;border-radius:12px;overflow:hidden}
+.control{padding:14px 22px;border-bottom:1px solid var(--rule)}
+button,select{font-size:15px;border:1px solid #b3b9ab;background:white;color:var(--ink);padding:8px 14px;border-radius:7px;cursor:pointer;min-height:42px}
+#mode{background:var(--ink);color:white;border-color:var(--ink)}
+input{margin:0 6px 0 0;width:18px;height:18px;accent-color:var(--ink);vertical-align:middle}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.tools{gap:10px}
+.panes{display:grid;grid-template-columns:39% 1fr}
+.face{background:#103f39;padding:18px 16px 20px;color:#fff3d6;text-align:center}
+.face svg{width:100%;max-width:342px;display:block;margin:auto}
+.face p{font:14px/1.45 system-ui;max-width:320px;margin:0 auto}
+.face .cap{color:var(--honey);padding:0 6px}
+.right{padding:clamp(16px,2.9vw,30px);min-width:0}
+small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.card{border-top:3px solid;padding-top:10px;min-width:0}
+.first{color:var(--a)}.second{color:var(--b)}
+.card b{display:block;font-size:clamp(22px,3.2vw,36px);font-weight:normal;line-height:1.4}
+.card output{white-space:pre-line;display:block;font:600 clamp(13px,1.65vw,17px)/1.35 ui-monospace,monospace;overflow-wrap:anywhere;min-height:2.8em}
+.number{font-variant-numeric:tabular-nums}
+#status{font-size:clamp(25px,3vw,34px);line-height:1.1;font-weight:normal;letter-spacing:-.02em}
+#hint{margin:7px 0 16px;min-height:2.9em}
+.meter{padding:12px 0 0;border-top:1px solid var(--rule)}
+#zoom{width:100%;display:block;margin:4px 0;height:auto;max-height:130px}
+.note{font:14px/1.45 system-ui,sans-serif;color:var(--muted)}
+details{padding:15px 0;border-top:1px solid #bbbca9;margin-top:18px}
+summary{font-size:20px;font-weight:bold;cursor:pointer}
+details p{max-width:790px;margin:10px 0}
+footer{padding-top:14px;border-top:1px solid #bbbca9;font-size:13px}
+.eq{font-size:clamp(18px,2.7vw,26px);display:block;line-height:1.45;margin:12px 0}
+@media(max-width:740px){.panes{grid-template-columns:1fr}.face svg{max-width:254px}.face{padding:14px}.control{padding:12px 14px}.card b{font-size:27px}.card output{font-size:15px}.right{padding:18px}.lead{font-size:18px}#mode{flex:1 0 auto}#hint{min-height:0}header{font-size:11px}}
+</style></head>
+<body>
+<main>
+<header><a href="https://grativy6.github.io/peer-review/#experiments">← Peer review</a><span>18 &nbsp; / &nbsp; GOLD &nbsp; · &nbsp; §6.1</span></header>
+<h1>Which turn was it?</h1>
+<p class="lead">Turn a pointer by the golden angle at every step. Record the nearest spoke and the signed gap from it. Can two different steps leave the same reading?</p>
+<section class="device" aria-label="Golden angle experiment">
+<div class="control">
+<div class="tools"><label for="precision">Decimal places</label><select id="precision"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div>
+<label><input type="checkbox" id="sector" checked>Keep the spoke</label>
+<button type="button" id="mode" aria-pressed="false">Reveal exact values</button>
+</div>
+<div class="panes">
+<div class="face"><div class="cap"><span>Six spokes</span><span>60° apart</span></div>
+<svg id="dial" viewBox="0 0 340 340" role="img" aria-label="Two nearly superimposed pointers on a six-spoke dial">
+<circle cx="170" cy="170" r="137" fill="#164b42" stroke="#d4d4ab"/>
+<g id="ticks"></g><g id="axes"></g>
+<g stroke-width="3.6" stroke-linecap="round">
+<g id="handA"><path d="M170 170V39" stroke="#7fe4d2"/><circle cx="170" cy="39" r="5" fill="#7fe4d2"/></g>
+<g id="handB"><path d="M170 170V63" stroke="#ff946c" stroke-dasharray="4 6"/><path d="M170 56l6 7-6 7-6-7z" fill="#ff946c"/></g>
+</g>
+<circle cx="170" cy="170" r="9" fill="#f7c164" stroke="#15352e" stroke-width="2"/>
+</svg>
+<p id="caption"></p></div>
+<div class="right" aria-live="polite">
+<div class="grid">
+<div class="card first"><small>● Earlier step</small><b id="stepA" class="number"></b><output id="valueA"></output></div>
+<div class="card second"><small>◆ Later step</small><b id="stepB" class="number"></b><output id="valueB"></output></div>
+</div>
+<h2 id="status"></h2><p id="hint"></p>
+<div class="meter"><small id="mag">Inside one rounding interval</small>
+<svg viewBox="0 0 448 113" id="zoom" role="img" aria-label="The two exact gaps inside their common rounding interval">
+<rect x="31" y="43" width="386" height="22" rx="3" fill="#f0dfac"/>
+<path d="M31 38v32m386-32v32M224 38v32" stroke="#7f7244" fill="none"/>
+<g id="pointA" fill="#006c68"><circle r="6" cy="54"/><path d="M0 48V27" stroke="#006c68"/><text id="labelA" y="19"/></g>
+<g id="pointB" fill="#aa3c1d"><path d="M0 46l7 8-7 8-7-8z"/><path d="M0 60V81" stroke="#aa3c1d"/><text id="labelB" y="101"/></g>
+</svg>
+<p id="scale" class="note"></p>
+</div>
+</div></div></section>
+<p class="note">This finds the first repeat by testing positive indices in order. Change the precision or whether you keep the spoke to find a different pair. Switching to exact values keeps those two steps fixed.</p>
+<details open><summary>Read the step right out of the gap</summary>
+<p>Use a 60° sector as the unit. Write β = (3 − √5)/2 for the fraction of a full turn per step. The nearest integer K to 6nβ tells us how many sector widths we passed, rounded. Its remainder on division by six names the spoke.</p>
+<span class="eq">D = 6nβ − K = (9n − K) − 3n√5.</span>
+<p>In this exact form, divide the coefficient of √5 by −3 to read off the step. The coefficient is unique because √5 is irrational. For a direct check, if two gaps agreed, 6(n − m)β would be an integer. That forces n = m.</p>
+<p>One exact real gap can encode an unbounded index. A display with a fixed number of digits has only finitely many readings, even with the spoke included. The program uses integer arithmetic for rounding. The drawing and decimal labels are approximations.</p>
+</details>
+<footer><a href="https://github.com/Grativy6/peer-review/blob/main/our-own-work/gold.md">Proof and correction ↗</a><a href="threshold.html">Try the threshold experiment →</a><span>Chris Pang · Hearthline</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
+const rad=t=>t*Math.PI/180;
+for(let i=0;i<120;i++){
+ const v=document.createElementNS(ns,'path'),major=i%20===0;
+ v.setAttribute('transform','rotate('+(-i*3)+' 170 170)');
+ v.setAttribute('d','M170 33V'+(major?170:i%5===0?43:38));
+ v.setAttribute('stroke',major?'#f1d789':'#b6bc96');v.setAttribute('opacity',major?'.78':'.62');$('ticks').appendChild(v);
+ if(major){const t=document.createElementNS(ns,'text');t.setAttribute('x',170-155*Math.sin(rad(3*i)));t.setAttribute('y',176-155*Math.cos(rad(3*i)));t.setAttribute('fill','#f9dfa2');t.setAttribute('font-size','19');t.setAttribute('text-anchor','middle');t.textContent=i/20;$('axes').appendChild(t)}
+}
+// The seed is approximate. BigInt square comparisons correct it to the exact integer floor.
+function nearest(n){
+ const w=BigInt(n), target=180n*w*w;
+ let r=BigInt(Math.floor(Math.sqrt(Number(target))));
+ while(r*r>target)r--;while((r+1n)*(r+1n)<=target)r++;
+ return Number((r+1n)/2n);
+}
+function record(n,m){
+ const a=nearest(n),j=(9*n-a)%6;
+ return {n,a,j,tick:m*a-nearest(n*m),d:a-3*n*Math.sqrt(5)};
+}
+function collision(m,include){
+ const seen=new Map();
+ for(let n=1;n<=6*(m+1)+1;n++){
+  const q=record(n,m),k=include?q.tick*6+q.j:q.tick;
+  if(seen.has(k))return [seen.get(k),q];seen.set(k,q);
+ }
+ throw Error('Expected a repeat');
+}
+const fmt=(v,d)=>v.toFixed(d).replace('-','−');
+let exact=false;
+function draw(){
+ const digits=Number($('precision').value),m=10**digits,spoke=$('sector').checked;
+ const [a,b]=collision(m,spoke);
+ $('mode').textContent=exact?'Show rounded values':'Reveal exact values';
+ $('mode').setAttribute('aria-pressed',String(exact));
+ for(const [id,q] of [['A',a],['B',b]]){
+  $('step'+id).textContent='n = '+q.n.toLocaleString('en-US');
+  $('value'+id).textContent=(spoke?'Spoke '+q.j+(exact?'\n':' · '):'')+(exact?q.a+' − '+3*q.n+'√5':fmt(q.tick/m,digits));
+  $('hand'+id).setAttribute('transform','rotate('+(-60*(q.j+q.d))+' 170 170)');
+  const x=31+386*(q.d*m-q.tick+.5);
+  $('point'+id).setAttribute('transform','translate('+x+' 0)');
+  const label=$('label'+id);label.setAttribute('x',Math.max(67,Math.min(381,x))-x);
+  label.setAttribute('text-anchor','middle');label.setAttribute('font-size','17');label.textContent=(id==='A'?'● ':'◆ ')+fmt(q.d,digits+4);
+ }
+ $('status').textContent=exact?'The exact gaps differ.':'The display repeats.';
+ $('hint').textContent=exact?'The √5 coefficients are −'+3*a.n+' and −'+3*b.n+'. Divide each by −3 to recover '+a.n+' and '+b.n+'.':'Step '+b.n+' is the first repeat. Both gaps round to '+fmt(a.tick/m,digits)+(spoke?' on spoke '+a.j+'.':'. The spoke number is hidden.');
+ $('scale').textContent='A gap from '+fmt((a.tick-.5)/m,digits+1)+' up to '+fmt((a.tick+.5)/m,digits+1)+' rounds to the same display. One unit is 60°.';
+ $('caption').textContent=(a.j===b.j?'The pointers nearly coincide.':'The pointers land by different spokes.')+' The circle marks the earlier step. The diamond marks the later one.';
+ $('dial').setAttribute('aria-label','Step '+a.n+' near spoke '+a.j+' and step '+b.n+' near spoke '+b.j);
+}
+$('precision').onchange=$('sector').onchange=draw;$('mode').onclick=()=>{exact=!exact;draw()};draw();
+</script></body></html>
