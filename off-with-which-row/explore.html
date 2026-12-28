@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Off with which row? · Review 20</title>
+<meta name="description" content="Lewis Carroll, two systems and one missing bit. Which equation can you safely discard?">
+<style>
+:root{--ink:#202d33;--quiet:#515b60;--paper:#fffcf0;--rule:#bbb8a4;--wash:#f2edda;--ruby:#982e36;--teal:#006356;--mint:#e1efe4;--blush:#fae5dc}
+*{box-sizing:border-box}
+body{margin:0;background:#ded7c3;color:var(--ink);font:18px/1.45 Georgia,serif;padding:clamp(8px,2vw,34px)}
+main{max-width:1030px;background:var(--paper);box-shadow:0 12px 40px #31240822;border:1px solid #b4ab92;margin:auto;padding:clamp(14px,3.1vw,40px)}
+header,footer,.tools,.row,.actions,.steps,.together{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;justify-content:space-between}
+header,footer,.kicker,.label,.steps,button,.round,small{font:600 13px/1.4 system-ui,sans-serif}
+header,footer,.kicker,.label,.round{letter-spacing:1.45px;text-transform:uppercase}
+header{border-bottom:4px double var(--ink);padding-bottom:10px}
+.rosette{display:inline-block;color:var(--ruby);font-size:21px;line-height:1;vertical-align:-1px}
+h1,h2,p{margin:0}h1{font:500 clamp(40px,6.4vw,72px)/1.03 Georgia,serif;text-wrap:balance;letter-spacing:-.05em;margin:22px 0 12px}
+h1 i{color:var(--ruby)}h2{font:500 26px/1.2 Georgia,serif;letter-spacing:-.5px}.lead{font-size:clamp(17px,2vw,21px);max-width:75ch;text-wrap:pretty}
+.receipt{display:grid;grid-template-columns:1fr 1.7fr .82fr;gap:1px;background:#69706d;margin:21px 0 14px;border:1px solid #69706d}
+.receipt div{background:var(--wash);padding:12px clamp(12px,2.2vw,26px)}
+.label,small{color:var(--quiet);display:block}small{font-weight:500}
+.label{font-size:11px;margin-bottom:4px}
+.numbers,.result,.values,.matrix,.formula{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+.numbers{display:block;font-size:clamp(17px,2vw,22px);letter-spacing:-.04em;white-space:nowrap}
+button{color:var(--ink);cursor:pointer;background:var(--paper);min-height:42px;font-size:14px;padding:8px 14px;border:1px solid #797d73;border-radius:4px;touch-action:manipulation}
+button:not(:disabled):hover{box-shadow:0 0 0 1px var(--teal);border-color:var(--teal)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c97913;outline-offset:3px}
+button:disabled{cursor:default;opacity:.45}
+button[aria-pressed="true"]{color:white;background:var(--teal)}
+.tools{margin:12px 0 15px}.together{gap:8px}
+.tools .together:first-child button{background:var(--ink);color:white;border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{border:1px solid #a8a695;padding:clamp(13px,2.1vw,23px);border-radius:9px;background:#fffef7;min-width:0;box-shadow:0 3px 0 #37341913}
+.card .row{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.suit{color:var(--ruby);font-size:1.12em;margin-right:4px}.card:nth-child(2) .suit{color:var(--ink)}
+.round{font-size:11px;color:var(--quiet)}
+.steps{margin:13px 0 10px;gap:5px;justify-content:flex-start}
+.steps span{padding:4px 7px;flex:1;text-align:center;border-bottom:2px solid #d4d2c4;font-weight:500;color:var(--quiet)}
+.steps .done{border-color:var(--teal);color:var(--teal);font-weight:700}
+.steps .stop{border-color:var(--ruby);color:var(--ruby);font-weight:700}
+.state{margin:10px 0;min-height:97px}
+.result{font-size:23px;letter-spacing:-.055em;white-space:pre-wrap;margin-bottom:4px}.state p{font-size:16.5px}
+.hint{background:var(--wash);margin:14px 0;padding:9px 12px;font:600 14px/1.5 system-ui,sans-serif;border-left:4px solid #ab9969}
+.good{background:var(--mint);border-color:var(--teal);color:var(--teal)}
+.bad{background:var(--blush);border-color:var(--ruby);color:var(--ruby)}
+.actions{gap:7px}.actions button{flex:1;white-space:nowrap;padding:9px 7px}
+.actions .undo{border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:3px;flex:.55}
+.note{background:var(--ink);color:var(--paper);padding:15px 19px;margin-top:17px;font-size:17px}
+.note b{color:#f8daba}
+details{margin-top:14px;font-size:16px}
+summary{cursor:pointer;color:var(--teal);font-weight:700;padding:5px 0}
+details p{max-width:82ch;margin:7px 0}
+.matrix{border-left:2px solid var(--ink);border-right:2px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr) 1.4fr;margin:10px auto;padding:3px 9px;max-width:320px}
+.matrix span{text-align:center;padding:2px}
+.matrix .rhs{border-left:1px solid var(--rule)}
+.matrix .changed{background:#f6dfc0;color:#752a16}
+.matrix .gone{opacity:.44;text-decoration:line-through}
+.mats{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;padding:10px 0}
+footer{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px;letter-spacing:1px;font-size:11px}
+a{color:var(--teal);text-underline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:805px){.cards{gap:10px}.numbers{font-size:17px}.receipt{grid-template-columns:auto auto auto}.receipt div{padding:10px}.state{min-height:119px}.actions button{font-size:13px}.tools{gap:8px}.tools .together button{padding:8px}.mat{font-size:15px}}
+@media(max-width:688px){header{font-size:11px;letter-spacing:1px}.receipt{grid-template-columns:1fr auto}.receipt div:nth-child(2){grid-row:2;grid-column:1/-1}.receipt div{padding:8px 12px}.numbers{font-size:18px}.tools .together{width:100%;justify-content:stretch}.tools .together button{flex:1;font-size:13px}.tools .together #reset{flex:.4}.cards{grid-template-columns:1fr}.steps{margin:6px 0}.card .row{padding-bottom:5px}.state{min-height:0;margin:7px 0}.hint{margin:10px 0}.mats{grid-template-columns:1fr}.note{padding:12px}.result{font-size:21px}.steps span{padding:5px 2px}h2{font-size:23px}}
+@media(max-width:380px){.label,.round{font-size:10px;letter-spacing:.6px}.numbers{font-size:16px}.receipt div{padding:7px}.card{padding:10px}.actions{gap:4px}.actions button{padding:7px 4px}.tools .together button{font-size:12px}.lead{font-size:16px}h1{font-size:37px}}
+</style>
+</head>
+<body>
+<main>
+<header><span><span class="rosette" aria-hidden="true">♦</span> Review 20</span><a href="https://grativy6.github.io/peer-review/#off-with-which-row">← Gallery</a><span>C. L. Dodgson &nbsp; / &nbsp; 1866</span></header>
+<h1>Off with <i>which</i> row?</h1>
+<p class="lead">Both systems give <b>x = 1</b>. Follow Lewis Carroll’s procedure and drop the bottom equation in both. If the next step reads <b>0 = 0</b>, which equation did you need to keep?</p>
+<section class="receipt" aria-label="What both systems report at the start">
+<div><span class="label">Right-hand sides</span><span class="numbers">8, 7, 23, 22</span></div>
+<div><span class="label">All eight interior divisors</span><span class="numbers">1, 1, 1, 2, 3, 4, 1, 1</span></div>
+<div><span class="label">Final pair</span><span class="numbers">S = T = 1</span></div>
+</section>
+<small>S is the divisor for the next answer. When S and T both vanish, the remaining equations cannot give that answer here.</small>
+<div class="tools">
+<div class="together"><button id="bothB">Drop bottom in both</button><button id="bothT">Drop top in both</button></div>
+<div class="together"><button id="peek" aria-pressed="false">Reveal one bit per system</button><button id="reset">Reset</button></div>
+</div>
+<div class="cards" id="cards"></div>
+<div class="note" id="guide" aria-live="polite"></div>
+<details id="tables"><summary>Show the two original systems</summary>
+<p>Each line gives the coefficients of x, y, z, w and the number on the right. The four colored entries differ. A strike marks a discarded equation.</p>
+<div class="mats"><div>System A<div class="matrix" id="matA"></div></div><div>System B<div class="matrix" id="matB"></div></div></div>
+<p>The right-hand sides and even the column totals agree. The two systems have the same unique solution. See what happens to the first pair of equations in A after subtracting the known x terms. Try the last pair in B.</p></details>
+<details><summary>Where did the one bit come from?</summary>
+<p>Just before condensation produces its last pair, each system already has a two-by-three table. The middle column gives both possible determinants for the next system. Here they are in order, with the top value first.</p>
+<div class="mats"><div>System A<div class="values">1 &nbsp; <b>0</b> &nbsp;−1<br>−2 &nbsp; <b>1</b> &nbsp;&nbsp;1</div></div><div>System B<div class="values">0 &nbsp; <b>1</b> &nbsp;−1<br>−1 &nbsp; <b>0</b> &nbsp;&nbsp;1</div></div></div>
+<p>Ask whether the top value in that middle column is zero. If it is, drop the top equation and keep the bottom three. Otherwise you can drop the bottom equation. Now drop from the opposite end. All later choices lie strictly inside the original table, where the divisors were already checked.</p>
+<p>The display computes each live system directly. Constants go on the left for condensation. With m unknowns the next value is (−1)<sup>m</sup>T/S. A zero S stops the solve before any division.</p>
+</details>
+<footer><span>Chris Pang · Hearthline</span><a href="https://github.com/Grativy6/peer-review/blob/main/off-with-which-row/README.md">Read Review 20 ↗</a><a href="https://www.jstor.org/stable/112607">1866 paper ↗</a><a href="https://schnark.github.io/lewis-carroll/html/magazines/condensation-of-determinants.html">Read the text ↗</a></footer>
+<noscript>Turn on JavaScript to play. The accompanying review works through both choices.</noscript>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const inputs={
+ A:[[2,1,1,1,-8],[1,1,1,1,-7],[3,2,3,4,-23],[1,3,3,4,-22]],
+ B:[[1,2,1,1,-8],[1,1,1,1,-7],[3,2,3,4,-23],[2,2,3,4,-22]]
+};
+const glyph=k=>String(k).replace('-','−'), ends={T:'Top',B:'Bottom'};
+const ids=['A','B'], head='xyzw', paths={A:'',B:''};let peek=false;
+function quotient(a,b){
+ if(b===0||!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a%b!==0)throw Error('Unexpected division in the fixed example');
+ return a/b
+}
+function condense(M){
+ const layers=[M],div=[];
+ while(M.length>1){
+  const V=[];
+  for(let i=0;i<M.length-1;i++){
+   const row=[];
+   for(let j=0;j<M[0].length-1;j++){
+    const n=M[i][j]*M[i+1][j+1]-M[i+1][j]*M[i][j+1];
+    let d=1;
+    if(layers.length>1){d=layers[layers.length-2][i+1][j+1];div.push(d)}
+    row.push(quotient(n,d));
+   }
+   V.push(row)
+  }
+  M=V;layers.push(M)
+ }
+ return {pair:M[0],layers,div}
+}
+function play(k,path){
+ let M=inputs[k],answers=[],lo=0;
+ for(let t=0;t<=path.length;t++){
+  const {pair:[s,u],div,layers}=condense(M);
+  if(t===0 && (String(div)!=='1,1,1,2,3,4,1,1'||s!==1||u!==1))throw Error('Shared record changed');
+  const x=s===0?null:quotient((M.length%2?-1:1)*u,s);
+  answers.push(x);
+  if(t===path.length||s===0||M.length===1)return {s,u,answers,lo,M,done:M.length===1&&s!==0,stuck:s===0};
+  const drop=path[t]==='T';if(drop)lo++;
+  M=(drop?M.slice(1):M.slice(0,-1)).map(r=>[...r.slice(1,-1),r.at(-1)+x*r[0]]);
+ }
+}
+function init(k){
+ const suit=k==='A'?'♥':'♠';
+ $('cards').insertAdjacentHTML('beforeend','<section id="card'+k+'" class="card" aria-label="System '+k+'">'+
+ '<div class="row"><h2><span class="suit" aria-hidden="true">'+suit+'</span> System '+k+'</h2><span class="round"></span></div>'+
+ '<div class="steps"></div><div class="state" aria-live="polite"><div class="result"></div><p></p></div><div class="hint"></div>'+
+ '<div class="actions"><button data-end="T" id="T'+k+'">Drop top</button><button data-end="B" id="B'+k+'">Drop bottom</button><button class="undo" id="undo'+k+'">Undo</button></div></section>');
+ for(const end of ['T','B'])$(end+k).onclick=()=>move(k,end);
+ $('undo'+k).onclick=()=>{paths[k]=paths[k].slice(0,-1);render()}
+}
+function move(k,end){
+ const v=play(k,paths[k]);if(!v.done&&!v.stuck)paths[k]+=end;render()
+}
+function panel(k){
+ const p=paths[k],a=play(k,p),c=$('card'+k),el=sel=>c.querySelector(sel);
+ el('.round').textContent=p?Array.from(p,e=>ends[e]).join(' → '):'No rows dropped';
+ el('.steps').innerHTML=Array.from(head,(name,i)=>'<span class="'+(a.answers[i]===null?'stop':a.answers.length>i?'done':'')+'">'+name+' = '+(a.answers[i]===null?'?':a.answers[i]??'·')+'</span>').join('');
+ el('.result').textContent='S = '+glyph(a.s)+'   T = '+glyph(a.u);
+ el('.state p').textContent=a.stuck?'The next equation is 0 = 0. The table finished, but these rows no longer determine '+head[p.length]+'.':a.done?'All four values recovered. Your last equation was row '+(a.lo+1)+'.':'Rows '+(a.lo+1)+'–'+(a.lo+a.M.length)+' remain. Substitute '+head[p.length]+' = '+a.answers.at(-1)+', then choose an end to drop.';
+ const h=el('.hint');h.className='hint';
+ if(a.stuck){h.classList.add('bad');h.textContent='Stopped before 0/0. Try Undo.'}
+ else if(a.done){h.classList.add('good');h.textContent='Solved · x, y, z, w = 1, 1, 2, 3'}
+ else if(!peek)h.textContent='The extra zero test is hidden.';
+ else if(!p){
+  const zero=condense(inputs[k]).layers.at(-2)[0][1]===0;
+  h.classList.add('good');h.textContent='Would dropping bottom give S = 0? '+(zero?'Yes. Drop top.':'No. Drop bottom.')
+ }else{h.classList.add('good');h.textContent=p.length===1?'Switch ends. Drop '+(p==='T'?'bottom.':'top.'):'Both ends are safe now.'}
+ for(const b of ['T','B'])$(b+k).disabled=a.done||a.stuck;
+ $('undo'+k).disabled=!p;
+ $('mat'+k).innerHTML=inputs[k].map((r,i)=>r.map((v,j)=>'<span class="'+(j===4?'rhs ':'')+((i===0||i===3)&&j<2?'changed ':'')+(i<a.lo||i>=a.lo+a.M.length?'gone':'')+'">'+glyph(j===4?-v:v)+'</span>').join('')).join('');
+ return a
+}
+function render(){
+ const a=ids.map(panel),fresh=!paths.A&&!paths.B;
+ $('bothB').disabled=$('bothT').disabled=!fresh;
+ $('peek').setAttribute('aria-pressed',String(peek));$('peek').textContent=peek?'Hide the extra bit':'Reveal one bit per system';
+ $('guide').innerHTML=a.every(s=>s.done)?'<b>Both survived.</b> Opposite first moves, then a change of ends. Only two of eight complete paths work for each system.':a.some(s=>s.stuck)?'<b>The original system still has one solution.</b> Undo the failed move on its own card. Try the other end or reveal the extra bit.':fresh?(peek?'<b>One bit makes a difference.</b> Use the hint on each card. This number was already on the page before the last condensation.':'<b>Same record, same decision?</b> Use a dark button to try the same move on both systems. The individual controls let you choose separately.'):'<b>Watch the ends.</b> Once a row has gone from each end, every remaining choice in this example is safe.'
+}
+ids.forEach(init);
+for(const e of ['T','B'])$('both'+e).onclick=()=>{paths.A=paths.B=e;render()};
+$('peek').onclick=()=>{peek=!peek;render()};
+$('reset').onclick=()=>{paths.A=paths.B='';peek=false;document.querySelectorAll('details').forEach(q=>q.open=false);render()};
+render();
+</script>
+</body>
+</html>
+

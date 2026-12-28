@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 27 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 19 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 28 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 20 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -13,6 +13,14 @@ Change one input, watch what follows, then check the argument against the paper.
 | [**The eighteenth question**](https://grativy6.github.io/peer-review/universal-set/eighteenth-question/explore.html) | Read 18 arrows. Switch to **Hidden flip** and audit the whole square. |
 
 All experiments open in a browser. For offline use, keep an original ZIP or download the HTML file from its GitHub source. [How to add an experiment](assets/PUBLISHING.md)
+
+## 20 · Off with which row?
+
+**28 December 2026** · Charles L. Dodgson (Lewis Carroll), [*Condensation of Determinants*](https://www.jstor.org/stable/112607), 1866, pp. 150–155.
+
+[**Play both systems**](https://grativy6.github.io/peer-review/off-with-which-row/explore.html) · [Read the review](off-with-which-row/README.md) · [One-bit repair](off-with-which-row/proof.md) · [20 Lean reports and replay](off-with-which-row/VERIFY.md) · [Download the ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/off-with-which-row.zip)
+
+Two systems give the same first answer and all eight interior divisors agree. Drop the same end equation in both and one calculation stops at 0 = 0. Which single bit, already on the page, tells you how to save both?
 
 ## 19 · The Wrong Column Wins
 
