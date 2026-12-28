@@ -6,6 +6,8 @@
 
 A set is always a subset of itself. Whether it is a *member* of itself is a different question. In ordinary ZF, Foundation excludes self-membership. Here we work in W. V. Quine’s [New Foundations](https://plato.stanford.edu/entries/quine-nf/), abbreviated NF. Its universal set contains itself, and its empty set does not.
 
+**Also in review 17** · [Poveda’s Ultimate-L preprint, page 13](tower-sealing/README.md). A separate check of the closing steps of Lemma 2.17.
+
 ## One answer you can flip by hand
 
 Call the empty set $0$ and the universal set $V$. Let $t$ collect the sets that contain $0$.

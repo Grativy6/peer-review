@@ -22,6 +22,14 @@ All experiments open in a browser. For offline use, keep an original ZIP or down
 
 Keep every subset comparison in an NF universe. On 17 suitably chosen labels, every one of the 289 membership answers can still vary independently across isomorphic copies. We also test whether a model built in one Lean development satisfies another project’s definition of NF.
 
+### Poveda’s Ultimate-L preprint · Page 13
+
+**28 December 2026** · Alejandro Poveda, [*The failure of the Ultimate-L conjecture*, v1](https://arxiv.org/abs/2612.36019v1). A focused check of Claims 2.17.3 and 2.17.4.
+
+[**Read the review**](universal-set/tower-sealing/README.md) · [Filter recovery](universal-set/tower-sealing/report.md#proposed-recovery-formula) · [Rank cutoffs](universal-set/tower-sealing/report.md#the-reverse-inclusion) · [Lean checks](universal-set/tower-sealing/VERIFY.md) · [Offline ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/universal-set/tower-sealing.zip)
+
+Does agreement below a cutoff suffice to recover a generic filter? We explain why we think containment matters, propose a corrected test and distinguish the rank of a name from the rank of its value. The full theorem remains outside the scope of this review.
+
 ### The Eighteenth Question
 
 **28 December 2026** · A second study in review 17. Can you reconstruct a 289-arrow picture from 18 answers and still miss a mistake?
