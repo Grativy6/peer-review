@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A receipt for the receipt · Department of Finished Mathematics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242e37;background:#e9e4d9;font:17px/1.47 Georgia,serif}
+main{max-width:970px;background:#fffdf4;margin:22px auto;padding:26px 36px 18px;box-shadow:0 4px 18px #43340e15}
+header,footer,.line,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer{font:600 12px/1.4 Consolas,monospace;letter-spacing:.055em}header{border-bottom:4px double;padding-bottom:14px}footer{border-top:4px double;margin-top:22px;padding-top:14px}
+b{color:#94431e}header span{border:2px solid #a2381c;transform:rotate(-4deg);padding:5px;color:#a2381c}
+h1,h2,p{margin:0}h1{font-weight:400;font-size:clamp(33px,4.9vw,52px);line-height:1.1;margin:22px 0 11px;letter-spacing:-.025em}h2{font:normal 26px/1.14 Georgia}p{margin:9px 0}
+button,select,.mono,small,label{font:bold 13px/1.36 Consolas,monospace}button,select{padding:9px;border-radius:5px;border:1px solid #345063;color:#253b4a;background:#fffdf4;cursor:pointer}button:hover{border-color:#af481c;box-shadow:0 0 0 1px #af481c}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b55c1b;outline-offset:2px}button:disabled{opacity:.45;cursor:default}button.primary{background:#123e42;color:#fff}
+.tools{margin:16px 0;justify-content:start}input{flex:auto;min-width:110px;accent-color:#175853}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.card{border:1px solid #c9c6b8;padding:15px;background:#fffefa;min-width:0}small{font-size:12px;color:#5c5d55;letter-spacing:.04em}strong{display:block;font:normal clamp(24px,3.6vw,35px)/1.15 Georgia;margin:7px 0;color:#0c5949;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.card p,.note{font:14px/1.48 system-ui,sans-serif;color:#494d51}
+section{margin-top:20px;border-top:2px dashed #b2ad9e;padding-top:18px}
+.match{font:600 13px/1.3 Consolas,monospace;margin:10px 0;background:#f3efe3;padding:14px}
+.tape{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 11px}
+.tape span,.tape button{font:bold 13px/1.3 Consolas,monospace;display:grid;place-items:center;height:30px;width:30px;border-radius:4px;padding:0}
+.past{background:#243c55;color:#fff;border:1px solid #243c55}.right{background:#d5eadd;color:#134c39}.other{background:#fae0c9;color:#8b2d17}.dots{font-size:20px}
+#verdict{border:2px solid currentColor;padding:6px 10px;color:#993b1b;transform:rotate(-3deg);font:bold 15px Georgia}.tag{color:#285542;font-weight:bold}
+a{color:#174a54}#counts{font-size:18px}.answer{padding:12px 0 0}
+@media(max-width:690px){main{margin:0;padding:15px}.pair{grid-template-columns:1fr;gap:8px}.tools{gap:6px}.card{padding:12px}.tape span,.tape button{width:25px;height:28px}button,select{font-size:12px}input{width:100%;order:5}.match{padding:10px}}
+</style></head><body><main>
+<header>DEPARTMENT OF FINISHED MATHEMATICS · FORM 17∞<span>RECEIPT ENCLOSED</span></header>
+<h1>A receipt for the receipt</h1>
+<p>We had a complete catalogue of the subsets of 17 things. Then we filed its completion receipt as one more thing. Now the clerk wants a receipt for filing that receipt.</p>
+<div class="tools"><label for="round">Round <output id="roundText">2</output></label><input type="range" min="0" max="24" value="2" id="round">
+<button id="back">Undo last</button><button id="more" class="primary">File another</button><button id="reset">Reset</button></div>
+<p id="counts" aria-live="polite"></p>
+<div class="pair">
+<div class="card"><small>OFFICE A · SAME ORIGINAL PAGES</small><strong id="miss"></strong><div class="mono">subsets missing</div><p id="same"></p></div>
+<div class="card"><small>OFFICE B · CATCH UP EVERY ROUND</small><strong id="add"></strong><div class="mono">new pages required this round</div><p id="repair"></p></div>
+</div>
+<section>
+<div class="line"><h2>Can Office B find your whole history?</h2><span id="verdict">PENDING</span></div>
+<p>Pick a rule and some receipt answers. We start on the same original page, the empty subset. A 1 includes the new receipt. A 0 leaves it out.</p>
+<div class="tools"><label for="policy">Clerk’s rule</label><select id="policy"><option value="zero">Always leave it out</option><option value="one">Always include it</option><option value="odd">Include if the current size is odd</option><option value="switch">Reverse the previous bit, starting with 1</option></select></div>
+<div class="match">
+<div>Observed · toggle a bit to change the past</div><div id="seen" class="tape"></div>
+<div class="tag">Filed history · follow the clerk from now on</div><div class="tape" id="yes"></div>
+<div style="color:#8b2d17">Unfiled history · always do the opposite from now on</div><div class="tape" id="no"></div>
+<button id="chase" class="primary">Reveal one more opposite answer</button>
+</div>
+<p id="chaseText" aria-live="polite"></p>
+<p class="note">Dark bits are the whole observed past. Each preview shows six future answers, then its rule continues forever. The two histories use the clerk’s rule on their own current pages. A finite preview alone never proves what happens forever.</p>
+<div class="pair">
+<div class="card"><small>INSIDE THE REPAIRED ARCHIVE</small><strong>ℵ₀</strong><p>Countably many matches. Pick any future date for a final disagreement, then follow the rule forever.</p></div>
+<div class="card"><small>OUTSIDE THE REPAIRED ARCHIVE</small><strong>2<sup>ℵ₀</sup></strong><p>A continuum of matches. Use alternate future dates to disagree with each listed history in turn. The other dates are free.</p></div>
+</div>
+<p class="answer">Every finite page has a match. The identity of the matching file can keep changing. <b>No deadline turns that into one matching file forever.</b></p>
+<p class="note">The slider illustrates rounds 0–24. The Lean theorems cover every finite round and the countably infinite sequence.</p>
+</section>
+<footer>CHRIS PANG &amp; HEARTHLINE · REVIEW 17 <a href="README.md">Proof by hand</a> <a href="Pending.lean">The PENDING rule</a> <a href="VERIFY.md">Replay</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),cap=24;
+const fmt=x=>x.toLocaleString('en-US');
+let bits=[1,1];
+function clerk(xs){switch(el('policy').value){
+case 'zero':return 0;case 'one':return 1;
+case 'odd':return xs.reduce((a,b)=>a+b,0)%2;
+default:return 1-(xs.at(-1)??0)}}
+function row(id,other){
+ const node=el(id);node.replaceChildren();let xs=bits.slice();
+ if(id!=='seen')for(let i=0;i<6;i++)xs.push(clerk(xs)^(other?1:0));
+ xs.forEach((b,i)=>{
+  const edit=id==='seen',c=document.createElement(edit?'button':'span');
+  c.textContent=b;c.className=i<bits.length?'past':other?'other':'right';
+  if(edit){c.setAttribute('aria-label','Receipt '+(i+1));c.setAttribute('aria-pressed',String(b===1));c.onclick=()=>{bits[i]^=1;draw();node.children[i].focus()}}
+  node.appendChild(c)
+ });
+ if(id!=='seen')node.append('…');else if(!xs.length)node.append('No receipts yet.');
+}
+function next(){if(bits.length<cap){bits.push(1-clerk(bits));draw()}}
+function draw(){
+ const k=bits.length,all=2**(17+k),fixed=2**17;
+ el('round').value=k;el('roundText').textContent=k;
+ el('counts').textContent=(17+k)+' things · '+fmt(all)+' possible subsets';
+ el('miss').textContent=fmt(all-fixed);el('add').textContent=fmt(k===0?0:all/2);
+ el('same').textContent='Still '+fmt(fixed)+' pages. Coverage is 1 in '+fmt(2**k)+'.';
+ el('repair').textContent='After catching up, all '+fmt(all)+' pages are present and none are missing.';
+ el('back').disabled=k===0;el('more').disabled=el('chase').disabled=k===cap;
+ row('seen',false);row('yes',false);row('no',true);
+ el('chaseText').textContent='Through round '+k+' both histories match. At round '+(k+1)+' the filed witness chooses '+clerk(bits)+'. Its rival chooses '+(1-clerk(bits))+'. If you follow the rival, another witness can take over.';
+}
+el('round').oninput=()=>{const k=+el('round').value;bits.length=Math.min(bits.length,k);while(bits.length<k)bits.push(1-clerk(bits));draw()};
+el('more').onclick=el('chase').onclick=next;
+el('back').onclick=()=>{bits.pop();draw()};
+el('reset').onclick=()=>{el('policy').value='zero';bits=[1,1];draw()};
+el('policy').onchange=draw;draw();
+</script><script>
+if (location.protocol === 'https:' && location.hostname === 'grativy6.github.io') {
+  for (const link of document.querySelectorAll('footer a[href]')) {
+    const name = link.getAttribute('href');
+    if (/^[\w.-]+\.(md|lean)$/.test(name)) link.href = 'https://github.com/Grativy6/peer-review/blob/main/universal-set/finished-math/receipt-for-the-receipt/' + name;
+  }
+  const home = document.createElement('a');
+  home.href = '../../../#experiments';
+  home.textContent = 'All experiments';
+  document.querySelector('footer').append(home);
+}
+</script></body></html>

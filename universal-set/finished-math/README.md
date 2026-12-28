@@ -88,6 +88,8 @@ Take any filed page and flip just the receipt bit. You have its missing twin. Th
 
 The department has requested a second filing cabinet.
 
+**[A Receipt for the Receipt](https://grativy6.github.io/peer-review/universal-set/finished-math/receipt-for-the-receipt/explore.html)** · File another receipt and keep going. Can a clerk match every finite request and still miss your whole history? [Read the argument](receipt-for-the-receipt/README.md).
+
 ## What if we file the labels too?
 
 Here is a stronger way to keep the catalogue unfinished. Let each label name a page, and make the labels themselves eligible for membership, in a separate bank from the original objects. Allow as many labels as you like, even infinitely many.
