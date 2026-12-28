@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seventeen sets · A hidden membership diagram</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142d38;--paper:#fffbf1;--cream:#f2ede1;--teal:#177267;--rule:#bec4b9;--rust:#9d3e21}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:23px 26px 45px}
+header,footer,.bar,.row,.buttons,.legend,.tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer,.bar,.row{justify-content:space-between}header,footer{border-bottom:1px solid var(--rule);padding-bottom:11px}
+header,.label,small{font:650 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+h1,h2,.serif{font:normal 53px/1.05 Georgia,serif;letter-spacing:-.037em;margin:18px 0 9px}
+h1{font-size:clamp(38px,6vw,63px)}h2{font-size:28px;margin:0}.serif{font-size:31px}p{margin:5px 0 15px}
+.lead{max-width:75ch;color:#395360}
+.bar{margin:20px 0 13px}.tabs,.buttons{gap:5px}
+button,select{font:620 14px/1.3 system-ui,sans-serif;color:inherit;cursor:pointer;background:var(--paper);border:1px solid #b8bdb0;padding:8px 12px;border-radius:7px}
+button:hover{box-shadow:inset 0 0 0 1px var(--ink)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d68130;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{border:1px solid #cbcfc2;border-radius:14px;background:var(--paper);padding:18px 22px 17px}
+#left{background:#102e3b;color:#fffaf0;border-color:#102e3b}
+#left .label{color:#ffd293}.panel p{font-size:15px;margin:9px 0}
+.grid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:var(--gap);width:min(100%,344px);aspect-ratio:1;margin:18px auto 12px}
+.grid>*{border:0;min-height:0;min-width:0;padding:0;border-radius:var(--round);background:#e3e6da}
+#left .grid button{background:#2c4c58;color:#c9e1e2;font-size:clamp(13px,2vw,22px)}
+#left .grid button.on{background:#f6bb69;color:#17333d}
+#left .grid button:hover,#left .grid button:focus-visible{outline:2px solid white;outline-offset:1px}
+.grid .fixed{background:var(--teal)}
+.legend{justify-content:center;font-size:14px}.dot{background:var(--teal);width:13px;height:13px;border-radius:3px}#left .dot{background:#f6bb69}
+.box{padding:18px 21px;margin:14px 0;background:var(--paper);border:1px solid #cbcfc2;border-radius:14px}
+.box p:last-child{margin-bottom:0}.stats{display:flex;gap:16px;flex-wrap:wrap}.stat{min-width:160px;flex:1}
+.stat span{display:block}.stat strong{font:500 33px Georgia,serif;letter-spacing:-.03em}.tiny{font-size:14px;color:#435b62}
+.status{border-top:1px solid #d2d5c9;padding-top:13px;margin:14px 0 0}.tabs label{margin-right:4px}
+#bit{font-weight:bold;color:var(--rust)}.math{font:22px Georgia,serif}details{padding:10px 0}summary{cursor:pointer;font-weight:680}
+code{overflow-wrap:anywhere;letter-spacing:.018em}a{color:var(--teal);text-underline-offset:3px}
+footer{border-top:1px solid var(--rule);border-bottom:0;padding-top:12px;margin-top:16px;font-size:13px}
+@media(max-width:710px){main{padding:16px 11px}.panels{grid-template-columns:1fr}.panel,.box{padding:15px}.stat{min-width:105px}.stat strong{font-size:26px}.label,header{font-size:10px}button{padding:9px}h2{font-size:25px}.grid{width:min(100%,310px)}}
+</style>
+<main>
+<header><span>Peer review &nbsp;/&nbsp; 17</span><span>Quine’s New Foundations</span></header>
+<h1>Seventeen sets</h1>
+<p class="lead">Keep every subset answer in the universe. Can you work out which sets belong to which? On this specially chosen square, you can write any pattern at all. The subset answers stay fixed.</p>
+<div class="bar">
+<div class="tabs"><label for="size">Sets</label><select id="size"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>17</option></select><button id="start">Write 17</button></div>
+<div class="buttons">
+<button id="empty">Clear</button><button id="cycle">Cycle</button><button id="loops">Flip loops</button><button id="all">Fill</button><button id="inverse">Invert</button>
+</div></div>
+<div class="panels">
+<section class="panel" id="left"><div class="row"><h2>Membership ∈</h2><span class="label">Editable</span></div>
+<p>Click a square. Row <i>i</i>, column <i>j</i> asks if set <i>i</i> belongs to set <i>j</i>. A diagonal square asks about itself.</p>
+<div id="members" class="grid" role="group" aria-label="Toggle individual membership facts"></div>
+<div class="legend"><span class="dot"></span>Yes · <span id="count"></span></div></section>
+<section class="panel"><div class="row"><h2>Inclusion ⊆</h2><span class="label">Unchanged</span></div>
+<p>Set <i>i</i> is a subset of set <i>j</i> if every member of the first belongs to the second. Here only the diagonal lights up.</p>
+<div id="order" class="grid" role="img" aria-label="Identity matrix showing pairwise incomparable probes"></div>
+<div class="legend"><span class="dot"></span>Yes · <span id="fixed"></span></div></section>
+</div>
+<section class="box">
+<div class="stats"><div class="stat"><span class="label">Possible diagrams</span><strong id="total"></strong></div><div class="stat"><span class="label">Extra bits needed</span><strong id="price"></strong></div><div class="stat"><span class="label">Changed subset facts</span><strong>0</strong></div></div>
+<div class="status" aria-live="polite"><span id="bit"></span> <span id="why"></span></div>
+</section>
+<details><summary>How can one switch change one answer?</summary>
+<p>Choose a separate pair of markers for every square. We can arrange that none of them contains another. Test set <i>i</i> has a blue marker for every column in row <i>i</i>. Test set <i>j</i> also contains every object carrying a gold marker from column <i>j</i>.</p>
+<p>To light square (<i>i</i>, <i>j</i>), exchange the corresponding blue and gold markers everywhere. Set <i>i</i> now carries a gold marker from column <i>j</i>. Apply the resulting map to both arguments of membership. The same label can now give a different membership answer. A common exchange preserves every inclusion comparison.</p>
+<p>The two panels show only the chosen labels. Other membership facts elsewhere can change. The proof also lets you protect any finite list of earlier labels and their mutual membership facts before choosing the probes.</p>
+</details>
+<details><summary>What is fixed? What does Lean prove?</summary>
+<p>The models are isomorphic. The underlying labels and the entire inclusion relation stay the same. The correspondence between a label and its singleton can move. Supply that correspondence and membership is recovered by <span class="math">x ∈ y ⇔ {x} ⊆ y</span>.</p>
+<p>This display computes just the finite marker pattern inside the proof. The full models are infinite. New Foundations permits a universal set. In ordinary ZF, Foundation forbids even a single self-loop.</p><p>The number of possible diagrams here is <code id="exact"></code>.</p>
+</details>
+<footer><span>Chris Pang with Hearthline · Offline experiment</span><a href="https://arxiv.org/abs/1601.06593v2">Hamkins &amp; Kikuchi · Set-theoretic mereology ↗</a></footer>
+<noscript>In a 17 by 17 diagram, 289 membership answers are independently selectable. Use JavaScript to change them.</noscript>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const digits=['0010011111','0110000001','0010000010','0010000100','0010001000','0010001000','0111001000'];
+let n=17,raw=[],button=[],cursor=0;
+function show(){
+ const rows=Array.from({length:n},()=>new Set()), gold=Array.from({length:n},()=>new Set());
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+   const k=i*n+j;
+   rows[i].add(2*k+(raw[k]?0:1));gold[j].add(2*k);
+ }
+ let count=0;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+   const k=i*n+j, yes=[...rows[i]].some(z=>gold[j].has(z));
+   const sub=[...rows[i]].every(z=>rows[j].has(z));
+   if(yes!==raw[k]||sub!==(i===j))throw Error('Marker invariant');
+   if(yes)count++;
+   button[k].classList.toggle('on',yes);button[k].setAttribute('aria-pressed',String(yes));
+   button[k].textContent=n<5?(yes?'∈':'∉'):'';
+ }
+ el('count').textContent=count+' of '+n*n;
+ el('fixed').textContent=n+' of '+n*n;
+ el('price').textContent=n*n;
+ const total=1n<<BigInt(n*n);
+ el('total').textContent=n>4?'2²⁸⁹':total.toString();
+ el('exact').textContent=total.toString();
+ const i=Math.floor(cursor/n)+1, j=cursor%n+1;
+ el('bit').textContent='Set '+i+(raw[cursor]?' ∈ ':' ∉ ')+'set '+j+'.';
+ el('why').textContent='Row '+i+(raw[cursor]?' has':' lacks')+' a gold marker for column '+j+'. '+(i===j?'The subset answer is always yes here.':'These two sets are still incomparable.');
+}
+function flip(k){cursor=k;raw[k]=!raw[k];show()}
+function preset(action){
+ cursor=0;
+ raw=raw.map((v,k)=>{
+  const i=Math.floor(k/n),j=k%n;
+  if(action==='empty')return false;
+  if(action==='all')return true;
+  if(action==='cycle')return j===(i+1)%n;
+  if(action==='inverse')return !v;
+  if(action==='loops')return i===j?!v:v;
+  return digits[i-5]?.[j-3]==='1';
+ });
+ show();
+}
+function setup(size){
+ n=size;raw=Array(n*n).fill(false);button=[];cursor=0;el('size').value=String(n);
+ const root=document.documentElement;
+ root.style.setProperty('--n',String(n));root.style.setProperty('--gap',n>4?'3px':'7px');root.style.setProperty('--round',n>4?'3px':'10px');
+ el('members').replaceChildren();el('order').replaceChildren();
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+  const k=n*i+j,b=document.createElement('button'),tile=document.createElement('span');
+  b.setAttribute('aria-label','Set '+(i+1)+' belongs to set '+(j+1));b.onclick=()=>flip(k);b.tabIndex=k? -1:0;
+  b.onfocus=()=>{button.forEach((e,i)=>e.tabIndex=i===k?0:-1)};
+  b.onkeydown=e=>{
+   const step={ArrowLeft:-1,ArrowRight:1,ArrowDown:n,ArrowUp:-n}[e.key];
+   if(step){e.preventDefault();button[(k+n*n+step)%(n*n)].focus()}
+  };
+  if(i===j)tile.className='fixed';
+  button.push(b);el('members').append(b);el('order').append(tile);
+ }
+ preset(n===17?'start':'cycle');
+}
+el('size').onchange=e=>setup(Number(e.target.value));
+for(const a of ['empty','cycle','loops','all','inverse'])el(a).onclick=()=>preset(a);
+el('start').onclick=()=>setup(17);
+setup(17);
+</script>
+</html>

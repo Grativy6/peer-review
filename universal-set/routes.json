@@ -1,0 +1,61 @@
+{
+  "wilshaw": {
+    "repository": "leanprover-community/con-nf",
+    "commit": "73f4033c7db83bce99c327606ad1ed9e947cd7f9",
+    "root": "wilshaw",
+    "endpoint": "ConNF.Model.Result",
+    "toolchain": "4.37.0-rc1",
+    "file_count": 61,
+    "sources_sha256": "419143978771cbb074b238fc83a56f98e92bc69e8e01ab3d8a73fcb24e06f2fd",
+    "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  },
+  "direct419": {
+    "repository": "zaljohar/TTT",
+    "commit": "3b6176633b133bfc608e180534b6bf853b06530d",
+    "root": "direct419",
+    "endpoint": "Direct",
+    "toolchain": "4.19.0",
+    "file_count": 44,
+    "sources_sha256": "93520f8c54bd2e3a0c13c7bb63fcb3f057f33fcd60943242002aac61d2361196",
+    "archive": "frozen/TTT-Direct-Omega-Lean.zip",
+    "archive_sha256": "4ab8b4c7aedc0afe2a6e5e73b88738a1c341105f64b7b2e0bb73922398370c49",
+    "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+  },
+  "boffa419": {
+    "repository": "zaljohar/HANSON-PROOF",
+    "commit": "bcb81ccb81ffd0057407eeb32d38b8684fc2af22",
+    "root": "boffa419",
+    "endpoint": "Boffa.NewFoundations",
+    "toolchain": "4.19.0",
+    "file_count": 268,
+    "sources_sha256": "9b336b7c461e5146d4be677a2f971d5ae0fa00ac2c317a0fd9b6f0e495dc4da7",
+    "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+  },
+  "zff": {
+    "repository": "zaljohar/ZF_F",
+    "commit": "484bd6715ce976b3f4e800f135698351d5a187a4",
+    "root": "zff",
+    "endpoint": "ZFF",
+    "toolchain": "4.36.0",
+    "file_count": 59,
+    "sources_sha256": "cf05eddc54d1bbbff06b6fe7c8ed565f4171e50c4a39600628cc5d59883b6ace"
+  },
+  "zc": {
+    "repository": "zaljohar/ZF_F",
+    "commit": "04045a063ec7c720844f242391b6fed16a8c80db",
+    "root": "zc/ZC-Sandbox",
+    "endpoint": "ZCNF",
+    "toolchain": "4.36.0",
+    "file_count": 241,
+    "sources_sha256": "8fda3d4efc36e2bab8f53c898c47dffddd21c9183977ce42c64dd7fccbbcefe4"
+  },
+  "numbered": {
+    "repository": "zaljohar/ZF_F",
+    "commit": "04045a063ec7c720844f242391b6fed16a8c80db",
+    "root": "zc/ZC-NF-Encoding-Audit",
+    "endpoint": "Endpoint",
+    "toolchain": "4.36.0",
+    "file_count": 6,
+    "sources_sha256": "282d324b3f96e1ddfa6bdcddc0310b70a53919732935dc836c4b2ad6a7c2281c"
+  }
+}

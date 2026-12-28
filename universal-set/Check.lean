@@ -1,0 +1,25 @@
+import Controls
+#print axioms Boffa.BoffaTheory.conBoffa_of_conZF
+#print axioms Boffa.NewFoundations.conNF_of_conZF
+#print axioms Boffa.NewFoundations.countable_model_of_conZF
+#print axioms Direct.end_to_end
+#print axioms SameUniverse.equivalent
+#print axioms SameUniverse.all_three
+#print axioms SameUniverse.empty_control
+#print axioms SameUniverse.from_direct
+#print axioms SameUniverse.from_shift
+#print axioms Hidden.independent
+#print axioms Hidden.any_graph
+#print axioms Hidden.window
+#print axioms Hidden.countable_witness
+#print axioms Hidden.no_formula
+#print axioms Hidden.price
+#print axioms Hidden.attainable
+#print axioms Hidden.singleton_reader
+#print axioms Controls.shadow
+#print axioms Controls.locally_typed
+#print axioms Controls.globally_reused
+#print axioms Controls.freshened
+#print axioms Controls.self_atom
+#print axioms Controls.extremes
+#print axioms Controls.russell

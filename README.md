@@ -4,6 +4,14 @@
 
 Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
 
+## 17 · Seventeen sets
+
+**28 December 2026** · W. V. Quine’s New Foundations, recent consistency proofs and [Hamkins and Kikuchi’s work on inclusion](https://arxiv.org/abs/1601.06593v2).
+
+[**Read the review**](universal-set/README.md) · [All 17 checks](universal-set/report.md) · [Cross-project verification](universal-set/reviewer-note.md) · [The 289-bit theorem](universal-set/proof.md) · [Lean replay](universal-set/VERIFY.md) · [Download the review and interactive board (ZIP)](https://github.com/Grativy6/peer-review/raw/refs/heads/main/universal-set.zip)
+
+Keep every subset comparison in an NF universe. On 17 suitably chosen labels, every one of the 289 membership answers can still vary independently across isomorphic copies. We also test whether a model built in one Lean development satisfies another project’s definition of NF.
+
 ## 16 · Did the flash register?
 
 **28 December 2026** · John Bardeen and Walter H. Brattain, [*The Transistor, A Semi-Conductor Triode*](https://doi.org/10.1103/PhysRev.74.230), 1948, Figure 2 and equation (1).
