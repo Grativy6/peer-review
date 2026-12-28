@@ -12,6 +12,14 @@ Technical reviews of public preprints and formal conjectures. Each review identi
 
 Keep every subset comparison in an NF universe. On 17 suitably chosen labels, every one of the 289 membership answers can still vary independently across isomorphic copies. We also test whether a model built in one Lean development satisfies another project’s definition of NF.
 
+### The Eighteenth Question
+
+**28 December 2026** · A second study in review 17. Can you reconstruct a 289-arrow picture from 18 answers and still miss a mistake?
+
+[**Try the puzzle and complex sine experiment (ZIP)**](https://github.com/Grativy6/peer-review/raw/refs/heads/main/universal-set/eighteenth-question.zip) · [Read the study](universal-set/eighteenth-question/README.md) · [Proof by hand](universal-set/eighteenth-question/proof.md) · [Two Lean definitions](universal-set/eighteenth-question/report.md) · [Replay](universal-set/eighteenth-question/VERIFY.md)
+
+With a promise that the square admits levels, 18 adaptive questions suffice in the worst case. Pick the questions in advance and it takes 33. Checking a passing square without that promise takes all 289. Three arrows can show why a completed square fails.
+
 ## 16 · Did the flash register?
 
 **28 December 2026** · John Bardeen and Walter H. Brattain, [*The Transistor, A Semi-Conductor Triode*](https://doi.org/10.1103/PhysRev.74.230), 1948, Figure 2 and equation (1).

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The eighteenth question · Set theory · 17</title>
+<style>
+:root{--paper:#f8f6ef;--ink:#122f36;--green:#00695b;--faded:#526a70;--line:#ccd4cb;--soft:#e9eee7;--rust:#ac3e19;--honey:#ffca63;--pink:#f7d4c2}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:0 34px 42px}header,.row,.legend,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding:20px 0 17px;border-bottom:1px solid var(--line)}
+.mast,.small,small{font:700 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}.mast{display:flex;align-items:center;gap:13px}.seal{font:600 22px Georgia;color:white;background:var(--green);border-radius:50%;padding:8px 10px}
+button,input{font:inherit;cursor:pointer}button{padding:8px 14px;border-radius:8px;border:1px solid var(--line);font-weight:600;color:inherit;background:#fffefa;font-size:14px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}:focus-visible{outline:3px solid #d36513;outline-offset:3px}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:normal;margin:0;line-height:1.1;letter-spacing:-.025em}h1{font-size:clamp(38px,5vw,61px);margin:23px 0 10px}h2{font-size:29px}h3{font-size:23px}
+p{margin:10px 0}.lede{font-size:18px;max-width:850px;line-height:1.5;margin:0 0 22px}section[hidden]{display:none}section{animation:open .18s ease-out}@keyframes open{from{opacity:.3}to{opacity:1}}@media(prefers-reduced-motion:reduce){section{animation:none}}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.91fr);gap:34px;align-items:start}
+.card{border:1px solid var(--line);background:#fffefa;border-radius:16px;padding:17px}.map{background:var(--ink);color:#fffdf5;border-color:var(--ink);padding:15px 19px 18px}.map .row{padding:0 6px}.map small{color:#afc8c5}.map strong{font:600 15px ui-monospace,monospace;color:#ffda94}
+#sheet{display:block;width:100%;height:auto;margin:6px auto 8px;max-width:510px}
+.legend{font-size:13px;gap:8px 16px;justify-content:center}.legend span{display:flex;align-items:center;gap:5px}.key{display:inline-block;width:11px;height:11px;border-radius:3px;background:#d4eee1}.key.dim{background:#477477}.key.hot{background:var(--honey)}.key.err{background:#fd8962}
+.shelf{margin-bottom:18px}.shelf nav{gap:6px;margin-top:9px}.shelf button{flex:auto;padding:9px 10px}.small{color:var(--green)}.hint{font-size:14px;color:var(--faded)}
+#brief{background:#e4eee5;border:1px solid #c8d9cd;border-radius:14px;padding:17px 19px;margin:12px 0 20px}
+#brief.bad{background:#fbe9db;border-color:#f2c3a8}
+#brief h2{margin-bottom:8px}#words{font-size:16px;margin-bottom:12px}#step{color:white;background:var(--green);border-color:var(--green)}#step:hover{background:#004e43}
+#casebar button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+#custom{margin-top:15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px}#custom[hidden]{display:none}input[type=number]{font:inherit;width:58px;padding:6px;border:1px solid var(--line);border-radius:5px}
+.rule{border-top:1px solid var(--line);padding:14px 0 0}.rule p{font-size:15px}.math{font-family:Georgia,serif;font-size:18px}.costs{margin-top:25px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-top:15px;gap:18px}.costs b{font:40px Georgia;display:block;color:var(--green)}.costs div{font-size:14px}.costs strong{display:block}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:26px;color:var(--faded);font-size:13px}a{color:var(--green);text-underline-offset:3px}
+#plot{display:block;width:100%;aspect-ratio:1}input[type=range]{accent-color:var(--green);width:100%;margin:12px 0 18px}label{font-weight:600}#limits{font:20px/1.55 Georgia;display:grid;gap:5px;margin:18px 0;color:var(--green)}
+@media(max-width:870px){.desk{grid-template-columns:1fr;gap:15px}.map{max-width:570px;width:100%;margin:auto}main{padding:0 18px 30px;max-width:650px}.costs{grid-template-columns:repeat(2,1fr)}h1{margin:18px 0 10px}.lede{font-size:16px;margin-bottom:15px}.shelf{margin-bottom:13px}header{padding:13px 0}.mast{font-size:11px}.map{padding:12px}.legend{gap:5px 10px;font-size:12px}#sheet{max-width:415px}#brief{margin:8px 0 16px}#brief h2{font-size:25px}}
+</style></head>
+<body><main>
+<header><div class="mast"><span class="seal">17</span>Peer review &nbsp; / &nbsp; Set theory</div>
+<nav aria-label="Choose an experiment"><button id="one" aria-pressed="true">Arrow puzzle</button><button id="two" aria-pressed="false">Complex sine</button></nav></header>
+<section id="lab">
+<h1>The eighteenth question</h1>
+<p class="lede">Someone promises all 289 arrows fit a ladder. Each arrow must go up exactly one rung. Can you recover the whole square from 18 answers? Can you tell if the promise was kept?</p>
+<div class="desk">
+<div class="map card"><div class="row"><small id="phase">Diagonal</small><strong id="total"></strong></div>
+<svg id="sheet" viewBox="0 0 472 472" role="img" aria-labelledby="boardDesc"></svg>
+<div class="legend"><span><i class="key"></i>Read</span><span><i class="key hot"></i>Extra question</span><span><i class="key dim"></i>Inferred</span><span><i class="key err"></i>Conflict</span></div></div>
+<div>
+<div class="shelf"><div class="small">1 &nbsp; Choose a hidden square</div>
+<nav id="casebar" aria-label="Hidden square"><button data-case="0">Rows</button><button data-case="1">Columns</button><button data-case="2">Hidden flip</button><button data-case="3">Uniform</button></nav></div>
+<div class="shelf"><div class="small">2 &nbsp; Choose the evidence</div>
+<nav id="modes" aria-label="Evidence"><button data-mode="0">17 diagonal</button><button data-mode="1">Adaptive</button><button data-mode="2">33 fixed</button><button data-mode="3">Audit all</button></nav></div>
+<div id="brief" role="status"><h2 id="verdict"></h2><p id="words"></p><button id="step">Ask the 18th</button>
+<div id="custom" hidden><label>Row <input id="ri" type="number" required min="1" max="17" value="2"></label><label>Col <input id="cj" type="number" required min="1" max="17" value="1"></label><button id="change">Flip arrow</button></div></div>
+<div class="rule"><h3>What the arrows say</h3>
+<p><span class="math">↗ &nbsp; xᵢ ∈ yⱼ</span> puts column name <i>yⱼ</i> one level above row name <i>xᵢ</i>. <span class="math">↙</span> reverses that statement. Each of the 34 names gets one level for the entire square.</p>
+<p>A valid square has one direction across each row, or one direction down each column. The uniform squares work both ways.</p>
+<p class="hint">Try Rows → Adaptive → Hidden flip. Watch what stays the same, then audit all. In audit mode you can flip any arrow.</p></div></div></div>
+<div class="costs">
+<div><b>3</b><strong>Show a failure</strong>Two disagreements sharing a corner. Finding it may take longer.</div>
+<div><b>18</b><strong>Choose as you go</strong>Recover a promised square. A uniform diagonal saves the last question.</div>
+<div><b>33</b><strong>Seal the questions</strong>Fix your cells in advance. A full first row and first column suffice under the promise.</div>
+<div><b>289</b><strong>Certify a pass</strong>With no promise, a single unread arrow can undo the answer.</div>
+</div></section>
+<section id="sine" hidden>
+<h1>Where did the ceiling go?</h1>
+<p class="lede">Move a horizontal line away from the real axis. The complex outputs of sine trace an ellipse. Bring the height back to zero and the ellipse flattens into the familiar interval [−1, 1].</p>
+<div class="desk"><div class="card map"><div class="row"><small>Output plane · sin(x + iy)</small><strong>Fixed scale</strong></div>
+<svg id="plot" role="img" aria-label="Complex sine output as the real part of its input travels through a period" viewBox="0 0 480 480"></svg>
+<div class="legend"><span><i class="key hot"></i>Current output</span><span><i class="key"></i>One real period</span></div></div>
+<div><div class="card"><label for="height">Vertical offset y</label> <output id="hval"></output><input type="range" id="height" min="-3" max="3" step=".01" value="0">
+<label for="xval">Real part x</label> <output id="xtext"></output><input type="range" id="xval" min="0" max="360" step="1" value="90">
+<nav><button id="real">Real line</button><button id="three">Try 3i</button><button id="tall">Touch the bound</button></nav>
+<div id="limits" aria-live="polite"></div></div>
+<h2 style="margin-top:20px">A precise frame</h2><p>For <i>z = x + iy</i>, the magnitude squared is <span class="math">sin²x + sinh²y</span>. On a strip <span class="math">|y| ≤ h</span> the exact upper bound is <span class="math">cosh h</span>. Any input set has bounded sine exactly when it fits inside some such strip.</p><p class="hint">The dot uses rounded evaluations. The statement for all inputs has a separate Lean proof. Both examples ask which restriction made a familiar answer possible.</p></div></div>
+</section><footer>Chris Pang &amp; Hearthline · Review 17 · <a href="README.md">Read the argument</a> · <a href="VERIFY.md">Replay the checks</a> · <a href="https://mathoverflow.net/questions/23478/examples-of-common-false-beliefs-in-mathematics">The MathOverflow sine prompt</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), n=17;
+const indices=Array.from({length:n},(_,i)=>i);
+const all=indices.flatMap(i=>indices.map(j=>[i,j]));
+const make=f=>indices.map(i=>indices.map(j=>f(i,j)));
+const digit=b=>b?'↗':'↙', cell=(i,j)=>'('+(i+1)+', '+(j+1)+')';
+function start(c){
+  return make((i,j)=>c===3 || (c===1 ? j%2===0 : c===2 && i===1 && j===0 ? true : i%2===0));
+}
+function inspect(m,mode){
+  let shown=make(()=>false), guess=null, hot=null, fault=null, head='', words='', step='Audit all', to=3;
+  function ask(i,j){shown[i][j]=true;return m[i][j]}
+  if(mode<=1){
+    const d=indices.map(i=>ask(i,i)), j=d.findIndex(b=>b!==d[0]);
+    if(j<0){
+      guess=make(()=>d[0]);head='One promised completion';
+      words='Every diagonal answer agrees. The row rule and column rule predict the same uniform square. A hidden change could still break the promise.';
+    }else if(mode===0){
+      hot=[0,j];head='Two possible completions';
+      words='Read the diagonal as row directions or as column directions. Both work. Cell '+cell(0,j)+' must be '+digit(d[0])+' under the row rule and '+digit(d[j])+' under the column rule.';step='Ask the 18th';to=1;
+    }else{
+      hot=[0,j];const b=ask(0,j),byRow=b===d[0];
+      guess=make((i,k)=>d[byRow?i:k]);head=byRow?'Copy each row':'Copy each column';
+      words='The answer at '+cell(0,j)+' is '+digit(b)+'. We filled the remaining 271 cells by inference. This picture is correct if the promise holds. Try switching between Rows and Hidden flip.';
+    }
+  }else if(mode===2){
+    const u=indices.map(i=>ask(i,0)),v=indices.map(j=>iRead(j));
+    function iRead(j){return j===0?u[0]:ask(0,j)}
+    const r=v.every(b=>b===v[0]),c=u.every(b=>b===u[0]);
+    if(r||c){
+      guess=make((i,j)=>r?u[i]:v[j]);head=r&&c?'Uniform under the promise':r?'Copy the first column across':'Copy the first row down';
+      words='Every question was fixed in advance. The first row and column meet in one cell, so the cross costs 17 + 17 − 1. The other 256 entries are predictions.';
+    }else{
+      head='Already impossible';words='The first row and first column both change. No valid square has these 33 answers.';
+      fault=[[0,0],[0,v.findIndex(b=>b!==v[0])],[u.findIndex(b=>b!==u[0]),0]];
+    }
+  }else{
+    const z=make(ask);
+    const i=indices.find(i=>indices.some(j=>z[i][j]!==z[i][0]));
+    const j=indices.find(j=>indices.some(i=>z[i][j]!==z[0][j]));
+    if(i!==undefined && j!==undefined){
+      const b=indices.find(b=>z[i][b]!==z[i][j]),a=indices.find(a=>z[a][j]!==z[i][j]);
+      fault=[[i,j],[i,b],[a,j]];head='Three arrows refute it';
+      words='At '+cell(i,j)+' the arrow is '+digit(z[i][j])+'. The opposite direction in '+cell(i,b)+' rules out uniform rows. The one in '+cell(a,j)+' rules out uniform columns.';
+    }else{
+      head='All 289 checked';
+      words='The square passes. '+(i===undefined?'Each row is uniform.':'Each column is uniform.')+' Any one flip will now make the square fail. Click a cell or choose its coordinates below.';
+    }
+    step='Return to the diagonal';to=0;
+  }
+  return {shown,guess,hot,fault,head,words,step,to};
+}
+const label=(x,y,s,c='#b5cfcd',size=12)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" font-size="'+size+'" font-family="system-ui">'+s+'</text>';
+let which=0,mode=0,board=start(0),next=1;
+function draw(){
+  const state=inspect(board,mode),{shown,guess,hot,fault}=state;
+  next=state.to;
+  const count=all.filter(([i,j])=>shown[i][j]).length;
+  el('phase').textContent=['Diagonal','Adaptive reading','Fixed questions','Full audit'][mode];
+  el('total').textContent=count+' / 289 read';
+  el('verdict').textContent=state.head;el('words').textContent=state.words;
+  el('step').textContent=state.step;el('custom').hidden=mode!==3;
+  el('brief').className=fault?'bad':'';
+  document.querySelectorAll('[data-case]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.case===which));
+  document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.mode===mode));
+  const desc=''+count+' arrows read. '+state.head+'. '+state.words;
+  let s='<title id="boardDesc">'+desc+'</title>';
+  for(const k of indices){const p=39+k*25.5;s+=label(p,18,k+1)+label(12,p+4,k+1)}
+  for(const [i,j] of all){
+    const x=39+j*25.5,y=39+i*25.5,seen=shown[i][j],active=hot&&i===hot[0]&&j===hot[1];
+    const error=fault&&fault.some(([a,b])=>a===i&&b===j);
+    const bg=error?'#fd8962':active?'#ffca63':seen?'#d4eee1':guess?'#33575a':'#214249';
+    const b=seen?board[i][j]:guess?guess[i][j]:null;
+    const fg=seen||active?'#102f36':'#94b7b7';
+    s+='<g data-ij="'+i+','+j+'" style="cursor:'+(mode===3?'pointer':'default')+'"><title>'+cell(i,j)+' '+(seen?'Read '+digit(b):guess?'Predicted '+digit(b):'Unknown')+'</title><rect x="'+(x-11.8)+'" y="'+(y-11.8)+'" width="23.6" height="23.6" rx="4" fill="'+bg+'"/>';
+    if(b===null)s+=active?label(x,y+5,'?',fg,16):'<circle cx="'+x+'" cy="'+y+'" r="1.5" fill="#548184"/>';
+    else s+='<path transform="translate('+x+' '+y+') rotate('+(b?0:180)+')" d="M-5 5 L5 -5 M-3 -5 H5 V3" fill="none" stroke="'+fg+'" stroke-width="'+(seen?2:1.3)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+    s+='</g>';
+  }
+  el('sheet').innerHTML=s;
+}
+function flipAt(i,j){
+  if(mode!==3||!indices.includes(i)||!indices.includes(j))return;
+  board[i][j]=!board[i][j];which=-1;el('ri').value=i+1;el('cj').value=j+1;draw();
+}
+el('sheet').onclick=e=>{const g=e.target.closest('[data-ij]');if(g)flipAt(...g.dataset.ij.split(',').map(Number))};
+el('change').onclick=()=>{if(el('ri').reportValidity()&&el('cj').reportValidity())flipAt(+el('ri').value-1,+el('cj').value-1)};
+document.querySelectorAll('[data-case]').forEach(x=>x.onclick=()=>{which=+x.dataset.case;board=start(which);draw()});
+document.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>{mode=+x.dataset.mode;draw()});
+el('step').onclick=()=>{mode=next;draw()};
+const fmt=v=>(Math.abs(v)<.00005?0:v).toFixed(4);
+function wave(){
+  const y=+el('height').value,t=+el('xval').value,x=t*Math.PI/180;
+  const a=Math.cosh(y),b=Math.sinh(y),re=a*Math.sin(x),im=b*Math.cos(x);
+  const X=v=>240+20*v,Y=v=>240-20*v;
+  let s='';
+  for(let k=-10;k<=10;k+=2){
+    s+='<path d="M'+X(k)+' 25V455 M25 '+Y(k)+'H455" stroke="'+(k?'#2a4c54':'#92b4ba')+'"/>';
+    if(k)s+=label(X(k),257,k)+label(221,Y(k)+4,k);
+  }
+  s+=label(448,227,'Re')+label(257,24,'Im');
+  s+='<circle cx="240" cy="240" r="20" fill="none" stroke="#9bada8" stroke-dasharray="3 3"/>';
+  s+=y===0?'<path d="M220 240H260" fill="none" stroke="#d4eee1" stroke-width="4"/>':'<ellipse cx="240" cy="240" rx="'+a*20+'" ry="'+Math.abs(b)*20+'" fill="none" stroke="#d4eee1" stroke-width="3"/>';
+  s+='<path d="M240 240L'+X(re)+' '+Y(im)+'" stroke="#ffca63" stroke-width="2"/><circle cx="'+X(re)+'" cy="'+Y(im)+'" r="6" fill="#ffca63"/>';
+  el('plot').innerHTML=s;el('hval').textContent='= '+y.toFixed(2);el('xtext').textContent='= '+t+'°';
+  el('limits').innerHTML='<span>sin z ≈ '+fmt(re)+(im<-.00005?' − ':' + ')+fmt(Math.abs(im))+'i</span><span>|sin z| ≈ '+fmt(Math.hypot(re,im))+'</span><span>Ceiling at this height ≈ '+fmt(a)+'</span>';
+}
+el('height').oninput=el('xval').oninput=wave;
+el('real').onclick=()=>{el('height').value=0;el('xval').value=90;wave()};
+el('three').onclick=()=>{el('height').value=3;el('xval').value=0;wave()};
+el('tall').onclick=()=>{el('xval').value=90;wave()};
+function tab(show){el('lab').hidden=show;el('sine').hidden=!show;el('one').setAttribute('aria-pressed',!show);el('two').setAttribute('aria-pressed',show);if(show)wave()}
+el('one').onclick=()=>tab(false);el('two').onclick=()=>tab(true);draw();tab(location.hash==='#sine');
+</script></body></html>
