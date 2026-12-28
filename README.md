@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 26 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 18 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 27 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 19 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -13,6 +13,14 @@ Change one input, watch what follows, then check the argument against the paper.
 | [**The eighteenth question**](https://grativy6.github.io/peer-review/universal-set/eighteenth-question/explore.html) | Read 18 arrows. Switch to **Hidden flip** and audit the whole square. |
 
 All experiments open in a browser. For offline use, keep an original ZIP or download the HTML file from its GitHub source. [How to add an experiment](assets/PUBLISHING.md)
+
+## 19 · The Wrong Column Wins
+
+**28 December 2026** · Ada Lovelace’s [Note G, equation (8)](https://www.hist-math.fr/textes/Lovelace1843_SketchAnalytical.pdf#page=63), from her 1843 translation of L. F. Menabrea’s account of the Analytical Engine.
+
+[**Play The Wrong Column Wins**](https://grativy6.github.io/peer-review/the-wrong-column/explore.html) · [Read the review](the-wrong-column/README.md) · [Hand proof](the-wrong-column/proof.md) · [Lean proof](the-wrong-column/WrongColumn.lean) · [Replay](the-wrong-column/VERIFY.md) · [Download the ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/the-wrong-column.zip)
+
+We gave one reader a bug. It reads column 22 twice and skips column 24. Exact arithmetic hides the mistake. In our model, storing and reusing rounded answers rewards it at every positive decimal precision. Nudge column 24 by one tick to find out which reader actually used it.
 
 ## 18 · Our own work
 

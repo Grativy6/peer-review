@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wrong Column Wins · Ada Lovelace · Note G</title>
+<meta name="description" content="Change the precision, nudge V24 and see why our deliberate wrong read can win an accuracy test in Ada Lovelace’s Bernoulli calculation.">
+<style>
+:root{--ink:#142d35;--slate:#4e6465;--blue:#006663;--red:#a23819;--bluebg:#e3f3ec;--redbg:#fbe9db;--line:#c5c4ad;--paper:#fffdf5;--muted:#f3efe2}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(8px,2.8vw,44px);background:#dedbca;color:var(--ink);font:18px/1.42 Georgia,serif}
+main{width:min(100%,1020px);margin:auto;background:var(--paper);border:1px solid #aba993;box-shadow:0 18px 56px #30352520;padding:clamp(15px,3vw,40px)}
+header,footer,.bar,.selector,.adjust,.modes,.verdict,.cap,.tap,.label{display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px;justify-content:space-between}
+header,footer,button,label,small,.index,.label,.units,.letter,.kicker{font:600 13px/1.4 system-ui,sans-serif}
+header,footer,.index,.kicker,.letter{letter-spacing:1.7px;text-transform:uppercase}
+header{border-bottom:4px double var(--ink);padding-bottom:11px}
+header div{display:flex;align-items:center;gap:12px}
+.holes{width:56px;height:24px;border:1px solid #887953;border-radius:2px;background:#e7dbaf;display:inline-grid;grid-template-columns:repeat(6,1fr);place-items:center;padding:2px}
+.holes b{width:4px;height:5px;background:#867844;border-radius:1px}.holes b:nth-child(3n),.holes b:nth-child(4),.holes b:nth-child(7){background:#fdfdf2}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2,p{margin:0}h1{text-wrap:balance;font:500 clamp(36px,5.5vw,63px)/1.03 Georgia,serif;letter-spacing:-.044em;margin:23px 0 10px}
+.lead{font-size:clamp(17px,1.85vw,21px);max-width:820px}
+.selector{margin:20px 0 15px;padding:10px 12px;background:var(--muted);border:1px solid var(--line);gap:14px}
+.modes{gap:5px}button{font-size:14px;cursor:pointer;color:var(--ink);background:var(--paper);border:1px solid #918f7e;border-radius:3px;padding:10px 14px;min-height:42px}
+button:hover{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c87118;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default;box-shadow:none}
+.adjust{gap:9px;flex-wrap:nowrap}
+.adjust label{min-width:108px;text-align:right;font-variant-numeric:tabular-nums}
+.adjust input{width:clamp(90px,14vw,144px);accent-color:var(--blue);cursor:pointer}
+.adjust button{width:38px;padding:6px;font-size:18px}
+small{display:block;color:var(--slate);font-weight:500}
+.deck,.fork{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.column{position:relative;background:linear-gradient(170deg,#fbf6e6,#f1edde);border:1px solid var(--line);border-top:4px solid #989b85;border-radius:2px;padding:11px 14px}
+.column:nth-child(2){border-top-color:var(--red);background:var(--redbg)}.column:nth-child(4){border-top-color:var(--blue);background:var(--bluebg)}
+.index{color:var(--slate)}.cap{gap:1px}.cap span:last-child{font-style:italic}
+.num,.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.04em;overflow-wrap:anywhere}
+.column .num{display:block;font-size:clamp(19px,2.45vw,29px);margin:4px 0 2px;min-height:1.47em}
+.column small{font-size:12px}
+#four.changed{box-shadow:inset 0 0 0 2px var(--blue)}
+#four.changed small{color:var(--blue);font-weight:700}
+.bar{padding:14px 0 10px}
+.target{font:500 clamp(19px,2vw,23px)/1.3 Georgia,serif}.target strong{font-size:1.15em}
+.tap{gap:10px}.tap button{color:var(--blue);border:1px solid var(--blue)}.tap button[aria-pressed=true]{background:var(--blue);color:white}
+.fork{grid-template-columns:1fr 1fr;gap:14px}
+.arm{border:1px solid var(--line);padding:13px clamp(11px,2vw,21px);border-left:5px solid currentColor;min-width:0}
+.good{color:var(--blue)}.bad{color:var(--red)}
+.arm .num{display:block;font-size:clamp(27px,3.6vw,38px);line-height:1.2;margin:8px 0}
+.rule{height:8px;background:#eceada;margin:13px 0 7px;border-radius:2px}
+.fill{height:100%;background:currentColor;border-radius:2px}
+.label{letter-spacing:.3px;font-size:14px}
+.delta{font:600 13px/1.4 ui-monospace,monospace}
+.verdict{display:block;border-top:1px solid #677477;margin:16px 0 10px;padding:14px 18px;background:var(--ink);color:white}
+.verdict h2{font:400 clamp(22px,2.4vw,28px)/1.15 Georgia,serif;color:#ffdfa1;margin-bottom:5px}
+.verdict p{font-size:17px}
+details{margin-top:12px;font-size:16px}
+summary{cursor:pointer;color:var(--blue);font-weight:700;padding:6px 0}
+details p{max-width:84ch;margin:9px 0}.calc{background:var(--muted);padding:10px 14px}
+footer{font-size:11px;letter-spacing:1px;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+main.fine .column .num{font-size:clamp(14px,1.6vw,19px)}main.fine .arm .num{font-size:clamp(20px,2.6vw,31px)}
+@media(max-width:815px){.selector{justify-content:center}.adjust{justify-content:space-between}.adjust label{text-align:left}.deck{grid-template-columns:1fr 1fr}.column .num{font-size:23px}.tap{width:100%}.bar{gap:10px}.arm .num{font-size:26px}.column{padding:8px 11px}}
+@media(max-width:565px){header,.index{font-size:11px;letter-spacing:.9px}.holes{display:none}.selector{padding:10px 6px}.modes,.adjust{width:100%;gap:5px}.modes button{flex:1;padding:6px 5px;font-size:13px}.adjust label{min-width:0;font-size:12px}.adjust input{flex:1;min-width:55px}.adjust button{width:33px;min-height:38px}.arm{padding:11px 10px}.fork{gap:8px}.label,.delta{font-size:12px;gap:3px}.column .num{font-size:20px}.arm .num{font-size:21px}.arm small{font-size:12px}.tap{gap:9px}.tap small{max-width:42%}.tap button{padding:8px 9px;font-size:13px}.deck{gap:8px}.column small{font-size:11px}.verdict{padding:13px}.verdict p{font-size:16px}.cap{font-size:16px}main.fine .fork{grid-template-columns:1fr}main.fine .column .num{font-size:clamp(12px,2.9vw,16px)}}
+@media(max-width:355px){.fork,.deck{grid-template-columns:1fr}.tap small{max-width:100%}.adjust label{max-width:68px}}
+</style>
+</head>
+<body>
+<main id="sheet">
+<header><div><span class="holes" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>Note G &nbsp;·&nbsp; 1843</div><a href="https://grativy6.github.io/peer-review/#experiments">← Gallery</a><span>Review 19 &nbsp; / &nbsp; Ada Lovelace</span></header>
+<h1>The Wrong Column Wins</h1>
+<p class="lead">To compute her fifth Bernoulli number, Ada Lovelace needs four earlier answers. We gave reader B a fault. It visits column 22 twice and skips column 24. Which reader gets closer?</p>
+<div class="selector">
+<div class="modes" role="group" aria-label="When to round">
+<button id="exact" aria-pressed="false">Exact</button>
+<button id="display" aria-pressed="false">Display only</button>
+<button id="feed" aria-pressed="true">Store &amp; reuse</button>
+</div>
+<div class="adjust"><label for="p" id="places">4 decimal places</label>
+<button id="less" aria-label="One fewer decimal place">−</button>
+<input id="p" type="range" min="1" max="12" value="4" step="1"><button id="more" aria-label="One more decimal place">+</button></div>
+</div>
+<div class="deck" aria-label="Four result columns">
+<div class="column"><div class="cap"><span class="index">V21</span><span>B₁</span></div><span class="num" id="a"></span><small>First result</small></div>
+<div class="column"><div class="cap"><span class="index">V22</span><span>B₃</span></div><span class="num" id="b"></span><small>Read twice by B</small></div>
+<div class="column"><div class="cap"><span class="index">V23</span><span>B₅</span></div><span class="num" id="c"></span><small>Third result</small></div>
+<div class="column" id="four"><div class="cap"><span class="index">V24</span><span>B₇</span></div><span class="num" id="d"></span><small id="status">Read last by A</small></div>
+</div>
+<div class="bar"><div class="target">Target B₉ &nbsp; <strong>5/66</strong> ≈ 0.075758</div>
+<div class="tap"><small id="tick"></small><button id="tap" aria-pressed="false">Nudge V24 by +1 tick</button></div></div>
+<div class="fork">
+<section class="arm good"><div class="label"><span>A · Reads V24</span><span class="delta" id="dx"></span></div>
+<output class="num" id="x"></output>
+<div class="rule"><div class="fill" id="barA"></div></div>
+<small id="ex"></small></section>
+<section class="arm bad"><div class="label"><span>B · Repeats V22</span><span class="delta" id="dy"></span></div>
+<output class="num" id="y"></output>
+<div class="rule"><div class="fill" id="barB"></div></div>
+<small id="ey"></small></section>
+</div>
+<div class="verdict" aria-live="polite" aria-atomic="true"><h2 id="title"></h2><p id="words"></p></div>
+<small>Bars show absolute error against the original target. Shorter is closer. The nudge tests which column a reader uses.</small>
+<details><summary>Look inside the calculation</summary>
+<p>In Note G’s numbering, the next signed result is</p>
+<p class="calc mono">B₉ = 9/22 − 5B₁ − 30B₃ − 42B₅ − 15B₇.</p>
+<p>Reader A uses the four terms as written. Reader B substitutes B₃ for B₇ in the last term. Both start with the same four results. The last coefficient is −15, so a single tick added to V24 moves A down 15 ticks. B never reads V24.</p>
+<p id="specific"></p>
+<p><b>Exact</b> keeps fractions. <b>Display only</b> rounds for your eyes and keeps exact inputs inside. <b>Store &amp; reuse</b> rounds each completed result before using it again. The buttons use nearest rounding, with ties toward positive infinity. All arithmetic for the results uses integers and fractions.</p>
+<p>Our storage policy and the deliberate fault are modern tests of equation (8) on p. 726. Lovelace discusses decimal fractions on p. 727 and advancing the read on pp. 728–730. The paper leaves the precise rounding schedule open.</p></details>
+<footer><span>Chris Pang · Hearthline</span><a href="https://github.com/Grativy6/peer-review/blob/main/the-wrong-column/README.md">Read Review 19 ↗</a><a href="https://www.hist-math.fr/textes/Lovelace1843_SketchAnalytical.pdf#page=63">1843 printing ↗</a><a href="https://rclab.de/_media/analyticalengine/aal_noteg_glaschick_v1.1.pdf#page=17">Glaschick’s reconstruction ↗</a><button id="reset">Reset</button></footer>
+<noscript>Enable JavaScript to compare the two readers. The accompanying review includes the full calculation.</noscript>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), val=(id,t)=>{$(id).textContent=t};
+let mode='feed',tap=false;
+const abs=a=>a<0n?-a:a, gcd=(a,b)=>b===0n?abs(a):gcd(b,a%b);
+function q(n,d=1n){const g=gcd(n,d);return [n/g,d/g]}
+const add=([n,d],[x,y])=>q(n*y+x*d,d*y), times=([n,d],k)=>q(k*n,d);
+const floor=(n,d)=>n>=0n?n/d:-((-n+d-1n)/d);
+const ticks=([n,d],s)=>floor(2n*n*s+d,2n*d);
+const fraction=([n,d])=>String(n)+(d===1n?'':'/'+d);
+function decimal(t,p){const v=String(abs(t)).padStart(p+1,'0');return (t<0n?'−':'')+v.slice(0,-p)+'.'+v.slice(-p)}
+function show(){
+ const p=Number($('p').value),s=10n**BigInt(p);
+ const showValue=v=>mode==='exact'?fraction(v).replace('-','−'):decimal(ticks(v,s),p);
+ const store=v=>mode==='feed'?q(ticks(v,s),s):v;
+ const a=store(q(1n,6n));
+ const b=store(add(q(3n,10n),times(a,-2n)));
+ const c=store(add(add(q(5n,14n),times(a,-3n)),times(b,-5n)));
+ const d0=store(add(add(add(q(7n,18n),times(a,-4n)),times(b,-14n)),q(-28n*c[0],3n*c[1])));
+ const d=add(d0,q(tap?1n:0n,s));
+ const common=add(add(add(q(9n,22n),times(a,-5n)),times(b,-30n)),times(c,-42n));
+ const read=z=>store(add(common,times(z,-15n)));
+ const x=read(d),y=read(b);
+ const err=v=>{const [n,h]=mode==='exact'?v:q(ticks(v,s),s);return (66n*n-5n*h)*s/h};
+ const ex=abs(err(x)),ey=abs(err(y)),mx=ex>ey?ex:ey;
+ for(const [id,v] of Object.entries({a,b,c,d,x,y}))val(id,showValue(v));
+ for(const id of ['exact','display','feed'])$(id).setAttribute('aria-pressed',String(id===mode));
+ $('tap').setAttribute('aria-pressed',String(tap));$('four').classList.toggle('changed',tap);
+ $('sheet').classList.toggle('fine',p>=7&&(mode!=='exact'||tap));
+ $('less').disabled=p===1;$('more').disabled=p===12;
+ val('places',p+(p===1?' decimal place':' decimal places'));
+ val('tick','1 tick = '+decimal(1n,p));val('tap',tap?'Undo the nudge':'Nudge V24 by +1 tick');
+ val('status',tap?'Raised by one tick':'Read last by A');val('dx',tap?'−15 ticks':'');val('dy',tap?'0 ticks':'');
+ for(const [id,E,bar] of [['ex',ex,'barA'],['ey',ey,'barB']]){
+  $(bar).style.width=mx===0n?'0%':(Number(10000n*E/mx)/100)+'%';
+  val(id,E===0n?'Exact result':'Error ≈ '+(Number(E)/66).toFixed(2)+' ticks');
+ }
+ val('specific','At this precision the absolute errors, measured in ticks, are '+fraction(q(ex,66n))+' for A and '+fraction(q(ey,66n))+' for B.');
+ if(tap){val('title','Only A felt the nudge.');val('words','V24 went up one tick. A went down 15 ticks. B stayed put. The response reveals which reader actually visited V24. Undo the nudge before judging accuracy.')}
+ else if(mode==='exact'){val('title','Two routes. One exact answer.');val('words','V22 and V24 both hold −1/30. Reader B can visit the wrong column and still get 5/66 exactly. Try nudging V24.')}
+ else if(mode==='display'){val('title','The displays still agree.');val('words','Rounding only the display leaves both internal answers equal. Switch to Store & reuse to let each earlier rounding affect the next calculation.')}
+ else {val('title','B is closer. A followed the rule.');val('words','The two stores drifted apart. Reading V22 again happens to cancel part of the earlier error. Try another precision, switch to Exact, or nudge V24.')}
+}
+for(const id of ['exact','display','feed'])$(id).onclick=()=>{mode=id;show()};
+$('tap').onclick=()=>{tap=!tap;show()};
+$('p').oninput=show;
+$('less').onclick=()=>{$('p').stepDown();show()};
+$('more').onclick=()=>{$('p').stepUp();show()};
+$('reset').onclick=()=>{tap=false;mode='feed';$('p').value=4;show()};
+show();
+</script>
+</body></html>
+
