@@ -2,7 +2,7 @@
 
 [Review 18](README.md) · [Play with the three readings](https://grativy6.github.io/peer-review/our-own-work/threshold.html) · [BRRRT v2.0](https://doi.org/10.5281/zenodo.22261831) · [Lean proof](proofs/Bracket.lean) · [How to replay](VERIFY.md)
 
-**Revise sections 5.1–5.3. The sharp general bracket is closed at both ends.** This matters even for a positive, strictly decreasing measurement with an unambiguous identity, a perfect clock and zero measurement error.
+**Corrected in [BRRRT v2.0.1](https://doi.org/10.5281/zenodo.25728817), §§5.1–5.3, pp. 8–9.** The sharp general bracket for the onset is closed at both ends. This matters even for a positive, strictly decreasing measurement with an unambiguous identity, a perfect clock and zero measurement error.
 
 Start at time zero. Observe 4 at time 0, 3 at time 1, and 1½ at time 2. Half the baseline is 2. The first qualifying **sample** is at 2. What is the earliest **model time**?
 
@@ -25,7 +25,7 @@ Each branch strictly decreases. The transition always jumps downward. Each model
 
 In every case $\inf H_c=c$. Thus no proper subset of the closed interval covers every possible model onset. At $c=1$, $m_c(1)=3$. There is no first qualifying real time, although the infimum exists. For the discrete domain $\{0,1,2\}$ the same functions all give a first hit at 2.
 
-This is the exact point where the prose and the definition part ways. BRRRT defines a crossing by an infimum in §5.1, describes an earliest point in §5.2, then excludes the lower endpoint in §5.3. The continuity witness in §4 concerns the identity and comparability of the measurand. It does not impose right continuity on its numerical trajectory.
+This is the exact point where the prose and the definition part ways. BRRRT v2.0 defines a crossing by an infimum in §5.1, describes an earliest point in §5.2, then excludes the lower endpoint in §5.3. The continuity witness in §4 concerns the identity and comparability of the measurand. It does not impose right continuity on its numerical trajectory.
 
 ## A repair that keeps both uses
 

@@ -2,7 +2,9 @@
 
 [Review 18](README.md) · [CLEF v1.0](https://doi.org/10.5281/zenodo.21193511) · [Lean proof](proofs/Cadence.lean) · [How to replay](VERIFY.md)
 
-**Equation (52) divides by one fewer than the number of terms.** Its weight depends on the lag. The error can change which period wins under equations (53) and (54).
+**Corrected in [CLEF v1.0.1](https://doi.org/10.5281/zenodo.25728810), §4.6, pp. 9–10.** The revised equation includes both ends of the sum. The example below compares the two scores.
+
+**In v1.0, equation (52) divides by one fewer than the number of terms.** Its weight depends on the lag. The error can change which period wins under equations (53) and (54).
 
 Take the four readings $0, 1/5, 0, 1$ at indices $0,1,2,3$. Use absolute distance, tolerance 1 and the candidate lags $\{1,2\}$. For lag 1 the distances are $1/5,1/5,1$. For lag 2 they are $0,4/5$.
 

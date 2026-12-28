@@ -20,7 +20,9 @@ All experiments open in a browser. For offline use, keep an original ZIP or down
 
 [**Play GOLD**](https://grativy6.github.io/peer-review/our-own-work/gold.html) · [Move the jump](https://grativy6.github.io/peer-review/our-own-work/threshold.html) · [Read the self-review](our-own-work/README.md) · [Six Lean files](our-own-work/proofs) · [Replay](our-own-work/VERIFY.md) · [Download the review and both experiments (ZIP)](https://github.com/Grativy6/peer-review/raw/refs/heads/main/our-own-work.zip)
 
-Which turn was it? Step 3 and step 4,184 give the same rounded angle reading. The exact gap carries enough information to recover the step. Follow four corrections in GOLD, CLEF, BRRRT and One Carrier, then check the scope of the original proofs.
+Which turn was it? Step 3 and step 4,184 give the same rounded angle reading. The exact gap carries enough information to recover the step. Compare the three revised papers with their earlier editions, then try the separate [One Carrier counterexample](our-own-work/carrier.md).
+
+**Corrected papers on Zenodo** · [GOLD v0.1.1](https://doi.org/10.5281/zenodo.25728820) · [CLEF v1.0.1](https://doi.org/10.5281/zenodo.25728810) · [BRRRT v2.0.1](https://doi.org/10.5281/zenodo.25728817)
 
 ## 17 · Seventeen sets
 

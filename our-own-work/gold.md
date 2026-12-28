@@ -2,9 +2,9 @@
 
 [Review 18](README.md) · [Play GOLD](https://grativy6.github.io/peer-review/our-own-work/gold.html) · [GOLD v0.1](https://doi.org/10.5281/zenodo.22236848) · [Lean proof](proofs/GoldenResidual.lean) · [How to replay](VERIFY.md)
 
-**Disposition. Theorem 3 stands. Revise the sentence immediately after its proof.**
+**Corrected in [GOLD v0.1.1](https://doi.org/10.5281/zenodo.25728820), §6.1, p. 15 and the table on p. 21.** Theorem 3 stands. The new corollary explains when the residual alone identifies the step.
 
-The sentence immediately after Theorem 3, §6.1, p. 15, reads “The pair reconstructs phase, not the integer index n.” Under an exact reading the index is unique. The displayed phase formula itself gives no numerical procedure for recovering it from a noisy measurement.
+In v0.1 the sentence immediately after Theorem 3, §6.1, p. 15, reads “The pair reconstructs phase, not the integer index n.” Under an exact reading the index is unique. The displayed phase formula itself gives no numerical procedure for recovering it from a noisy measurement.
 
 ## A three-line proof
 

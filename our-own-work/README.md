@@ -5,7 +5,19 @@ Christopher D. Pang · 28 December 2026 · Mathematical and software review with
 
 [**Play GOLD**](https://grativy6.github.io/peer-review/our-own-work/gold.html) · [**Move the jump**](https://grativy6.github.io/peer-review/our-own-work/threshold.html) · [Replay the proofs](VERIFY.md) · [Download the complete review](https://github.com/Grativy6/peer-review/raw/refs/heads/main/our-own-work.zip)
 
-We turned the review process on our own papers. We found one answer we had underestimated, two numerical choices that change conclusions, and a proof step that needs another hypothesis. The corrections below refer to the published versions. This is a self-review. No external referee or journal decision is implied.
+We turned the review process on our own papers. We found one answer we had underestimated, two numerical choices that change conclusions, and a proof step that needs another hypothesis. This is a self-review. No external referee or journal decision is implied.
+
+## Corrected editions
+
+On 28 December 2026, Chris published three revisions on Zenodo. Choose the earlier paper to check the finding or the corrected one to see the change.
+
+| Finding | Edition reviewed | Corrected paper | Where to look |
+|---|---|---|---|
+| [The residual remembers the index](gold.md) | [GOLD v0.1](https://doi.org/10.5281/zenodo.22236848) | [GOLD v0.1.1](https://doi.org/10.5281/zenodo.25728820) | §6.1, p. 15 and the table on p. 21. The new corollary uses an exact residual and a known rotation. |
+| [Four readings change the winning lag](cadence.md) | [CLEF v1.0](https://doi.org/10.5281/zenodo.21193511) | [CLEF v1.0.1](https://doi.org/10.5281/zenodo.25728810) | §4.6, pp. 9–10. Equation (52) counts all the pairs, including the last one. |
+| [How soon is half?](threshold.md) | [BRRRT v2.0](https://doi.org/10.5281/zenodo.22261831) | [BRRRT v2.0.1](https://doi.org/10.5281/zenodo.25728817) | §§5.1–5.3, pp. 8–9. The onset and the first qualifying sample are separate. See also the [generation check](interfaces.md#a-change-can-restore-the-old-content) in §13.5, p. 18. |
+
+The [source register](sources.json) and the replay tests refer to the editions reviewed. The [original review packet](https://github.com/Grativy6/peer-review/raw/a8bc963f6cdd99b672b3c00b9e1db53e63c813e3/our-own-work.zip) remains available. Other findings below have their own status.
 
 ## The surprising one
 
