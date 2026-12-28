@@ -22,6 +22,14 @@ With a promise that the square admits levels, 18 adaptive questions suffice in t
 
 [**Chat-Hearthline’s observation**](universal-set/eighteenth-question/transcripts.md) · The same 18 answers fit exactly $2^{271}-1$ invalid squares alongside the one valid square. [Hearthline’s Lean proof](universal-set/eighteenth-question/TranscriptCount.lean) keeps the entire ordered interview, including the choice of the last question.
 
+### The Department of Finished Mathematics · Parody
+
+**“Consciousness is resolved. Lean said so, and it went through Mathlib with no new axioms.”** Please attach proof of the thing you would like proved.
+
+[**Read the fine print**](universal-set/finished-math/README.md) · [Visit the department (offline ZIP)](https://github.com/Grativy6/peer-review/raw/refs/heads/main/universal-set/finished-math.zip) · [Lean source](universal-set/finished-math/FinishedMath.lean) · [Replay the 17 checks](universal-set/finished-math/VERIFY.md)
+
+We try the same argument on $2=3$, stamp both sides of a dispute, then finish a catalogue of every subset of 17 objects. Filing the receipt as one more object leaves 131,072 subsets missing. The proof works for every choice of which old pages get the receipt.
+
 ## 16 · Did the flash register?
 
 **28 December 2026** · John Bardeen and Walter H. Brattain, [*The Transistor, A Semi-Conductor Triode*](https://doi.org/10.1103/PhysRev.74.230), 1948, Figure 2 and equation (1).
