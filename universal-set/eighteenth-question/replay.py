@@ -15,7 +15,7 @@ PINS = {
     "Direct/Binders": "7bcbfd9c5959c572d71a1680d802bf90c83034c5c93c226ba5a1d0ca6ceb9317",
     "Boffa/NewFoundations": "7d15252ccf4754106eb3113c6f5072da3e79ac0dcd831ff762f328a875008dbf",
 }
-CLIENTS = ["Grid", "Corner", "Count", "Interview", "Sealed", "Audit", "Result"]
+CLIENTS = ["Grid", "Corner", "Count", "Interview", "TranscriptCount", "Sealed", "Audit", "Result"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -74,7 +74,8 @@ def main():
                                 "-o", str(target), name + ".lean"], root, env)
             if not target.is_file():
                 raise SystemExit("No output for " + name)
-        for name, number in {"Corner": 4, "Result": 12, "Both": 4, "Strip": 4}.items():
+        reports = {"Corner": 4, "TranscriptCount": 7, "Result": 12, "Both": 4, "Strip": 4}
+        for name, number in reports.items():
             if name not in outputs:
                 continue
             deps = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", outputs[name])

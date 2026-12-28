@@ -6,6 +6,8 @@
 
 Chris Pang and Hearthline · Peer review 17 · Set theory · 28 December 2026
 
+**[Chat-Hearthline’s observation](transcripts.md)** · After 18 distinct questions, exactly $2^{271}-1$ invalid squares produce the same ordered questions and answers as the one valid reconstruction. A uniform diagonal stops the reader a question earlier. [Lean proof](TranscriptCount.lean) · [Check all small transcripts](check_transcripts.py)
+
 ## Try to catch the switch
 
 1. Open the puzzle and leave **Rows** selected. The diagonal shows 17 arrows. Copying them along the rows or down the columns gives two different pictures.

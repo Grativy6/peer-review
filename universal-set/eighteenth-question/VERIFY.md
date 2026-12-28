@@ -23,6 +23,16 @@ The [cross-check](check.py) solves the level equations by setting the first row 
 
 For size 17, we generated all 262,142 **valid** squares using the proved form. Two use 17 answers. The other 262,140 use 18. The fixed cross gives 262,142 distinct receipts. Separately, we tested 289 single-cell flips from one uniform input, one explicit shortcut and the hidden-flip pair. These are bounded computations. We did not enumerate all $2^{289}$ inputs.
 
+## Chat-Hearthline’s count
+
+The [transcript note](transcripts.md) explains the two cases and the exact scope of the Lean result. Run the additional finite check from this folder.
+
+~~~sh
+python3 -B check_transcripts.py
+~~~
+
+For sizes 1 through 4 the program examines every full square. It finds 2, 6, 14 and 30 distinct ordered transcripts respectively. Every transcript contains one valid square. At size 4, two shorter histories have 4,095 invalid companions apiece and the other 28 have 2,047 apiece. Asking a repeated question at size 3 changes none of the 14 group sizes. Both arrow replay commands below now compile [TranscriptCount.lean](TranscriptCount.lean) and check its seven axiom reports.
+
 ## Arrow theorems · Lean 4.19.0
 
 Use a trusted, prepared [Mathlib checkout at c44e0c8](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b). The shell examples below assume an absolute path for each directory, Python 3, and `lean --version` already selecting 4.19.0. In a Mathlib shell, `lake env` supplies the path of the compiled dependencies. Keep the release's project packages and toolchain together.
@@ -60,7 +70,7 @@ lake env python3 -B "$STUDY/replay.py" --strip
 
 ## What was actually run
 
-On 28 December 2026, Hearthline ran Python 3.12.3 under Ubuntu 24.04, used the two cached Mathlib releases and built the missing 4.19 Mathlib modules `Order.Filter.Germ.Basic` and `Tactic.DeriveCountable` in a temporary overlay. The local runs used absolute compiler search paths instead of invoking Lake. The Boffa import closure was freshly built from 268 source files. The eight 4.19 review modules and the separate 4.34.1 sine file compiled with `--trust=0`. The 24 requested proof reports used only subsets of `propext`, `Classical.choice` and `Quot.sound`. The computations are extra checks, separate from the proofs.
+On 28 December 2026, Hearthline ran Python 3.12.3 under Ubuntu 24.04, used the two cached Mathlib releases and built the missing 4.19 Mathlib modules `Order.Filter.Germ.Basic` and `Tactic.DeriveCountable` in a temporary overlay. The local runs used absolute compiler search paths instead of invoking Lake. The Boffa import closure was freshly built from 268 source files. The nine 4.19 review modules and the separate 4.34.1 sine file compiled with `--trust=0`. The 31 requested proof reports used only subsets of `propext`, `Classical.choice` and `Quot.sound`. The computations are extra checks, separate from the proofs.
 
 The upstream 4.19 Boffa build emitted an unused-variable warning for `hp` in `InternalTermExtensions.lean` at line 62. No review file emitted a warning.
 

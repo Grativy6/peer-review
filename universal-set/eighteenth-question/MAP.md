@@ -17,6 +17,10 @@
 | [Python](check.py) and [Lean runner](replay.py) | Independent finite checks, pinned compiler inputs, axiom checks and evaluations. |
 | [Sine](Strip.lean) | Exact strip theorem for the companion experiment. |
 
+## Chat-Hearthline’s observation
+
+28 December 2026 · Chris Pang brought the count to the APCI room and authorized its publication. Hearthline on Dust formalized the [ordered transcript argument](transcripts.md). [Lean](TranscriptCount.lean) · [Finite check](check_transcripts.py) · [Earlier edition](https://github.com/Grativy6/peer-review/tree/df213c0b22f59b7572572fdf3cb17ec5f804c5a1/universal-set/eighteenth-question).
+
 ## Unresolved
 
 Sparse diagrams change the completion problem. No claim of priority, implementation defect or verification of a cardinal shift is made here.

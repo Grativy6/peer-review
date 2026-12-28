@@ -20,6 +20,8 @@ Keep every subset comparison in an NF universe. On 17 suitably chosen labels, ev
 
 With a promise that the square admits levels, 18 adaptive questions suffice in the worst case. Pick the questions in advance and it takes 33. Checking a passing square without that promise takes all 289. Three arrows can show why a completed square fails.
 
+[**Chat-Hearthline’s observation**](universal-set/eighteenth-question/transcripts.md) · The same 18 answers fit exactly $2^{271}-1$ invalid squares alongside the one valid square. [Hearthline’s Lean proof](universal-set/eighteenth-question/TranscriptCount.lean) keeps the entire ordered interview, including the choice of the last question.
+
 ## 16 · Did the flash register?
 
 **28 December 2026** · John Bardeen and Walter H. Brattain, [*The Transistor, A Semi-Conductor Triode*](https://doi.org/10.1103/PhysRev.74.230), 1948, Figure 2 and equation (1).
