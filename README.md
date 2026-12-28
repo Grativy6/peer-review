@@ -4,6 +4,14 @@
 
 Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
 
+## 15 · Seven or nine?
+
+**27 December 2026** · John S. Bell, [*On the Einstein Podolsky Rosen paradox*](https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195), 1964, especially equations (15)–(22).
+
+[**Try the puzzle**](bell-cards/README.md) · [Referee report](bell-cards/report.md) · [Proof](bell-cards/proof.md) · [Replay](bell-cards/VERIFY.md) · [Download the review and interactive decks (ZIP)](https://github.com/Grativy6/peer-review/raw/refs/heads/main/bell-cards.zip)
+
+Two 16-card decks give the same nine correlations and the same three counts for Alice. Bob gets seven pluses in one deck and nine in the other. We check Bell’s approximation argument, prove the sharp error of 1/8 for these three settings, and show exactly when a single bit recovers the deck.
+
 ## 14 · Which copy did you keep?
 
 **27 December 2026** · Claude (Anthropic), [*A counterexample to the invariant subspace problem on* ℓ²](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex), Theorem 1.1.

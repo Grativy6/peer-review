@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven or nine? · Bell’s missing count</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fffaf0;--ink:#1c2837;--rust:#a33723;--sand:#eae4d4;--line:#d5cdb8;--teal:#175b54}
+body{margin:0;background:#f2ecdf;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:970px;margin:auto;padding:24px 24px 40px}
+header,footer,.row,.size,.pick,.pair,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer,.row{justify-content:space-between}
+header,footer{border-bottom:1px solid #afaa9a;padding:0 0 10px}
+header,.label,.tag{font:700 12px/1.45 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+h1,h2{font:500 54px/1.06 Georgia,serif;letter-spacing:-.045em;margin:20px 0 8px}
+h1{font-size:clamp(39px,6vw,62px)}h2{font-size:26px;margin:0 0 8px}p{margin:6px 0 13px}.lead{max-width:75ch;color:#42505a}
+.row{margin:19px 0 14px}.size{gap:4px}
+button,select{color:var(--ink);background:var(--paper);border:1px solid #bbb49f;border-radius:7px;padding:9px 13px;font:620 14px/1.25 system-ui,sans-serif;cursor:pointer}button:hover,select:hover{outline:2px solid #88836f}button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #b44421;outline-offset:2px}button[aria-pressed=true],.solid{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.board{border-radius:14px;background:var(--paper);border:1px solid var(--line);overflow:hidden;box-shadow:0 4px 1px #3938270c}
+.panes{display:grid;grid-template-columns:1fr 1.04fr}.pane{padding:22px;min-width:0}.pane+.pane{border-left:1px dashed #aea890}
+table{border-spacing:4px;width:100%;font-variant-numeric:tabular-nums}th{font-size:13px;font-weight:670}
+td{border-radius:6px;background:#e3ede3;color:#174d49;padding:11px 3px;text-align:center;font:600 19px Georgia,serif}
+td.diag{background:#f4ded1;color:#91341f}td small{display:block;font:12px/1.5 system-ui;margin-top:3px}
+.mini{font-size:14px;color:#505b62;line-height:1.45}.alert{color:var(--rust);font-weight:bold}
+.pair{justify-content:space-between;gap:8px}.pair b{font:500 36px/1 Georgia,serif;letter-spacing:-.04em}.pill{background:#ebe7da;border-radius:9px;padding:13px;flex:1 1 120px}.pill .label{display:block;margin-bottom:9px}
+#bobs{background:var(--ink);color:#fff4db}.pick{margin:16px 0 12px}
+#key{font-size:15px;margin:14px 0 0;min-height:3em}
+.deck{border-top:1px solid var(--line);padding:19px 22px 22px;background:#f9f3e6}
+.cardgrid{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));margin:13px 0}
+.card{border-radius:8px;padding:9px;background:#fffef8;border:1px solid var(--line);box-shadow:0 2px 0 #1e382416;display:flex;align-items:center;justify-content:space-around;gap:10px}
+.card.empty{background:#ede9df;border-style:dashed;box-shadow:none;color:#615d54}
+.count{font:500 25px Georgia;white-space:nowrap}code{font:700 17px/1.22 ui-monospace,monospace;letter-spacing:.07em;white-space:nowrap}
+code span{display:block;color:var(--teal)}code span+span{color:var(--rust)}
+.legend{justify-content:space-between;color:#555953;font-size:14px}
+summary{cursor:pointer;font-weight:650}details{padding:12px 0 4px;margin-top:9px}a{color:var(--teal);text-underline-offset:3px}footer{margin-top:20px;border-top:1px solid #afaa9a;border-bottom:0;padding-top:12px;font-size:13px}
+@media(max-width:730px){main{padding:18px 13px}.panes{display:block}.pane+.pane{border-left:0;border-top:1px dashed var(--line)}.cardgrid{grid-template-columns:1fr 1fr}.pane,.deck{padding:16px}.row{gap:12px}.pill{padding:10px}.pair b{font-size:30px}td{padding:7px 2px}header{font-size:10px}.mini{font-size:13px}.card{padding:8px 3px}.count{font-size:21px}code{font-size:16px}.size button{padding:8px 12px}}
+</style>
+<main>
+<header><span>Peer review &nbsp; / &nbsp; 15</span><span>Bell &nbsp; · &nbsp; 1964</span></header>
+<h1>Seven or nine?</h1>
+<p class="lead">Each card gives Alice and Bob three prewritten signs apiece. Draw uniformly from the deck. Each person reads just the sign at their chosen setting. Can you recover Bob’s plus count from all nine product averages and Alice’s counts?</p>
+<div class="row"><div class="size" role="group" aria-label="Number of cards"><span class="label">Cards &nbsp;</span>
+<button aria-pressed="true" data-r="1">16</button><button aria-pressed="false" data-r="2">32</button><button aria-pressed="false" data-r="3">48</button><button aria-pressed="false" data-r="4">64</button></div><button id="reset">Start over</button></div>
+<div class="board">
+<div class="panes">
+<section class="pane">
+<h2>What you receive</h2>
+<p class="mini">Multiply the two signs, then average over all cards. Rows belong to Alice. Columns belong to Bob.</p>
+<table aria-label="Correlation matrix"><thead><tr><th></th><th>Bob 1</th><th>Bob 2</th><th>Bob 3</th></tr></thead><tbody id="mat"></tbody></table>
+<p class="mini">The target is −1 on the diagonal and +1/2 elsewhere. <strong>Every cell misses by 1/8.</strong> No shared deck can make the worst error smaller.</p>
+</section>
+<section class="pane">
+<h2>Change the hidden deck</h2>
+<p class="mini">Switch between every compatible deck of this size. Watch which numbers change.</p>
+<div class="pick"><label for="which">Deck</label><select id="which"></select><button id="next">Next deck →</button></div>
+<div class="pair"><div class="pill"><span class="label">Alice +</span><b id="alice"></b></div><div class="pill" id="bobs"><span class="label">Bob +</span><b id="bob"></b></div></div>
+<p class="mini">Counts at each of the three settings</p>
+<button id="reveal" class="solid">Reveal Bob’s count</button>
+<p id="key" aria-live="polite"></p>
+</section>
+</div>
+<section class="deck" id="tray" hidden>
+<h2>What was on the cards?</h2>
+<div class="legend"><span>Top line · Alice &nbsp; / &nbsp; Bottom line · Bob</span><span>× means copies</span></div>
+<div class="cardgrid" id="cards"></div>
+<p class="mini" id="summary"></p>
+</section>
+</div>
+<details><summary>Why are the signs on one card?</summary><p>One distribution is used for every pair of settings. Alice’s sign depends on the card and her setting. Bob’s depends on the card and his setting. This is a classical local model. Its signs describe hypothetical responses. In an actual trial only one pair is read.</p><p>The entries here are exact averages over the whole deck. An estimate from a noisy sample is a different kind of evidence.</p></details>
+<details><summary>Why stop at three settings?</summary><p>We used three coplanar directions separated by 120°. The deck best approximates these nine correlations. It does not reproduce the singlet law for every direction. Allowing a new pair of directions changes the bound.</p></details>
+<footer><span>Chris Pang with Hearthline · Exact deck counts</span><a href="https://quantum.country/assets4/Bell1964.pdf#page=5">Bell’s equation (22) ↗</a></footer>
+<noscript>Enable JavaScript for the deck switch, or see the table in README.md.</noscript>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const classes=['++++++','------','+---++','-+-+-+','--+++-','-+++--','+-+-+-','++---+'];
+const showWords=w=>w.replaceAll('-','−');
+let r=1,j=0,openCount=false;
+function draw(){
+ const n=16*r, counts=[j,r-j,2*r+j,2*r+j,2*r+j,3*r-j,3*r-j,3*r-j];
+ const deck=classes.flatMap((w,i)=>Array(counts[i]).fill([...w].map(c=>c==='+'?1:-1)));
+ const f=idx=>deck.filter(row=>row[idx]===1).length;
+ const a=f(0),b=f(3);
+ const body=el('mat');body.replaceChildren();
+ for(let row=0;row<3;row++){
+  const tr=body.insertRow();const th=document.createElement('th');th.scope='row';th.textContent='Alice '+(row+1);tr.append(th);
+  for(let col=0;col<3;col++){
+   const cell=tr.insertCell(), val=deck.reduce((s,v)=>s+v[row]*v[col+3],0);
+   if(row===col)cell.className='diag';
+   const frac=val*8/n;cell.textContent=(frac<0?'−':'+')+Math.abs(frac)+'/8';
+   const sub=document.createElement('small');sub.textContent=String(val).replace('-','−')+' / '+n;cell.append(sub);
+   if(frac!==(row===col?-7:3))throw Error('Correlation mismatch');
+  }
+ }
+ if(deck.length!==n||[0,1,2].some(i=>f(i)!==a || f(i+3)!==b)||a!==8*r||b!==7*r+2*j)throw Error('Count mismatch');
+ el('alice').textContent=a+' / '+n;el('bob').textContent=openCount?b+' / '+n:'? / '+n;
+ el('reveal').textContent=openCount?'Hide Bob’s count':'Reveal Bob’s count';
+ el('tray').hidden=!openCount;el('which').value=String(j);
+ el('key').textContent=openCount?(r===1?'One bit settles it. Did Bob get more than eight pluses?':'Bob can have '+Array.from({length:r+1},(_,k)=>7*r+2*k).join(', ')+' pluses. The exact count identifies this deck.'):'There are '+(r+1)+' possible decks with this same record. Can any rule pick the right one every time?';
+ el('cards').replaceChildren();
+ if(!openCount)return;
+ classes.forEach((w,i)=>{
+  const card=document.createElement('div');card.className='card'+(counts[i]?'':' empty');
+  const t=document.createElement('code');for(const s of [w.slice(0,3),w.slice(3)]){const span=document.createElement('span');span.textContent=showWords(s);t.append(span)}
+  const count=document.createElement('span');count.className='count';count.textContent='× '+counts[i];card.append(t,count);el('cards').append(card);
+ });
+ el('summary').textContent=(a===b?'Both observers are balanced. This is the unique fair distribution at the optimum.':'Bob’s results lean toward '+(b>a?'plus':'minus')+'.')+' The other 56 card types have zero copies. Card order is irrelevant.';
+}
+function size(s){
+ r=s;j=0;el('which').replaceChildren();
+ for(let i=0;i<=r;i++)el('which').add(new Option(String.fromCharCode(65+i),String(i)));
+ document.querySelectorAll('[data-r]').forEach(k=>k.setAttribute('aria-pressed',String(Number(k.dataset.r)===r)));
+ draw();
+}
+document.querySelectorAll('[data-r]').forEach(k=>k.onclick=()=>size(Number(k.dataset.r)));
+el('next').onclick=()=>{j=(j+1)%(r+1);draw()};
+el('which').onchange=e=>{j=Number(e.target.value);draw()};
+el('reveal').onclick=()=>{openCount=!openCount;draw()};
+el('reset').onclick=()=>{openCount=false;size(1)};
+size(1);
+</script>
+</html>
