@@ -122,4 +122,11 @@ $('opposite').onclick=()=>{bits.forEach((v,i)=>bits[i]=!v);refresh()};
 $('clear').onclick=()=>{bits.fill(false);receipt=false;refresh()};
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{policy=+b.dataset.p;refresh()});
 headline();visit(0);
+</script><script>
+if (location.protocol === 'https:' && location.hostname === 'grativy6.github.io') {
+  for (const link of document.querySelectorAll('footer a[href]')) {
+    const name = link.getAttribute('href');
+    if (/^[\w.-]+\.(md|lean)$/.test(name)) link.href = 'https://github.com/Grativy6/peer-review/blob/main/universal-set/finished-math/' + name;
+  }
+}
 </script></body></html>

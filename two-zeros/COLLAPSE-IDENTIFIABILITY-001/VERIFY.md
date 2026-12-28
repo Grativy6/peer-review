@@ -1,6 +1,6 @@
 # Source boundaries and verification
 
-[Overview](README.md) · [Facilitator protocol](PROTOCOL.md) · [Practice](play.html)
+[Overview](README.md) · [Facilitator protocol](PROTOCOL.md) · [Practice](https://grativy6.github.io/peer-review/two-zeros/COLLAPSE-IDENTIFIABILITY-001/play.html)
 
 ## Which equations are being tested?
 

@@ -4,7 +4,7 @@
 
 [**Download the experiment (ZIP)**](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/two-pumps.zip) · [Lean proof](Alarm.lean) · [Python replay](check.py)
 
-Extract the ZIP and open `WhichAlarm.html` in a browser. The switch works offline. You can also play on paper below.
+[Try the switch](https://grativy6.github.io/peer-review/two-zeros/two-pumps/WhichAlarm.html) in your browser. For offline use, extract the ZIP and open `WhichAlarm.html`. You can also play on paper below.
 
 ## Try it before looking at the answer
 

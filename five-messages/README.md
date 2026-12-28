@@ -4,7 +4,7 @@
 
 With two bits of memory, the best decoder of Shannon’s five messages gets 19 out of 20 equally likely histories right. For zero error, the first reader needs five distinct states, costing three fixed-width bits. Change when a question can be asked and **a one-bit reply** can suffice.
 
-[Try the 20 histories](explore.html) · [Proof and decoding rules](PROOFS.md) · [Sources and replay](VERIFY.md) · [Lean examples](Check.lean)
+[Try the 20 histories](https://grativy6.github.io/peer-review/five-messages/explore.html) · [Proof and decoding rules](PROOFS.md) · [Sources and replay](VERIFY.md) · [Lean examples](Check.lean)
 
 ## The channel
 

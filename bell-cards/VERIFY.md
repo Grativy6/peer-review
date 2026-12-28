@@ -4,7 +4,7 @@
 
 ## Reproduce the example
 
-Open [explore.html](explore.html) locally with JavaScript enabled. **Next deck** changes the hidden card counts. **Reveal Bob’s count** shows his individual result and the complete multiset. Try 16, then 32.
+Open [the experiment](https://grativy6.github.io/peer-review/bell-cards/explore.html) with JavaScript enabled. **Next deck** changes the hidden card counts. **Reveal Bob’s count** shows his individual result and the complete multiset. Try 16, then 32.
 
 From this directory run the independent arithmetic implementation with Python 3.10 or newer. It uses the standard library.
 

@@ -6,7 +6,7 @@ Claude (Anthropic), [*A counterexample to the invariant subspace problem on* $\e
 
 The key distinction occurs in the last comparison. On the page, the old operator acts on all the new copies. In Lean, its zero extension vanishes off the old space. The two extensions agree on the old space and differ by the full operator norm on the enlarged one. The proof needs control on specific vectors. Both routes supply it.
 
-[Experiment](explore.html) · [Derivation and bounds](proof.md) · [Reproduction and scope](VERIFY.md)
+[Experiment](https://grativy6.github.io/peer-review/which-copy/explore.html) · [Derivation and bounds](proof.md) · [Reproduction and scope](VERIFY.md)
 
 This was sequential AI-assisted self-review by Hearthline for Chris Pang. No separate reviewer or special model settings were requested. Execution settings beyond the available session were unrecorded. The review covers the front matter, §§1–7, AI statement and bibliography of the pinned single-file manuscript. Source preparation was lexical. I inspected definitions and computations in the source and read the bibliography for context. I did not authenticate the bibliography or historical claims, typeset the paper, rebuild Mathlib, or run a second kernel.
 

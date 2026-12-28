@@ -11,7 +11,7 @@ The Department is delighted to announce that the following message is real.
 'FinishedMath.consciousness_is_resolved' does not depend on any axioms
 ~~~
 
-[Visit the front desk](explore.html) · [Download the offline experiment](https://github.com/Grativy6/peer-review/raw/refs/heads/main/universal-set/finished-math.zip) · [Read the Lean file](FinishedMath.lean) · [Replay all 17 checks](VERIFY.md)
+[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html) · [Download the offline experiment](https://github.com/Grativy6/peer-review/raw/refs/heads/main/universal-set/finished-math.zip) · [Read the Lean file](FinishedMath.lean) · [Replay all 17 checks](VERIFY.md)
 
 ## Please attach proof of the thing you would like proved
 

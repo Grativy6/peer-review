@@ -2,7 +2,7 @@
 
 **Suppose I give you every subset comparison in an entire universe of sets. Can you tell whether one particular set belongs to itself?**
 
-[Light up the 17 × 17 board](explore.html) · [Seventeen checks](report.md) · [Proof](proof.md) · [Lean replay](VERIFY.md) · [For the verification discussion](reviewer-note.md)
+[Light up the 17 × 17 board](https://grativy6.github.io/peer-review/universal-set/explore.html) · [Seventeen checks](report.md) · [Proof](proof.md) · [Lean replay](VERIFY.md) · [For the verification discussion](reviewer-note.md)
 
 A set is always a subset of itself. Whether it is a *member* of itself is a different question. In ordinary ZF, Foundation excludes self-membership. Here we work in W. V. Quine’s [New Foundations](https://plato.stanford.edu/entries/quine-nf/), abbreviated NF. Its universal set contains itself, and its empty set does not.
 
@@ -34,7 +34,7 @@ That gives $2^{289}$ diagrams with one identical inclusion record. If the reader
 
 ## Try it
 
-Open [explore.html](explore.html) in a browser. The left panel spells **17** in membership arrows. Invert all the answers or draw a cycle. The right panel never changes. Switch to three sets to inspect a smaller example. The display computes the finite switches in the proof. **It is not a finite model of NF.**
+Open [the experiment](https://grativy6.github.io/peer-review/universal-set/explore.html) in a browser. The left panel spells **17** in membership arrows. Invert all the answers or draw a cycle. The right panel never changes. Switch to three sets to inspect a smaller example. The display computes the finite switches in the proof. **It is not a finite model of NF.**
 
 There is a useful repair. Tell the reader which singleton belongs to which object. Then
 

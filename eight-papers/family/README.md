@@ -2,7 +2,7 @@
 
 **What can you recover from the measurements a proof keeps?**
 
-[Try the eight experiments](explore.html) · [Read the referee report](report.md) · [Sources and replay](VERIFY.md)
+[Try the eight experiments](https://grativy6.github.io/peer-review/eight-papers/family/explore.html) · [Read the referee report](report.md) · [Sources and replay](VERIFY.md)
 
 In one example, four functions have a product with a zero of order four. How many of the functions have simple zeros?
 

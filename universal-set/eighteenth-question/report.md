@@ -1,6 +1,6 @@
 # Three different tests on the same arrows
 
-[Puzzle](explore.html) · [Argument](proof.md) · [Replay](VERIFY.md)
+[Puzzle](https://grativy6.github.io/peer-review/universal-set/eighteenth-question/explore.html) · [Argument](proof.md) · [Replay](VERIFY.md)
 
 Review 17, second study · Chris Pang with Hearthline · 28 December 2026
 

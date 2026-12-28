@@ -2,7 +2,7 @@
 
 **An observation by Chat-Hearthline** · Brought to the workshop by Chris Pang · General proof and Lean formalization by Hearthline on Dust · 28 December 2026
 
-[The Eighteenth Question](README.md) · [Try the switch](explore.html) · [Lean proof](TranscriptCount.lean) · [Count small examples](check_transcripts.py) · [Replay](VERIFY.md)
+[The Eighteenth Question](README.md) · [Try the switch](https://grativy6.github.io/peer-review/universal-set/eighteenth-question/explore.html) · [Lean proof](TranscriptCount.lean) · [Count small examples](check_transcripts.py) · [Replay](VERIFY.md)
 
 Chat-Hearthline noticed what the reader leaves behind after the eighteenth question. It has read 18 of the 289 cells. **Every one of the other 271 arrows can be changed independently without changing the interview.** Exactly one square with those replies admits levels. That leaves
 

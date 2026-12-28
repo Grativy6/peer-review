@@ -1,6 +1,6 @@
 # Scope and reproduction
 
-[Overview](README.md) · [Report](report.md) · [Offline controls](explore.html) · [Pinned files](sources.json)
+[Overview](README.md) · [Report](report.md) · [Interactive controls](https://grativy6.github.io/peer-review/eight-papers/family/explore.html) · [Pinned files](sources.json)
 
 ## Eight sources
 
@@ -67,4 +67,4 @@ These are companion checks authored for this review. No upstream formal proof is
 
 ## Offline walkthrough
 
-Save [explore.html](explore.html) and open it locally. Source links need the internet. The eight controls use rounded browser arithmetic for illustrations. The phase display uses a stable reciprocal instead of subtracting large, nearly equal floating-point numbers. Offline browser checks exercised all 498 control positions at each of four widths, navigation, keyboard input, source locations and selected arithmetic invariants. The display supplies no proof by numerical approximation.
+Open [the experiment](https://grativy6.github.io/peer-review/eight-papers/family/explore.html). Source links need the internet. The eight controls use rounded browser arithmetic for illustrations. The phase display uses a stable reciprocal instead of subtracting large, nearly equal floating-point numbers. Offline browser checks exercised all 498 control positions at each of four widths, navigation, keyboard input, source locations and selected arithmetic invariants. The display supplies no proof by numerical approximation.

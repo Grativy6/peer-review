@@ -1,6 +1,6 @@
 # What the two energy balances determine
 
-[Review](README.md) · [Experiment](explore.html) · [Verification](VERIFY.md)
+[Review](README.md) · [Experiment](https://grativy6.github.io/peer-review/two-flashes/explore.html) · [Verification](VERIFY.md)
 
 ## The 1905 calculation
 

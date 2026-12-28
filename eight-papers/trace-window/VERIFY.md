@@ -1,6 +1,6 @@
 # Evidence and replay
 
-[One row](README.md) · [Mathematical argument](PROOFS.md) · [Offline experiment](explore.html)
+[One row](README.md) · [Mathematical argument](PROOFS.md) · [Experiment](https://grativy6.github.io/peer-review/eight-papers/trace-window/explore.html)
 
 ## Scope
 
@@ -21,7 +21,7 @@ Run `python3 -B check.py` from this directory. No packages are needed. [The prog
 
 * For each allowance $s/100$, $1\le s\le25$, each degree from 1 to 39 and both precision powers, test feasibility. Of 1,950 cases, 1,850 have explicit interior parameter choices and 100 are excluded. The two smallest degree budgets at $s=1$ also have Lean proofs.
 * For words of one to twelve bits use each power-of-two divisor of the word count. Direct evaluation checks 98,304 word cases. For the affine barrier and quadratic remainder the program checks 2,056 rational inputs. The full real inequalities are in Lean.
-* Save [explore.html](explore.html) and open it locally. At each of four widths, offline browser tests replayed every budget and all nine rounding settings. The controls count derivatives and source sides. A graph side can contain many vertices.
+* Open [the experiment](https://grativy6.github.io/peer-review/eight-papers/trace-window/explore.html). At each of four widths, offline browser tests replayed every budget and all nine rounding settings. The controls count derivatives and source sides. A graph side can contain many vertices.
 
 ## Formal checks
 

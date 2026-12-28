@@ -2,7 +2,7 @@
 
 **Chris Pang · with Hearthline** · Independent review 02 · 20 December 2026
 
-[AutoformBench v1, Arnal et al.](https://arxiv.org/html/2611.33165v1) · [Lean proof](FourthRun.lean) · [Python replay](check.py) · [Download the offline explorer](https://github.com/Grativy6/peer-review/raw/refs/heads/main/autoformbench/explore.html)
+[AutoformBench v1, Arnal et al.](https://arxiv.org/html/2611.33165v1) · [Lean proof](FourthRun.lean) · [Python replay](check.py) · [Move the slider](https://grativy6.github.io/peer-review/autoformbench/explore.html)
 
 AutoformBench ran two models three more times on 72 problems. For each model, all three repeats agreed on 69 problems. **How many of those 69 also matched the original run?**
 
@@ -71,7 +71,7 @@ A separate accounting check found [one $358.8273 cost record](https://github.com
 
 ## Reproduce
 
-**Explore.** Download [explore.html](https://github.com/Grativy6/peer-review/raw/refs/heads/main/autoformbench/explore.html) and open it locally. Each tile shows a hypothetical original outcome followed by three repeats. The slider changes which tasks succeeded originally, preserving the model’s totals. Choose either model and select a tile to read its history. [Inspect the source](explore.html).
+**Explore.** Open [the experiment](https://grativy6.github.io/peer-review/autoformbench/explore.html). Each tile shows a hypothetical original outcome followed by three repeats. The slider changes which tasks succeeded originally, preserving the model’s totals. Choose either model and select a tile to read its history. [HTML source](https://github.com/Grativy6/peer-review/blob/main/autoformbench/explore.html).
 
 **Check the arithmetic.** Run these commands from this directory using Python 3.9 or newer and Lean 4. The scripts use the Python standard library. The Lean file imports only a core module. The first command uses the table numbers transcribed in the script.
 

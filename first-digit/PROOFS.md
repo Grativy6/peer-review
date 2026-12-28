@@ -1,6 +1,6 @@
 # What ink commits us to
 
-[The experiment](explore.html) · [The review](README.md) · [Sources and checks](VERIFY.md)
+[The experiment](https://grativy6.github.io/peer-review/first-digit/explore.html) · [The review](README.md) · [Sources and checks](VERIFY.md)
 
 Fix an integer header and subtract it. A prefix is **safe for a window** if every possible residual in that closed window has **some** infinite continuation after the prefix. The continuation may depend on the residual. This order of quantifiers is the point of [Tail.Finishes and Tail.Commits](Finish.lean).
 

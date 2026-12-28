@@ -1,6 +1,6 @@
 # What the extra copy changes
 
-[Review](README.md) · [Try the controls](explore.html) · [Replay](VERIFY.md)
+[Review](README.md) · [Try the controls](https://grativy6.github.io/peer-review/which-copy/explore.html) · [Replay](VERIFY.md)
 
 Write the reading as $\operatorname{Re}\langle Ax,y\rangle$, linear in the first variable as in the [paper](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L41-L48). Mathlib writes the same scalar with $y$ first. The absolute value estimates below also apply before taking real parts.
 

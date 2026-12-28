@@ -1,6 +1,6 @@
 # Reading and replaying the review
 
-[Review](README.md) · [Proofs](PROOFS.md) · [Experiment](explore.html)
+[Review](README.md) · [Proofs](PROOFS.md) · [Experiment](https://grativy6.github.io/peer-review/first-digit/explore.html)
 
 ## Source trail
 
@@ -10,7 +10,7 @@
 
 ## Quick checks
 
-Download [explore.html](explore.html) and open the saved file in a browser with JavaScript and BigInt. Everything runs locally. The ruler magnifies the last interval. It shows a possible continuation in each direction, with the new midpoint still inside all the earlier reports. The signed display uses just the current report with header zero.
+Open [the experiment](https://grativy6.github.io/peer-review/first-digit/explore.html) in a browser with JavaScript and BigInt. Everything runs locally. The ruler magnifies the last interval. It shows a possible continuation in each direction, with the new midpoint still inside all the earlier reports. The signed display uses just the current report with header zero.
 
 From this directory, run the independent finite tests with Python 3. No other packages are needed.
 

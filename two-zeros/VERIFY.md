@@ -58,7 +58,7 @@ The seven reports passed with the same axiom set. These are algebra and derivati
 
 ## Browser files
 
-Open [Queen.html](Queen.html) or [TwoStarts.html](TwoStarts.html) locally. In GitHub’s file view use **Download raw file** first. Both work offline. Automated checks at 320, 390 and 960 pixels covered all 168 curve settings, nine handoff/replay combinations and 21 instrument thresholds. The visualizations illustrate the proofs. The displayed trajectories are exact for their small integer inputs.
+Open [the Red Queen](https://grativy6.github.io/peer-review/two-zeros/Queen.html) or [the two histories](https://grativy6.github.io/peer-review/two-zeros/TwoStarts.html) in your browser. Both work offline. Automated checks at 320, 390 and 960 pixels covered all 168 curve settings, nine handoff/replay combinations and 21 instrument thresholds. The visualizations illustrate the proofs. The displayed trajectories are exact for their small integer inputs.
 
 ## Provenance
 

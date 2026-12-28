@@ -4,7 +4,7 @@
 
 ## Quick check
 
-Open [explore.html](explore.html) locally. If your browser shows the HTML source, save the raw file first. It needs no network access. With Python 3.10 or newer, run
+Open [the experiment](https://grativy6.github.io/peer-review/which-copy/explore.html). It needs no network access. With Python 3.10 or newer, run
 
 ~~~sh
 python3 -B check.py

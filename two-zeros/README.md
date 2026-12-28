@@ -8,19 +8,19 @@ This is a focused review of two parts of Matthew C. Wright’s EFMW work. We dis
 
 ## Who won? · December 27 follow-up
 
-[Download the five-card experiment](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/COLLAPSE-IDENTIFIABILITY-001/play.html) · [Read the math](COLLAPSE-IDENTIFIABILITY-001/README.md) · [Run a session](COLLAPSE-IDENTIFIABILITY-001/PROTOCOL.md) · [Facilitator ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/COLLAPSE-IDENTIFIABILITY-001.zip)
+[Play the five-card experiment](https://grativy6.github.io/peer-review/two-zeros/COLLAPSE-IDENTIFIABILITY-001/play.html) · [Read the math](COLLAPSE-IDENTIFIABILITY-001/README.md) · [Run a session](COLLAPSE-IDENTIFIABILITY-001/PROTOCOL.md) · [Facilitator ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/COLLAPSE-IDENTIFIABILITY-001.zip)
 
 Three histories produce the same final state. Can you tell which one minimized the loss? COLLAPSE-IDENTIFIABILITY-001 scores the output, the minimizing set, the stated rule and when to commit. Save the HTML file and open it in a browser. For a fresh participant, give only [the current card](COLLAPSE-IDENTIFIABILITY-001/first-card.txt) and keep the answer key with the facilitator.
 
 ## Which alarm earned the repair? · December 27 follow-up
 
-[Try the two-pump puzzle](two-pumps/README.md) · [Download the experiment (ZIP)](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/two-pumps.zip) · [Lean proof](two-pumps/Alarm.lean) · [Python replay](two-pumps/check.py)
+[Play the two-pump puzzle](https://grativy6.github.io/peer-review/two-zeros/two-pumps/WhichAlarm.html) · [Read the argument](two-pumps/README.md) · [Download the experiment (ZIP)](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/two-pumps.zip) · [Lean proof](two-pumps/Alarm.lean) · [Python replay](two-pumps/check.py)
 
 One monitor warns about Peach, another about Plum. The evaluator can tell you how many pumps ran with and without repairs. Can you decide where to use the only spare part? This worked example explores the early-warning hypothesis in the EFMW paper on Recursive Transformational Function.
 
 ## 1. Does the Red Queen stop?
 
-[Download the curve comparison](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/Queen.html) · [Local file](Queen.html)
+[Compare the curves](https://grativy6.github.io/peer-review/two-zeros/Queen.html) · [HTML source](https://github.com/Grativy6/peer-review/blob/main/two-zeros/Queen.html)
 
 Take capacity 2, constant disorder 1 and unit gains. Start at coherence 1.
 
@@ -36,7 +36,7 @@ The catalogue’s growth term is $\alpha C(1-C/K)$. The helper uses $\alpha C(K-
 
 ## 2. Where did 12 come from?
 
-[Download the two histories](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/TwoStarts.html) · [Local file](TwoStarts.html)
+[Compare the two histories](https://grativy6.github.io/peer-review/two-zeros/TwoStarts.html) · [HTML source](https://github.com/Grativy6/peer-review/blob/main/two-zeros/TwoStarts.html)
 
 In `86 and 88 of [Consistency Revision 1](https://enuminous.substack.com/p/the-monolithic-equations-consistency), an exact zero invokes an external seed. Try the rule with multiplier 2 and seed 3 instead of the much larger golden-ratio multiplier. If the input is zero, replace it with twice the seed. Then double the result.
 

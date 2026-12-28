@@ -1,6 +1,6 @@
 # Writing any finite membership diagram into one inclusion order
 
-[The puzzle](README.md) · [Interactive square](explore.html) · [Proof interfaces](reviewer-note.md) · [Reproduction](VERIFY.md)
+[The puzzle](README.md) · [Interactive square](https://grativy6.github.io/peer-review/universal-set/explore.html) · [Proof interfaces](reviewer-note.md) · [Reproduction](VERIFY.md)
 
 ## Claim and quantifiers
 

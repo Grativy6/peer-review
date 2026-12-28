@@ -1,6 +1,6 @@
 # Sources and replay
 
-[Review](README.md) · [Proof details](PROOFS.md) · [Offline experiment](explore.html)
+[Review](README.md) · [Proof details](PROOFS.md) · [Experiment](https://grativy6.github.io/peer-review/two-flashes/explore.html)
 
 Checked 26 December 2026. This is a focused mathematical and textual review. No laboratory experiment, full historical survey or priority claim is intended.
 
@@ -61,4 +61,4 @@ The local run used the installed compiler and built libraries directly. All four
 
 ## Try the display
 
-Download [explore.html](explore.html) using GitHub’s **Download raw file** button and open it locally. There are no external dependencies. At 320, 390 and 960 pixels we checked all 361 integer headings in the plane, and 181 integer tilts for six headings. Counting positions on the controls once gives 1,441 settings at each width. A separate calculation used three-vector dot products and computed residual energy from invariant mass and momentum. These finite display tests supplement the general proof.
+Open [the experiment](https://grativy6.github.io/peer-review/two-flashes/explore.html) in your browser. There are no external dependencies. At 320, 390 and 960 pixels we checked all 361 integer headings in the plane, and 181 integer tilts for six headings. Counting positions on the controls once gives 1,441 settings at each width. A separate calculation used three-vector dot products and computed residual energy from invariant mass and momentum. These finite display tests supplement the general proof.

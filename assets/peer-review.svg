@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 260" width="1140" height="260" role="img" aria-labelledby="brandTitle">
+<title id="brandTitle">Peer Review · Experiments, papers and proofs · Chris Pang with Hearthline</title>
+<rect width="1140" height="260" fill="#103e37" rx="22"/>
+<path d="M42 38h616M42 216h616" fill="none" stroke="#6c9b83"/>
+<g fill="#ffefd3" font-family="Georgia, 'Times New Roman',serif">
+<text x="39" y="145" font-size="106" letter-spacing="-4">Peer <tspan font-style="italic" fill="#ffc196">Review</tspan></text>
+<text x="46" y="191" font-size="24">Interactive experiments, papers &amp; proofs</text>
+</g>
+<path d="M557 96h67m-32-32v65m-23-55 47 47m-47 0 47-47" stroke="#f1c981" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M711 16q97-20 195-18c135-2 245 50 245 50v230H740Q599 160 711 16Z" fill="#24594f"/>
+<g transform="translate(690 -2) scale(.66)"><defs>
+  <linearGradient id="skin" x2=".2" y2="1"><stop stop-color="#ffbf76"/><stop offset=".62" stop-color="#ff9564"/><stop offset="1" stop-color="#f86d4e"/></linearGradient>
+  <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#bc6348" opacity=".43"/></pattern>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V6" stroke="#193f37" stroke-width="1.6" opacity=".38"/></pattern>
+  <path id="glint" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/>
+</defs>
+<g stroke="#183c36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M82 322a202 176 0 1 1 402 0" fill="#f4cc76" stroke="none"/>
+<path d="M86 300a195 165 0 0 1 95-174l-61 182m316-163a206 190 0 0 1 50 167h-44" fill="url(#hatch)" stroke="none"/>
+<g fill="#fff7de"><use href="#glint" transform="translate(101 157) scale(1.1)"/><use href="#glint" transform="translate(397 70)"/><use href="#glint" transform="translate(454 199) scale(.76)"/></g>
+<path d="M99 102l14 8m12-35 7 14m-3-43 3 5m295 63 11-12m-4 25 23-5m-46-18 4-19" stroke-width="3.5"/>
+<!-- Chair, sleeves and leaves -->
+<rect x="185" y="193" width="219" height="151" rx="39" fill="#408676"/>
+<path d="M196 292q28-71 116-78 55 3 76 83l-11 29H196Z" fill="#285b4f"/>
+<path d="M265 273l38 52 33-54" fill="#fff9e7"/>
+<path d="M290 94q-11-57 31-73" stroke-width="7"/>
+<path d="M292 81Q257 13 170 42q41 65 122 39Z" fill="#72ad77"/>
+<path d="M291 81q-54-31-101-34m55 16-23 7m46 1-9-19"/>
+<path d="M292 79q14-42 83-45-14 59-83 45Z" fill="#317562"/>
+<path d="M299 77q29-23 60-35" stroke="#ffdb86" stroke-width="2"/>
+<!-- Peach and glasses -->
+<path d="M288 86c-45-20-103-13-127 46-25 62 21 129 99 147 26 6 41 2 60-4 68-22 106-90 78-148-21-44-69-64-110-41Z" fill="url(#skin)" stroke-width="4"/>
+<path d="M282 84q-49 17-51 60" stroke="#a84a34"/>
+<path d="M172 129q14-27 45-35" stroke="#ffdc9c" stroke-width="9"/>
+<path d="M365 101c77 42 22 172-80 171 77-20 109-98 80-171Z" stroke="none" fill="url(#dots)"/>
+<path d="M161 200q12 44 51 51" stroke="#dc6849" stroke-width="6"/>
+<g fill="#ea604b" stroke="none"><ellipse cx="188" cy="210" rx="20" ry="9"/><ellipse cx="329" cy="207" rx="22" ry="10"/></g>
+<path d="M154 151l25 16m61-4q13-8 28 0m84-7 44-15" stroke-width="7"/>
+<g stroke-width="6" fill="#ffddb0" fill-opacity=".66">
+<circle cx="205" cy="170" r="38"/><circle cx="306" cy="166" r="42"/>
+</g>
+<g fill="#143e36" stroke="none"><ellipse cx="213" cy="179" rx="6" ry="11"/><ellipse cx="294" cy="174" rx="6" ry="11"/></g>
+<path d="M179 162q2-11 15-17m85 10q4-11 16-15" stroke="#fffbe8" stroke-width="6"/>
+<path d="M241 208q18 17 34-3m-85-87q12-5 22 2m77-9 23-3" stroke-width="4"/>
+<path d="M285 287q-41-27-42-3l2 18q0 12 40-7 34 16 39 7l2-23q-2-11-41 8" fill="#173e36"/>
+<circle cx="284" cy="291" r="8" fill="#347266"/>
+<!-- Desk and in-tray -->
+<path d="M78 304h417l54 52H14Z" fill="#edac64"/>
+<path d="M14 356h535v14H14z" fill="#cd7445"/>
+<path d="M14 361h535" stroke-width="1.6"/>
+<path d="M46 338h63m389 8h21M29 382h155m14 0h26m192 0h111" stroke-width="2"/>
+<path d="M65 306q22-65 83-54l61 66-58 24Z" fill="#327967"/>
+<path d="M131 281q-6 11 10 28l26-13-11-33Z" fill="#fff8df"/>
+<path d="M114 303l74-13 146 4 49 47-154 11Z" fill="#fff6de"/>
+<g transform="rotate(-6 245 323)">
+<path d="M178 290h159l31 48H203Z" fill="#fffdf2"/>
+<path d="M255 305h59m-54 8h48m-42 8h62" stroke-width="2"/>
+<path d="M212 325l48-4" stroke="#c84a36" stroke-width="2.5"/>
+</g>
+<path d="M351 325q-7-22 12-26c6-16 42-13 45 9s-9 22-36 22q-15 0-21-5Z" fill="#ff9f6a"/>
+<path d="M366 311q-6 5-5 14m20-16q-6 8-3 18"/>
+<!-- Rubber stamp -->
+<g transform="rotate(-14 160 260)">
+<path d="M146 251q1-11-11-26c-19-25 39-43 48-10q1 9-11 28l2 20h-27Z" fill="#af503b"/>
+<path d="M143 215q2-7 14-7" stroke="#ffbf79" stroke-width="4"/>
+<path d="M119 276h87v20h-87Z" fill="#9c4b38"/><path d="M123 296h79v8h-79Z" fill="#193d37"/>
+<path d="M130 276q6-15 23-16l22-1q16 0 20 17" fill="#eeb365"/>
+<path d="M138 271c-15 9-28 1-27-15 1-13 13-16 24-16 21-22 40-6 40 4-1 18-20 20-37 27Z" fill="#ffb173"/>
+<path d="M128 251q10-5 23-6m-20 15 24-7"/>
+</g>
+<path d="M86 246l-14-7m15-12-10-14m19 6-4-15" stroke-width="3.7"/>
+<!-- Files -->
+<path d="M405 227l94 5-12 85-86-8Z" fill="#fffbe9"/>
+<path d="M421 246l68 5m-70 6 55 4" stroke-width="2"/>
+<path d="M396 254h36l10 12h77l-15 70H396Z" fill="#679f85"/>
+<path d="M396 282h120l-12 54H396Z" fill="#317260"/>
+<path d="M407 286h104l-11 46h-93Z" fill="url(#hatch)" stroke="none"/>
+<path d="M425 293h60l-3 30h-60Z" fill="#fffbdf"/>
+<text x="453" y="316" fill="#183c36" stroke="none" style="font:bold 24px Georgia,serif;text-anchor:middle">17</text>
+<path d="M41 199q16-39 30-15c10 18-22 26-32-10" stroke-width="2"/>
+<path d="M480 81q11 39 39 11c16-22-16-25-24 1q-13 39-39 12" stroke-width="2.5"/>
+</g></g>
+</svg>

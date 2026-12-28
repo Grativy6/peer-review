@@ -1,6 +1,6 @@
 # Replay the two checks
 
-[Review](report.md) · [Pulse experiment](explore.html) · [Proof](proof.md) · [PECAN handoff](PECAN.md)
+[Review](report.md) · [Pulse experiment](https://grativy6.github.io/peer-review/first-flash/explore.html) · [Proof](proof.md) · [PECAN handoff](PECAN.md)
 
 ## 1. Printed characteristic curves
 
@@ -33,7 +33,7 @@ The last column tries offsets −3 through +3 at thresholds 64, 128 and 192. The
 
 ## 2. Signal example
 
-Open [explore.html](explore.html) locally. Start with the full pulse, choose **Short**, reveal the signed test, and move from 31 to 32. Browser checks exercised all 17 short-pulse settings, the initial two-interval control, signed-test control, darkness and reset.
+Open [the experiment](https://grativy6.github.io/peer-review/first-flash/explore.html). Start with the full pulse, choose **Short**, reveal the signed test, and move from 31 to 32. Browser checks exercised all 17 short-pulse settings, the initial two-interval control, signed-test control, darkness and reset.
 
 ~~~sh
 python3 -B pulse.py

@@ -1,6 +1,6 @@
 # Where did 12 come from?
 
-[Review 08](README.md) · [Try both histories](TwoStarts.html) · [Lean replay](VERIFY.md)
+[Review 08](README.md) · [Try both histories](https://grativy6.github.io/peer-review/two-zeros/TwoStarts.html) · [Lean replay](VERIFY.md)
 
 Start with a machine that doubles numbers. If the input is exactly zero, first replace it with twice a known seed. For seed 3, both inputs 0 and 6 produce 12, then 24 and 48. Was the seed used?
 

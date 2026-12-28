@@ -1,6 +1,6 @@
 # Summary
 
-[Overview](README.md) · [Eight experiments](explore.html) · [Verification](VERIFY.md)
+[Overview](README.md) · [Eight experiments](https://grativy6.github.io/peer-review/eight-papers/family/explore.html) · [Verification](VERIFY.md)
 
 **Scope.** We checked selected steps in each of the eight December 25, 2026 manuscripts in OpenAI’s Family 387, at [revision 0364b3e](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15). The underlying claim identifies a central order and leading coefficient for abelian varieties over number fields. The argument brings together Artin zeros, synthetic cohomology, arithmetic volumes and a cancellation estimate for Frobenius traces. A final paper separates individual twists.
 

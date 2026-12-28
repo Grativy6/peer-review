@@ -2,7 +2,7 @@
 
 **Two sensors agree on the gain magnitude at every frequency. Both catch a full flash. Cut the flash in half and only one catches it.**
 
-[Try the offline experiment](explore.html) · [Review of the 1948 letter](report.md) · [Exact boundary](proof.md) · [For PECAN](PECAN.md) · [Verification](VERIFY.md)
+[Try the experiment](https://grativy6.github.io/peer-review/first-flash/explore.html) · [Review of the 1948 letter](report.md) · [Exact boundary](proof.md) · [For PECAN](PECAN.md) · [Verification](VERIFY.md)
 
 ## The two contacts
 
@@ -25,7 +25,7 @@ Here is a teaching model that keeps the question small. Each path adds three del
 
 Each full trace is the sum of its short trace and a copy shifted one interval. The peak on A is higher for the long flash. It is lower for the short one.
 
-In [the controls](explore.html), choose **Short**, then **Reveal the signed test**. The two paths have equal magnitudes but opposite signs at one calibrated frequency. Move the slider from 31 to 32. At 32 the magnitude record alone settles the decision.
+In [the controls](https://grativy6.github.io/peer-review/first-flash/explore.html), choose **Short**, then **Reveal the signed test**. The two paths have equal magnitudes but opposite signs at one calibrated frequency. Move the slider from 31 to 32. At 32 the magnitude record alone settles the decision.
 
 **One bit is enough in this model.** It tells us whether the response to a synchronized alternating input is positive or negative. It does not reconstruct an arbitrary sensor or tell us whether an unknown real flash happened.
 

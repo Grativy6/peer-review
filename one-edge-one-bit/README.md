@@ -3,7 +3,7 @@
 **Review 03 · Christopher D. Pang with Hearthline · 21 December 2026**  
 An independent technical note on [Written on the Wall II, conjecture 392f](https://github.com/google-deepmind/formal-conjectures/blob/280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6/FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean#L35-L77) in Google DeepMind’s *Formal Conjectures*.
 
-[Try the offline explorer](https://github.com/Grativy6/peer-review/raw/refs/heads/main/one-edge-one-bit/explore.html) · [Graph construction](construction.md) · [Lean theorems](OneEdge/Cost.lean) · [Reproduce](#reproduce) · [Prior work](#prior-work)
+[Try the explorer](https://grativy6.github.io/peer-review/one-edge-one-bit/explore.html) · [Graph construction](construction.md) · [Lean theorems](OneEdge/Cost.lean) · [Reproduce](#reproduce) · [Prior work](#prior-work)
 
 Mark 87 vertices in a graph of 163 so that every unmarked vertex has at least two marked neighbors. No smaller set works. Cut one edge. **The very same 87 vertices are still optimal.** But the proposed upper bound drops from 162 to 86.
 
@@ -95,7 +95,7 @@ This bit helps decide membership in $X$. The proposed inequality still fails on 
 
 ![In a 19-vertex graph three observers sit below three pairs of tips. Only the middle tips are joined. Observers A and C belong to X, while B does not.](branches.svg)
 
-*Each dotted gap can be closed independently. The three observers keep their readings while their three answers range over all eight binary strings. Try the switches in the [offline explorer](https://github.com/Grativy6/peer-review/raw/refs/heads/main/one-edge-one-bit/explore.html).*
+*Each dotted gap can be closed independently. The three observers keep their readings while their three answers range over all eight binary strings. Try the switches in the [explorer](https://grativy6.github.io/peer-review/one-edge-one-bit/explore.html).*
 
 For $k\ge1$ start with a path $p_0,\ldots,p_{k+3}$. At each $p_{i+1}$, for $1\le i\le k$, attach four vertices with edges
 

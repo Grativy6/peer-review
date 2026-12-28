@@ -1,6 +1,6 @@
 # What the first reader must keep
 
-[Review](README.md) · [Experiment](explore.html) · [Verification](VERIFY.md)
+[Review](README.md) · [Experiment](https://grativy6.github.io/peer-review/five-messages/explore.html) · [Verification](VERIFY.md)
 
 Use arithmetic modulo 5. Each input $i$ can produce $i$ or $i+1$. Two inputs are confusable if they have a possible output in common. Here that means equality or adjacency on the five-cycle. Two words are confusable when both coordinate pairs are confusable, since the two uses have product support.
 

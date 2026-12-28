@@ -2,7 +2,7 @@
 
 **I give you nine correlations, all three of Alice’s counts and the size of the deck. Can you tell me how often Bob got a plus?**
 
-[Try the deck switch](explore.html) · [Read the Bell review](report.md) · [See the proof](proof.md) · [Replay the checks](VERIFY.md)
+[Try the deck switch](https://grativy6.github.io/peer-review/bell-cards/explore.html) · [Read the Bell review](report.md) · [See the proof](proof.md) · [Replay the checks](VERIFY.md)
 
 ## The missing count
 

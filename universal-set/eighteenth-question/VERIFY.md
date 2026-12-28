@@ -2,7 +2,7 @@
 
 [Introduction](README.md) · [What was reviewed](report.md) · [Proof](proof.md) · [Navigation](MAP.md)
 
-Open [explore.html](explore.html) locally. It uses no remote assets or runtime dependencies. Coordinates in the puzzle start at 1. The source uses indices starting at 0.
+Open [the experiment](https://grativy6.github.io/peer-review/universal-set/eighteenth-question/explore.html). It uses no remote assets or runtime dependencies. Coordinates in the puzzle start at 1. The source uses indices starting at 0.
 
 ## Finite cross-check
 

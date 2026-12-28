@@ -1,6 +1,6 @@
 # The Department of Finished Mathematics · Review 17
 
-[Parody](README.md) · [Desk](explore.html) · [Replay](VERIFY.md)
+[Parody](README.md) · [Desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html) · [Replay](VERIFY.md)
 
 ## Human notes
 

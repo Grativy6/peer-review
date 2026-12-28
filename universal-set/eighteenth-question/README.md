@@ -2,7 +2,7 @@
 
 **Can you reconstruct a 289-arrow picture from 18 answers and still miss a mistake?**
 
-[Play the puzzle](explore.html) · [Proof by hand](proof.md) · [Reading and review](report.md) · [Replay](VERIFY.md) · [The sine example](explore.html#sine)
+[Play the puzzle](https://grativy6.github.io/peer-review/universal-set/eighteenth-question/explore.html) · [Proof by hand](proof.md) · [Reading and review](report.md) · [Replay](VERIFY.md) · [The sine example](https://grativy6.github.io/peer-review/universal-set/eighteenth-question/explore.html#sine)
 
 Chris Pang and Hearthline · Peer review 17 · Set theory · 28 December 2026
 

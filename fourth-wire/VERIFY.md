@@ -1,6 +1,6 @@
 # Sources and verification
 
-[Review](README.md) · [Mathematics](PROOFS.md) · [Try the bench](explore.html)
+[Review](README.md) · [Mathematics](PROOFS.md) · [Try the bench](https://grativy6.github.io/peer-review/fourth-wire/explore.html)
 
 **Verdict on equation (9) for one output. Proved as written.** We retain the independence assumption and the common intended bit. We give a counterexample to replacing full independence by all three-flag product tables. That weaker test is our question.
 
@@ -25,7 +25,7 @@ python3 -B check.py
 
 The conditional challenge tests all 289 ordered pairs from the 17 input mixtures $i/16$ for $i=0,\ldots,16$. There are 17 coincidences at the chosen setting and 272 separations after a change. At 25% ones the script enumerates all 65,536 Boolean monitors on the 16 raw patterns for the endpoint decks. Exactly two complementary rules attain the maximum absolute rate gap of $4/128$. These finite checks are separate from the continuous proofs.
 
-Save [explore.html](explore.html) and open it locally with JavaScript enabled. The display uses exactly representable binary fractions. Offline tests at widths 320, 390, 795 and 1080 checked 3,400 displayed values at each width against the Python calculation. Both modes, all slider stops, four hidden-flag choices, reset, keyboard controls and the reveal were exercised.
+Open [the experiment](https://grativy6.github.io/peer-review/fourth-wire/explore.html) with JavaScript enabled. The display uses exactly representable binary fractions. Offline tests at widths 320, 390, 795 and 1080 checked 3,400 displayed values at each width against the Python calculation. Both modes, all slider stops, four hidden-flag choices, reset, keyboard controls and the reveal were exercised.
 
 ## Lean replay
 

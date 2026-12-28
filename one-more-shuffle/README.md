@@ -4,7 +4,7 @@
 
 With four cards we get an exact yes. With six, the magician can keep **29/32** of the advantage after the first shuffle. In the long run the ratio tends to **1/2** in both games, and in the 52-card example that inspired them.
 
-[Play all 32 deals offline](explore.html) · [Proofs](PROOFS.md) · [Sources and replay](VERIFY.md) · [Lean client](Check.lean)
+[Play all 32 deals](https://grativy6.github.io/peer-review/one-more-shuffle/explore.html) · [Proofs](PROOFS.md) · [Sources and replay](VERIFY.md) · [Lean client](Check.lean)
 
 In [*Trailing the Dovetail Shuffle to Its Lair*](https://www.stat.berkeley.edu/users/aldous/157/Papers/bayer_diaconis.pdf#page=6), Dave Bayer and Persi Diaconis discuss a card trick by Charles Jordan. On page 298 they report a pattern in the magician’s advantage after many shuffles. This review gives a proof for the experiment where the spectator moves a card **after** the shuffles. We also check the tables behind the famous seven-shuffles calculation.
 

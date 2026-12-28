@@ -1,6 +1,6 @@
 # Checking the erasure experiment
 
-[Puzzle](README.md) · [Mathematical argument](PROOFS.md) · [Control panel](explore.html)
+[Puzzle](README.md) · [Mathematical argument](PROOFS.md) · [Control panel](https://grativy6.github.io/peer-review/eight-papers/erasure/explore.html)
 
 ## Scope and sources
 
@@ -10,7 +10,7 @@
 
 ## Arithmetic replay
 
-Open the saved [experiment](explore.html) locally. To check the finite cases, use Python 3 with its standard library in this directory.
+Open the [experiment](https://grativy6.github.io/peer-review/eight-papers/erasure/explore.html) in your browser. To check the finite cases, use Python 3 with its standard library in this directory.
 
 ~~~sh
 python3 -B check.py

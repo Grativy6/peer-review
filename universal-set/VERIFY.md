@@ -4,7 +4,7 @@
 
 ## First minute
 
-Open [explore.html](explore.html) locally. Python 3.10 or later runs the finite check with no dependencies.
+Open [the experiment](https://grativy6.github.io/peer-review/universal-set/explore.html). Python 3.10 or later runs the finite check with no dependencies.
 
 ~~~sh
 python3 -B check.py

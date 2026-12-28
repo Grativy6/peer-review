@@ -1,6 +1,6 @@
 # What the four statistics determine
 
-[Review](README.md) · [Explorer](explore.html) · [Checks and source versions](VERIFY.md)
+[Review](README.md) · [Explorer](https://grativy6.github.io/peer-review/four-tours/explore.html) · [Checks and source versions](VERIFY.md)
 
 ## Why 24 choices suffice
 

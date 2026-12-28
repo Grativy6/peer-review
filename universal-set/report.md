@@ -2,7 +2,7 @@
 
 **Review 17 · Seventeen sets** · Chris Pang with Hearthline · 28 December 2026
 
-[Experiment](explore.html) · [Information theorem](proof.md) · [Cross-project check](reviewer-note.md) · [Versions and replay](VERIFY.md)
+[Experiment](https://grativy6.github.io/peer-review/universal-set/explore.html) · [Information theorem](proof.md) · [Cross-project check](reviewer-note.md) · [Versions and replay](VERIFY.md)
 
 We followed one question through a collection of set-theory papers and proof libraries. What survives when membership is represented by a different language, a restricted set of tests, or just the inclusion order?
 

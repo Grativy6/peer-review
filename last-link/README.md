@@ -4,7 +4,7 @@
 
 Yes. In the five-dimensional example below, every polynomial gives the same reading at the chosen pair of vectors before and after the change. The optimum nevertheless drops from **1 to ½**. What changed is which polynomials obey the operator-norm budget.
 
-[Try the offline example](explore.html) · [Lean proof](LastLink.lean) · [Importing checks](Check.lean) · [Exact arithmetic](check.py)
+[Try the example](https://grativy6.github.io/peer-review/last-link/explore.html) · [Lean proof](LastLink.lean) · [Importing checks](Check.lean) · [Exact arithmetic](check.py)
 
 ## What this checks
 
@@ -68,7 +68,7 @@ So the missing datum in this family is $\|T^3\|$. The two endpoint examples have
 
 ## Reproduce
 
-The offline example opens directly in a browser. The optional Python check uses only the standard library. It builds the matrices over the rationals, checks the column Gram matrices, the two witnesses and 165 scaled examples.
+The example opens directly in a browser and also works offline. The optional Python check uses only the standard library. It builds the matrices over the rationals, checks the column Gram matrices, the two witnesses and 165 scaled examples.
 
 ```sh
 python3 -B check.py

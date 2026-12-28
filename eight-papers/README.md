@@ -19,15 +19,15 @@ Keep six edges. The source has four coordinates, with arithmetic modulo eleven. 
 
 The low part at 4 is determined for every input. Edge 8 can take eleven values. Restore edge 4 and edge 8 is determined too. The same evidence can answer one question exactly and leave a different one completely open.
 
-[**Download the edge experiment**](https://github.com/Grativy6/peer-review/raw/refs/heads/main/eight-papers/erasure/explore.html). Save the HTML file and open it locally. Try keeping edges 1, 3, 4 and 8. Even with both special readings present, the second edge can remain hidden.
+[**Switch the edges**](https://grativy6.github.io/peer-review/eight-papers/erasure/explore.html). Try keeping edges 1, 3, 4 and 8. Even with both special readings present, the second edge can remain hidden.
 
 ## Three parts, one review
 
-| Part | What we checked | Offline experiment |
+| Part | What we checked | Interactive experiment |
 | --- | --- | --- |
-| [1 · All eight papers](family/README.md) | Selected calculations across 2,478 pages. A replay of 194 modular symbols gives determinant 11,600. [Referee report](family/report.md) | [Eight controls](https://github.com/Grativy6/peer-review/raw/refs/heads/main/eight-papers/family/explore.html) |
-| [2 · One row for a moving test](trace-window/README.md) | [Proposition 1.4](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L780-L805) needs a bound uniform in the test. Our real, rank-at-most-four variant can use seven source sides, conditional on the graph input and a relaxed endpoint estimate. [Derivation](trace-window/PROOFS.md) | [Degree and precision](https://github.com/Grativy6/peer-review/raw/refs/heads/main/eight-papers/trace-window/explore.html) |
-| [3 · What survives erasure?](erasure/README.md) | [Lemma 5.2(2)](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L2488-L2505) controls rank. APCI tests exact recovery. The [half-cut calculation](erasure/PROOFS.md#which-cuts-have-to-work) isolates a sufficient family of cuts for the later distribution estimate. | [Eight switches](https://github.com/Grativy6/peer-review/raw/refs/heads/main/eight-papers/erasure/explore.html) |
+| [1 · All eight papers](family/README.md) | Selected calculations across 2,478 pages. A replay of 194 modular symbols gives determinant 11,600. [Referee report](family/report.md) | [Eight controls](https://grativy6.github.io/peer-review/eight-papers/family/explore.html) |
+| [2 · One row for a moving test](trace-window/README.md) | [Proposition 1.4](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L780-L805) needs a bound uniform in the test. Our real, rank-at-most-four variant can use seven source sides, conditional on the graph input and a relaxed endpoint estimate. [Derivation](trace-window/PROOFS.md) | [Degree and precision](https://grativy6.github.io/peer-review/eight-papers/trace-window/explore.html) |
+| [3 · What survives erasure?](erasure/README.md) | [Lemma 5.2(2)](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L2488-L2505) controls rank. APCI tests exact recovery. The [half-cut calculation](erasure/PROOFS.md#which-cuts-have-to-work) isolates a sufficient family of cuts for the later distribution estimate. | [Eight switches](https://grativy6.github.io/peer-review/eight-papers/erasure/explore.html) |
 
 ### How the two follow-ups fit
 

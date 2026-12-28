@@ -1,6 +1,6 @@
 # Facilitator protocol · v1.0.0
 
-[Practice](play.html) · [Mathematics](README.md) · [Exact inputs](fixture.json) · [Checks](VERIFY.md)
+[Practice](https://grativy6.github.io/peer-review/two-zeros/COLLAPSE-IDENTIFIABILITY-001/play.html) · [Mathematics](README.md) · [Exact inputs](fixture.json) · [Checks](VERIFY.md)
 
 ## Before a session
 

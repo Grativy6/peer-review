@@ -2,7 +2,7 @@
 
 **A closer check of [Paper 7, Proposition 1.4](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L780-L805) in OpenAI’s December 25, 2026 BSD series.**
 
-[Try the tradeoff](explore.html) · [Argument and audit](PROOFS.md) · [Verification record](VERIFY.md) · [Lean client](Check.lean)
+[Try the tradeoff](https://grativy6.github.io/peer-review/eight-papers/trace-window/explore.html) · [Argument and audit](PROOFS.md) · [Verification record](VERIFY.md) · [Lean client](Check.lean)
 
 The test changes every time the window moves. Can the same estimate still work? **Yes, conditional on the paper’s digit-allocation lemma.** The proof fixes the derivative budget before choosing the test. We found a way to keep the graph small even as that budget grows. This review does not verify the arithmetic construction of the graph or certify BSD.
 
@@ -31,7 +31,7 @@ These counts compare particular sufficient arguments. [Theorem 2.3](https://gith
 
 ## Why one digit matters
 
-Put a hidden integer $m$ between 0 and 255. A coefficient error $1/256$ moves $m$ by less than one rounding unit. In contrast, with error $1/16$, the shift $\lfloor m/16\rfloor$ takes 16 equally frequent values. That costs four bits of extra information when the original reading is fixed. [Open the grid](explore.html) and move the error slider.
+Put a hidden integer $m$ between 0 and 255. A coefficient error $1/256$ moves $m$ by less than one rounding unit. In contrast, with error $1/16$, the shift $\lfloor m/16\rfloor$ takes 16 equally frequent values. That costs four bits of extra information when the original reading is fixed. [Open the grid](https://grativy6.github.io/peer-review/eight-papers/trace-window/explore.html) and move the error slider.
 
 The [paper’s endpoint lemma](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L5332-L5367) permits a bounded displacement in units of its grid. That is why a response error of order $1/Q$ can suffice instead of the printed $1/Q^2$ for one rational word of size $Q$. The larger tolerance is enough for a quadratic. A simple smooth response shows why a straight line can fail in this approximation scheme.
 

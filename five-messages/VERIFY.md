@@ -1,6 +1,6 @@
 # Sources and verification
 
-[Read the review](README.md) · [Proofs](PROOFS.md) · [Demonstration](explore.html)
+[Read the review](README.md) · [Proofs](PROOFS.md) · [Demonstration](https://grativy6.github.io/peer-review/five-messages/explore.html)
 
 **Verdict.** Shannon’s five-word code works as written. The two-use receiver budget is an extra question we posed. The answer is exact for deterministic protocols of the specified form on the five-cycle channel. We do not claim an error in Shannon’s paper.
 
@@ -45,4 +45,4 @@ The local run used the existing compiler and dependency paths. Four modules pass
 
 ## Browser controls
 
-Download [explore.html](explore.html) and open it locally. There are no network dependencies. Offline browser tests at 320, 390 and 960 pixels checked the reachable cells, summaries, guesses and result counts in all eight settings. An independent human referee is not claimed.
+Open [the experiment](https://grativy6.github.io/peer-review/five-messages/explore.html). There are no network dependencies. Offline browser tests at 320, 390 and 960 pixels checked the reachable cells, summaries, guesses and result counts in all eight settings. An independent human referee is not claimed.

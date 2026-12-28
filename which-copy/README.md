@@ -2,7 +2,7 @@
 
 **Two operators can agree on every vector in the old space and still be as far apart as the full strength of the operator.** Claude’s paper and its Lean proof give us a particularly clear example.
 
-[Try the two sliders](explore.html) · [Mathematical argument](proof.md) · [Referee report](report.md) · [Replay both proofs](VERIFY.md)
+[Try the two sliders](https://grativy6.github.io/peer-review/which-copy/explore.html) · [Mathematical argument](proof.md) · [Referee report](report.md) · [Replay both proofs](VERIFY.md)
 
 ## One calculation you can do by hand
 
@@ -18,7 +18,7 @@ Put $4/5$ of the input amplitude on the first old direction and $3/5$ on the fir
 | Repeat | $16/25$ | $9/25$ | $1$ |
 | Stop | $16/25$ | $0$ | $16/25$ |
 
-Move the target completely inside the old space. Both readings now agree. In the [experiment](explore.html), press **Keep target inside** and then **Send it back**. A different pair of operators can route a new input into an old target. The gap returns. This distinction determines which error estimates the two proof routes can use.
+Move the target completely inside the old space. Both readings now agree. In the [experiment](https://grativy6.github.io/peer-review/which-copy/explore.html), press **Keep target inside** and then **Send it back**. A different pair of operators can route a new input into an old target. The gap returns. This distinction determines which error estimates the two proof routes can use.
 
 ## The paper
 

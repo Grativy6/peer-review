@@ -51,7 +51,7 @@ python3 -B check.py /path/to/oVolker4.txt
 
 [supports.py](supports.py) uses repeated polynomial elimination and integral back substitution. It enumerates all 53,130 padded five-node sets and all 177,100 six-node sets per panel. The farthest node’s fourth-power contribution bounds its possible counts. A has 211,736 candidates including multiplicities, B has 175,839. Only one ordered count vector on increasing nodes survives for A and eight for B. Both implementations are by the same reviewer.
 
-[explore.html](explore.html) is self-contained. The displayed statistics are recalculated using ordinary floating point and rounded to five decimal places. The exact checks do not depend on browser arithmetic. In local headless Chrome we checked the controls at widths 320, 390 and 960 pixels, all 394 settings of pooled distinctness, and connectivity and degree two for all 400 displayed tours at the highest setting.
+[The experiment](https://grativy6.github.io/peer-review/four-tours/explore.html) is self-contained. The displayed statistics are recalculated using ordinary floating point and rounded to five decimal places. The exact checks do not depend on browser arithmetic. In local headless Chrome we checked the controls at widths 320, 390 and 960 pixels, all 394 settings of pooled distinctness, and connectivity and degree two for all 400 displayed tours at the highest setting.
 
 ## Lean
 

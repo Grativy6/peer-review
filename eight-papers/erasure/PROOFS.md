@@ -1,6 +1,6 @@
 # A question after erasure
 
-[Puzzle](README.md) · [Interactive controls](explore.html) · [Replay](VERIFY.md)
+[Puzzle](README.md) · [Interactive controls](https://grativy6.github.io/peer-review/eight-papers/erasure/explore.html) · [Replay](VERIFY.md)
 
 ## The exact question
 

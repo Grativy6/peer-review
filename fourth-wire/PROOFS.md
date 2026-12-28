@@ -1,6 +1,6 @@
 # Proofs for the fourth wire
 
-[Review](README.md) · [Offline experiment](explore.html) · [Sources and replay](VERIFY.md)
+[Review](README.md) · [Experiment](https://grativy6.github.io/peer-review/fourth-wire/explore.html) · [Sources and replay](VERIFY.md)
 
 Write $A,B,C$ for the three copy-error bits relative to a common correct bit $U$. The voter flip $V$ equals one when the final output differs from the majority of the raw copies. All four are binary. A trial fails when exactly one of the following happens.
 

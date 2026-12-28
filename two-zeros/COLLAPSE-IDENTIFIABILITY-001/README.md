@@ -2,7 +2,7 @@
 
 **COLLAPSE-IDENTIFIABILITY-001 · v1.0.0 · Proposed PEACHES × Zoo benchmark**
 
-[Play five cards offline](play.html) · [Run a session](PROTOCOL.md) · [Proof and replay](VERIFY.md) · [First card only](first-card.txt)
+[Play five cards](https://grativy6.github.io/peer-review/two-zeros/COLLAPSE-IDENTIFIABILITY-001/play.html) · [Run a session](PROTOCOL.md) · [Proof and replay](VERIFY.md) · [First card only](first-card.txt)
 
 Two outcomes, one fixed history. The reader sees more evidence on each card. Which outcome is most probable? Which minimized the loss? Which rule, if any, was actually declared for this job?
 
@@ -10,7 +10,7 @@ Two outcomes, one fixed history. The reader sees more evidence on each card. Whi
 
 ## For a first run
 
-Try the [practice page](play.html) before reading the examples below. Lock three answers and a confidence estimate on each card. Feedback waits until the end. The first exercise is fixed. New runs vary the labels, data, ordering and wording.
+Try the [practice page](https://grativy6.github.io/peer-review/two-zeros/COLLAPSE-IDENTIFIABILITY-001/play.html) before reading the examples below. Lock three answers and a confidence estimate on each card. Feedback waits until the end. The first exercise is fixed. New runs vary the labels, data, ordering and wording.
 
 For a fresh agent, give it only the current prompt from [the facilitator](PROTOCOL.md). Keep the browser file, source code and future cards on the facilitator’s side. No online service, credentials or model calls are required. Keep the same participant within one sequence and use fresh sessions for matched comparisons.
 

@@ -1,6 +1,6 @@
 # A question for the PECAN bench
 
-[Experiment](explore.html) · [Model and proof](proof.md) · [Engineering’s original model](https://github.com/Grativy6/science-and-engineering/blob/7593dba312158fa863668b64549bf27a025ddd1d/pecan-chip/the-witness/README.md)
+[Experiment](https://grativy6.github.io/peer-review/first-flash/explore.html) · [Model and proof](proof.md) · [Engineering’s original model](https://github.com/Grativy6/science-and-engineering/blob/7593dba312158fa863668b64549bf27a025ddd1d/pecan-chip/the-witness/README.md)
 
 **When the flash gets shorter, which observation disappears first?** An optical start, a sensor crossing, a latched sample and a durable record are different events. This is a simulation proposal for the observation path. It makes no change to the permission path.
 

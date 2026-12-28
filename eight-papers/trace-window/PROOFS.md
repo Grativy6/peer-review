@@ -1,6 +1,6 @@
 # The uniform estimate and a smaller test
 
-[Overview](README.md) · [Experiments](explore.html) · [Evidence](VERIFY.md)
+[Overview](README.md) · [Experiments](https://grativy6.github.io/peer-review/eight-papers/trace-window/explore.html) · [Evidence](VERIFY.md)
 
 ## What Proposition 1.4 says
 

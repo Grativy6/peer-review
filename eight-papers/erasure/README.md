@@ -2,7 +2,7 @@
 
 **Six of eight edges are still live. Can you recover the eighth reading?**
 
-[Switch the edges](explore.html) · [Read the arguments](PROOFS.md) · [Check the results](VERIFY.md) · [APCI client](APCIClient.lean)
+[Switch the edges](https://grativy6.github.io/peer-review/eight-papers/erasure/explore.html) · [Read the arguments](PROOFS.md) · [Check the results](VERIFY.md) · [APCI client](APCIClient.lean)
 
 Here is the entire opening puzzle. Arithmetic wraps at eleven. A source has four coordinates $(a,b,c,d)$. Every edge $t$ reads the low part $p(t)=a+bt+ct^2$. Edges 4 and 8 also add $dt^3$.
 

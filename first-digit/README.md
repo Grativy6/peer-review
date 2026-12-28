@@ -2,7 +2,7 @@
 
 **A machine has given you 100 measurements of a number. Can you print the first digit yet?**
 
-[Try the two printers](explore.html) · [Read the proofs](PROOFS.md) · [Sources and replay](VERIFY.md) · [Use the Lean results](Check.lean)
+[Try the two printers](https://grativy6.github.io/peer-review/first-digit/explore.html) · [Read the proofs](PROOFS.md) · [Sources and replay](VERIFY.md) · [Use the Lean results](Check.lean)
 
 Each report gives a closed interval that contains the number. The first is $[3/8,5/8]$. Each subsequent report halves the width. A hundred reports in, the midpoint is still $1/2$.
 
@@ -45,7 +45,7 @@ At report 100 the width is $2^{-101}$. Here is what we can promise before anothe
 | Turing’s signed tail, **every** window of that width in $[-2,2]$ | Exactly 174 signs guaranteed |
 | Turing’s signed tail, **this** window around half | Exactly 176 signs possible |
 
-Try **a new tape at sign 173** in the [experiment](explore.html). Both runs begin with the same 172 signs.
+Try **a new tape at sign 173** in the [experiment](https://grativy6.github.io/peer-review/first-digit/explore.html). Both runs begin with the same 172 signs.
 
 | Choice after sign 172 | Total | Can you keep going? |
 | --- | ---: | --- |

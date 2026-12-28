@@ -2,7 +2,7 @@
 
 **Can every observer in a plane miss a recoil?** Yes, even when each observer knows their own velocity and measures the energy of each flash separately. One more direction can settle the question.
 
-[Open the offline experiment](explore.html) · [Mathematical checks](PROOFS.md) · [Sources and replay](VERIFY.md) · [Lean client](Check.lean)
+[Open the experiment](https://grativy6.github.io/peer-review/two-flashes/explore.html) · [Mathematical checks](PROOFS.md) · [Sources and replay](VERIFY.md) · [Lean client](Check.lean)
 
 This is a focused review of Albert Einstein’s [three-page paper of 1905](https://doi.org/10.1002/andp.19053231314), *Does the Inertia of a Body Depend upon Its Energy-Content?* We check what follows from the stated experiment and what can be inferred if a record keeps the energies but drops the directions.
 
@@ -46,7 +46,7 @@ Now turn toward $y$ at the same speed.
 | A | 25 | 4 | 8.5 | 12.5 |
 | B | 25 | 4 | 4 | 17 |
 
-Both accounts still balance. [Try the turn](explore.html). The pictures reveal the direction of each flash so you can check the reasoning. The mathematical reader has no such picture.
+Both accounts still balance. [Try the turn](https://grativy6.github.io/peer-review/two-flashes/explore.html). The pictures reveal the direction of each flash so you can check the reasoning. The mathematical reader has no such picture.
 
 **The exact requirement.** For known initial rest energy and known equal flash energies in the initial frame, energy-only measurements determine the final invariant mass for every allowed event exactly when the observer velocities span space. Three linearly independent directions suffice in three dimensions, even using just the light totals. Two cannot give a universal guarantee, even with the flashes labeled. An alternative is to retain the opening angle between the rays in the initial frame. [Proof](PROOFS.md#which-observers-suffice)
 

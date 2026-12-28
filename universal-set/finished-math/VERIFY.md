@@ -1,8 +1,8 @@
 # Replay the department's audit
 
-[The joke](README.md) · [Front desk](explore.html) · [Lean](FinishedMath.lean) · [Runner](replay.py) · [Finite controls](check.py)
+[The joke](README.md) · [Front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html) · [Lean](FinishedMath.lean) · [Runner](replay.py) · [Finite controls](check.py)
 
-Open `explore.html` locally. The presentation uses excerpts of real output and a fictional approval stamp. It does not run Lean in your browser.
+Open [the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html). The presentation uses excerpts of real output and a fictional approval stamp. It does not run Lean in your browser.
 
 ## Lean and Mathlib
 

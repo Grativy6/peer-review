@@ -4,7 +4,7 @@
 
 On a 3 × 50 grid a fair sampler can draw **16,777,216** different Hamiltonian cycles. A sampler restricted to **four** carefully chosen cycles can match the fair sampler’s mean, standard deviation, skewness and kurtosis exactly. Four is the minimum.
 
-[Open the offline explorer](explore.html) · [Proofs](PROOFS.md) · [Run the checks](VERIFY.md) · [Lean client](Check.lean)
+[Open the explorer](https://grativy6.github.io/peer-review/four-tours/explore.html) · [Proofs](PROOFS.md) · [Run the checks](VERIFY.md) · [Lean client](Check.lean)
 
 This is a technical review of Pablo Blanco and Doron Zeilberger, [*Counting (and Randomly Generating) Hamiltonian Cycles in Rectangular Grids*](https://doi.org/10.5206/mt.v6i3.27177), *Maple Transactions* 6(3), article 27177, §§9–10. The authors publish [their code, test input and results](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/volker.html). We focus on the first two simulation panels in [the output](https://sites.math.rutgers.edu/~zeilberg/tokhniot/oVolker4.txt).
 
@@ -57,7 +57,7 @@ The two sample summaries differ slightly from the population values, as one woul
 | Second column, 200 draws | 6 | 200 |
 | Both batches, 400 draws in total | **7** | **400** |
 
-**Every integer in each interval is attainable.** In the [explorer](explore.html), select **400 draws** and slide from seven different tours to 400. The two sets of readouts stay fixed. The underlying lists change.
+**Every integer in each interval is attainable.** In the [explorer](https://grativy6.github.io/peer-review/four-tours/explore.html), select **400 draws** and slide from seven different tours to 400. The two sets of readouts stay fixed. The underlying lists change.
 
 The published numbers cannot tell us whether any complete tour was repeated. We do not know which lists the authors actually drew. [Integer reconstruction and witnesses](PROOFS.md#seven-tours-for-two-batches) · [Lean lower bound and example](PoolBound.lean)
 

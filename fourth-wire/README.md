@@ -2,7 +2,7 @@
 
 **Three computers take a vote. Who checks the voter?**
 
-[Try the test bench](explore.html) · [Proofs](PROOFS.md) · [Sources and replay](VERIFY.md) · [Lean examples](Check.lean)
+[Try the test bench](https://grativy6.github.io/peer-review/fourth-wire/explore.html) · [Proofs](PROOFS.md) · [Sources and replay](VERIFY.md) · [Lean examples](Check.lean)
 
 A single copy gives 32 wrong answers in 128 trials. We run three copies and use a majority gate. The gate itself flips the vote 16 times in 128. Will the result beat a single copy?
 
@@ -38,7 +38,7 @@ Connect a recorder to the three physical copies and the final output. Keep all f
 
 **Every one of the 16 possible readings has the same probability on both rigs.** Even an exact histogram of everything on the four wires leaves the question open. The missing bit is what the machine was supposed to say.
 
-[Open the bench](explore.html) and try test 01. Change the proportion of intended ones from 50% to 25%. The rigs separate. The counter marked **Match** lights up when the copies split and the output is 1, or when they agree and the output is 0. It separates these rigs twice as far as counting output ones. [Why this counter is optimal for the expected gap](PROOFS.md#the-best-counter).
+[Open the bench](https://grativy6.github.io/peer-review/fourth-wire/explore.html) and try test 01. Change the proportion of intended ones from 50% to 25%. The rigs separate. The counter marked **Match** lights up when the copies split and the output is 1, or when they agree and the output is 0. It separates these rigs twice as far as counting output ones. [Why this counter is optimal for the expected gap](PROOFS.md#the-best-counter).
 
 ## What if zeros and ones fail differently?
 

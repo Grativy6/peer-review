@@ -1,6 +1,6 @@
 # Why the edge halves
 
-[Read the review](README.md) · [Play the six-card game](explore.html) · [Verification](VERIFY.md)
+[Read the review](README.md) · [Play the six-card game](https://grativy6.github.io/peer-review/one-more-shuffle/explore.html) · [Verification](VERIFY.md)
 
 ## Statement
 

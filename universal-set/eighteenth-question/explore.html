@@ -179,4 +179,11 @@ el('three').onclick=()=>{el('height').value=3;el('xval').value=0;wave()};
 el('tall').onclick=()=>{el('xval').value=90;wave()};
 function tab(show){el('lab').hidden=show;el('sine').hidden=!show;el('one').setAttribute('aria-pressed',!show);el('two').setAttribute('aria-pressed',show);if(show)wave()}
 el('one').onclick=()=>tab(false);el('two').onclick=()=>tab(true);draw();tab(location.hash==='#sine');
+</script><script>
+if (location.protocol === 'https:' && location.hostname === 'grativy6.github.io') {
+  for (const link of document.querySelectorAll('footer a[href]')) {
+    const name = link.getAttribute('href');
+    if (/^[\w.-]+\.(md|lean)$/.test(name)) link.href = 'https://github.com/Grativy6/peer-review/blob/main/universal-set/eighteenth-question/' + name;
+  }
+}
 </script></body></html>

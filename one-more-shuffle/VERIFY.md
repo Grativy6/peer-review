@@ -1,6 +1,6 @@
 # What was checked
 
-[Review](README.md) · [Proofs](PROOFS.md) · [Offline explorer](explore.html)
+[Review](README.md) · [Proofs](PROOFS.md) · [Explorer](https://grativy6.github.io/peer-review/one-more-shuffle/explore.html)
 
 **Primary verdict — proved as written for the limiting claim in the specified experiment.** The advantage means the probability of finding the card minus the blind success rate. The paper describes a limiting pattern after Table 2. Our derivation supplies a proof of that observation. The six-card example rules out a stronger finite interpretation. We found no error in the limiting statement.
 
@@ -46,7 +46,7 @@ $$
 3. [odds.py](odds.py) checks the endpoint formula against every word of length 2 through 7 over alphabets of sizes 1 through 4. It computes the span bounds by integers for the 52-card game.
 4. [windows.py](windows.py) builds the joint counts of initial winding and endpoints by an independent recurrence. Direct permutations check the recurrence for lengths 2 through 7. For 51 remaining cards the span calculation matches the first program to all twelve displayed places. The winding calculation improves it. Both programs report lower bounds. Neither uses simulated draws.
 
-In [explore.html](explore.html), download the file and open it locally. One screen computes the 32 one-riffle deals. The slider compares the two closed formulas. The page needs no network connection. The three tested widths were 320, 390 and 960 pixels.
+Open [the experiment](https://grativy6.github.io/peer-review/one-more-shuffle/explore.html) in your browser. One screen computes the 32 one-riffle deals. The slider compares the two closed formulas. The page needs no network connection. The three tested widths were 320, 390 and 960 pixels.
 
 ## Lean replay
 

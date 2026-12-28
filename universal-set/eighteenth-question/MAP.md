@@ -1,6 +1,6 @@
 # The eighteenth question · Review 17
 
-[Introduction](README.md) · [Puzzle](explore.html) · [Review](report.md) · [Replay](VERIFY.md)
+[Introduction](README.md) · [Puzzle](https://grativy6.github.io/peer-review/universal-set/eighteenth-question/explore.html) · [Review](report.md) · [Replay](VERIFY.md)
 
 ## Human notes
 

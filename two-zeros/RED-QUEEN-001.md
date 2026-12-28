@@ -1,6 +1,6 @@
 # RED-QUEEN-001 · Does the Red Queen stop?
 
-[Review 08](README.md) · [Try the curves](Queen.html) · [Original checks](RedQueen.lean) · [Conversion tests](Conversion.lean) · [Replay](VERIFY.md) · [**Download the Red Queen verification packet (ZIP)**](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/RED-QUEEN-001.zip)
+[Review 08](README.md) · [Try the curves](https://grativy6.github.io/peer-review/two-zeros/Queen.html) · [Original checks](RedQueen.lean) · [Conversion tests](Conversion.lean) · [Replay](VERIFY.md) · [**Download the Red Queen verification packet (ZIP)**](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/RED-QUEEN-001.zip)
 
 **Verdict.** Treating the two gain parameters as numerically identical does not preserve the catalogue law in general. A change of gain makes the real polynomials agree. The intended integer parameter contract is open. This is a test of a proposed interpretation. The [upstream audit](https://github.com/enuminous/Monolithic-102-Zoo-Lean4/blob/74bf4fb6455b582a1e6a3b10ef2f08a1c33b754e/Monolithic102/ZooAudit.lean#L68-L69) already leaves the ME-062 specification open and labels ME-063 a definition.
 
