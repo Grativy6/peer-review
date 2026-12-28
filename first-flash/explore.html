@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did the flash register? · Review 16</title>
+<style>
+*{box-sizing:border-box}body{background:#efece3;color:#1a3541;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{width:min(920px,100%);margin:auto;padding:22px 20px 36px}header,.split,.switch,footer,.top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+header,footer{border-bottom:1px solid #a9b6b0;padding-bottom:10px}header,.label{font:650 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.04;letter-spacing:-.04em;margin:18px 0 8px}h1{font-size:clamp(39px,6vw,62px)}h2{font-size:26px;margin:0 0 9px}p{margin:8px 0 16px}
+.lead{max-width:74ch}.switch{gap:4px}button{background:#fdfaf0;border:1px solid #b2beb8;padding:10px 14px;border-radius:8px;cursor:pointer;font:620 15px/1.2 system-ui;color:#203846}button[aria-pressed=true]{background:#173a45;color:white}button:hover{outline:1px solid #226558}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bf5d20;outline-offset:3px}
+.shell{background:#fffcf5;box-shadow:0 4px 0 #16323a14;border-radius:14px;overflow:hidden;border:1px solid #a9b9b6;margin:16px 0}
+.screen{background:#112e39;color:#e6f7f0;padding:15px 18px 18px}.traces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}.sensor{background:#163945;border:1px solid #345762;border-radius:10px;padding:15px}
+.badge{color:#ffc9a5;background:#643321;padding:4px 11px;letter-spacing:.05em;font:650 13px ui-monospace,monospace;border-radius:6px}.badge.on{color:#c6fbe0;background:#12513f}
+svg{display:block;width:100%;height:auto;margin:5px auto 0}svg text{fill:#cee4e7;font:13px ui-monospace,monospace}.max{font:normal 22px Georgia,serif;color:#fff0ce}
+.sentence{margin:13px 0 0;color:#d5e9e8}.controls{padding:19px 22px}.meter{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}.meter p,.mini,footer{font-size:14px;color:#445b64}.v{font:650 17px ui-monospace,monospace}
+input[type=range]{width:100%;margin:14px 0 6px;accent-color:#165d56}.pilot{background:#eceddc;padding:15px;border-radius:9px}.pilot p{margin:9px 0 0}.pilot button{width:100%}summary{cursor:pointer;font-weight:650}details{margin:17px 0}footer{border-top:1px solid #a9b6b0;border-bottom:0;padding:14px 0}a{color:#155951}
+@media(max-width:630px){main{padding:16px 12px}.traces,.meter{grid-template-columns:1fr;gap:11px}.sensor{padding:10px}.screen{padding:12px}.controls{padding:16px}header{font-size:10px}button{padding:10px;font-size:14px}svg{max-height:142px}.mini{font-size:13px}}
+</style>
+<main>
+<header><span>Review 16 &nbsp; / &nbsp; Bardeen &amp; Brattain</span><span>PECAN · thought experiment</span></header>
+<h1>Did the flash register?</h1>
+<p class="lead">Both sensors give the same gain magnitude at every frequency. Both have power for the entire response. Now cut a two-interval flash in half. Does the sensor still record a start?</p>
+<div class="split"><div class="switch" role="group" aria-label="Flash width"><button id="long" aria-pressed="true">Full · 2T</button><button id="short" aria-pressed="false">Short · T</button><button id="dark" aria-pressed="false">Dark</button></div><button id="reset">Start over</button></div>
+<div class="shell">
+<div class="screen">
+<div class="split"><span class="label">Output in sixths of a unit</span><span>Dashed line · threshold 4.5</span></div>
+<div class="traces">
+<section class="sensor"><div class="top"><span class="label">Path A</span><span class="badge" id="lampA"></span></div><div id="plotA"></div><div class="top"><span id="valuesA"></span><span class="max" id="peakA"></span></div></section>
+<section class="sensor"><div class="top"><span class="label">Path B</span><span class="badge" id="lampB"></span></div><div id="plotB"></div><div class="top"><span id="valuesB"></span><span class="max" id="peakB"></span></div></section>
+</div><p class="sentence" id="answer" aria-live="polite"></p>
+</div>
+<div class="controls">
+<h2>What extra measurement would help?</h2>
+<div class="meter"><div>
+<label for="q" class="split">Quarter-cycle power <output class="v" id="value" for="q"></output></label>
+<input id="q" type="range" min="25" max="41" value="25" step="1">
+<p>With fixed DC and half-cycle magnitudes, both paths fit every point of the same sweep at the selected q. Try a short flash at 31, then 32. Equality counts.</p>
+</div>
+<div class="pilot"><button id="pilot" aria-pressed="false">Reveal the signed test</button><p id="phase"></p></div></div>
+</div></div>
+<details><summary>Where do the traces come from?</summary>
+<p>Each path adds three copies of the same input at delays 0, T and 2T. The weights on screen are six times their actual values. The output is the sum of the active copies. For one interval the taps appear one by one. For two intervals, adjacent copies overlap. The observer latches on the first value at or above 4.5 in these display units.</p>
+<p>At the starting setting A has weights (1,4,4) and B has (2,5,2). Their DC gain is 9/6. At every q, the squared magnitude in display units is q + 40 cos θ + (41 − q) cos² θ. Divide by 36 for physical normalization within this model. The display rounds weights only after computing the readings.</p>
+<p>The time scale is illustrative. A delay of 100 ns gives 10 MHz for one cycle, 5 MHz for half a cycle and 2.5 MHz for a quarter cycle. Neither the historical transistor nor any real PECAN sensor is modeled or measured here.</p>
+</details>
+<footer><span>Chris Pang with Hearthline · Local simulation</span><a href="https://github.com/Grativy6/science-and-engineering/blob/7593dba312158fa863668b64549bf27a025ddd1d/pecan-chip/the-witness/engineering.md#L82-L88">Engineering’s measurement question ↗</a></footer>
+<noscript>For an isolated unit flash the initial peaks are 4/6 and 5/6. The threshold is 3/4. Enable JavaScript for the controls.</noscript>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+let width=2,show=false;
+const fmt=x=>Number.isInteger(x)?String(x):x.toFixed(2);
+function sensor(id,w,color){
+ const y=[0,1,2,3].map(i=>w.reduce((s,a,j)=>s+(i>=j&&i-j<width?a:0),0));
+ const peak=Math.max(...y), caught=peak>=4.5;
+ const lamp=el('lamp'+id);lamp.classList.toggle('on',caught);
+ lamp.textContent=caught?'DETECTED':width?'MISSED':'QUIET';
+ el('values'+id).textContent='Taps '+w.map(fmt).join(' · ');
+ el('peak'+id).textContent='Peak '+fmt(peak);
+ const line='M25 135 '+y.map((v,i)=>'V'+(135-13*v)+' H'+(25+78*(i+1))).join(' ')+' V135';
+ const ticks=y.map((v,i)=>'<text x="'+(25+78*i)+'" y="155">'+(i?i+'T':'0')+'</text>').join('');
+ el('plot'+id).innerHTML='<svg viewBox="0 0 360 165" role="img" aria-label="Four intervals, values '+y.map(fmt).join(', ')+'"><path d="M25 11V135H345" fill="none" stroke="#88a7aa"/><path d="M25 76.5H345" stroke="#f5e8c9" stroke-dasharray="6 5"/><path d="'+line+'" fill="none" stroke="'+color+'" stroke-width="4" stroke-linejoin="round"/>'+ticks+'</svg>';
+ return caught;
+}
+function draw(){
+ const q=Number(el('q').value),s=Math.sqrt(q-16),t=Math.sqrt(q-25);
+ el('value').textContent='q = '+q;
+ const a=sensor('A',[(5-s)/2,4,(5+s)/2],'#ffc78e');
+ const b=sensor('B',[(4-t)/2,5,(4+t)/2],'#8be6d6');
+ if(a!==(width===2||(width===1&&q>=32))||b!==(width!==0))throw Error('Threshold mismatch');
+ el('answer').textContent=width===0?'There was no flash. Compare this quiet record with a missed start.':width===2?'Both sensors register the longer flash. Does that settle the short one?':!a?'The same short flash produces different latch decisions. An intact record can still omit the event.':q===32?'Path A touches threshold exactly. Both paths now register the short flash.':'Both paths register. The magnitude data now settle this decision.';
+ el('pilot').setAttribute('aria-pressed',String(show));el('pilot').textContent=show?'Hide the signed test':'Reveal the signed test';
+ el('phase').textContent=show?'At half a cycle per delay, A gives +1/6 and B gives −1/6. The sign needs calibrated timing and polarity. For q below 32, only the negative branch captures the short flash.':'The half-cycle magnitude is 1/6 for both. Can one bit of phase distinguish the branches?';
+ ['dark','short','long'].forEach((id,i)=>el(id).setAttribute('aria-pressed',String(width===i)));
+}
+['dark','short','long'].forEach((id,i)=>el(id).onclick=()=>{width=i;draw()});
+el('q').oninput=draw;el('pilot').onclick=()=>{show=!show;draw()};
+el('reset').onclick=()=>{width=2;show=false;el('q').value=25;draw()};draw();
+</script>
+</html>

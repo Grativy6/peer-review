@@ -4,6 +4,14 @@
 
 Technical reviews of public preprints and formal conjectures. Each review identifies the exact versions examined and distinguishes the claims tested by code from those argued on paper.
 
+## 16 · Did the flash register?
+
+**28 December 2026** · John Bardeen and Walter H. Brattain, [*The Transistor, A Semi-Conductor Triode*](https://doi.org/10.1103/PhysRev.74.230), 1948, Figure 2 and equation (1).
+
+[**Read the review**](first-flash/README.md) · [Figure 2 analysis](first-flash/report.md) · [Proof](first-flash/proof.md) · [PECAN test proposal](first-flash/PECAN.md) · [Replay](first-flash/VERIFY.md) · [Download the review and interactive experiment (ZIP)](https://github.com/Grativy6/peer-review/raw/refs/heads/main/first-flash.zip)
+
+How closely can a single feedback coefficient fit three readings of the printed graph? A separate simulation asks what a frequency sweep can tell us about a brief flash. Two paths agree in gain magnitude at every frequency, yet only one registers the short pulse. We prove when one signed measurement settles that decision in the model.
+
 ## 15 · Seven or nine?
 
 **27 December 2026** · John S. Bell, [*On the Einstein Podolsky Rosen paradox*](https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195), 1964, especially equations (15)–(22).
