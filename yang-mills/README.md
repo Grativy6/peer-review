@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## The Quiet Grid · 29 December 2026
+
+[**Try the faint signal**](https://grativy6.github.io/peer-review/yang-mills/the-quiet-grid/explore.html) · [Read the study](the-quiet-grid/README.md) · [Checks](the-quiet-grid/VERIFY.md) · [Download](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-quiet-grid.zip)
+
+The first tick can be quiet even when a small part of the signal lasts a long time. This follow-up studies a single slice of straight coarse links. Its estimate depends on the block length, coupling and number of products recorded. The full physical rate remains open.
+
 ## One More Tick · 29 December 2026
 
 [**Play the experiment**](https://grativy6.github.io/peer-review/yang-mills/one-more-tick/explore.html) · [Read the follow-up](one-more-tick/README.md) · [Lean replay](one-more-tick/VERIFY.md) · [Download the new ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/one-more-tick.zip)

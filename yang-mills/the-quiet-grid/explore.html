@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quiet Grid · A faint return</title>
+<style>
+*{box-sizing:border-box}body{background:#ebe9dd;color:#163342;margin:0;font:18px/1.5 Georgia,serif}
+main{max-width:930px;background:#fffef9;margin:22px auto;padding:clamp(16px,4vw,42px);box-shadow:0 8px 40px #3b4e4811}
+header,footer,.line{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header,footer,label,button,output,small,.read,.member{font:15px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:3px double;padding-bottom:12px}
+h1{font-size:clamp(41px,6.5vw,69px);letter-spacing:-.045em;line-height:1.02;margin:24px 0 12px;font-weight:500}
+h2{letter-spacing:-.02em;line-height:1.2;font-weight:500;margin:22px 0 10px}
+p{margin:10px 0}a{color:#06566b;text-underline-offset:3px}
+.controls{background:#f2f0e5;padding:14px 18px;margin:18px 0}
+input{width:100%;margin:6px 0 0;min-height:30px;accent-color:#00677b}
+button{background:#fffef9;color:#163342;border:1px solid;padding:10px 13px;border-radius:4px;cursor:pointer;min-height:42px}
+button[aria-pressed="true"]{background:#163342;color:#fffef9}
+label,output{font-weight:650}small{display:block;color:#4c616d;font-size:14px}
+.records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:17px 0}
+.read{border-block:1px solid #b6c5c5;padding:10px 0}.read b{display:block;font-size:clamp(21px,3.4vw,30px);font-weight:550;color:#075f70}
+#chart{display:block;width:100%;height:270px}
+.member{font-size:14px;display:inline-flex;align-items:center;gap:7px}
+.member:before{content:'';width:25px;border-top:3px solid #006579}
+.dash:before{border-top-color:#ab4427;border-top-style:dashed}
+.locator{border-left:4px solid #a64021;background:#f9efe4;padding:12px 18px;margin-top:14px}
+.row{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center}
+.math{font:15px/1.65 ui-monospace,monospace;background:#f2f0e5;overflow-wrap:anywhere;padding:12px}
+summary{cursor:pointer;color:#06617a}footer{margin-top:25px;padding-top:14px;border-top:3px double}
+@media(max-width:575px){main{margin:0}body{font-size:16px}.records{grid-template-columns:1fr;gap:6px}.read{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:none}}
+</style></head>
+<body><main>
+<header><a href="https://grativy6.github.io/peer-review/#the-quiet-grid">← Gallery</a><span>Review 21 · Yang–Mills</span></header>
+<h1>The Quiet Grid</h1>
+<p>One bell is barely audible. Another has a loud note that dies quickly. Can you tell which rings longer if you only listen at the beginning?</p>
+<p><small>A four-state reversible example. The curves come from exact transition formulas. No Yang–Mills data are plotted.</small></p>
+<div class="controls">
+<div class="line"><label for="size">Ticks per physical unit</label><output id="sizeText" for="size"></output></div>
+<input type="range" id="size" min="1" max="8" value="5" step="1">
+<div class="line"><label for="clock">Time of last reading</label><output id="last" for="clock"></output></div>
+<input type="range" id="clock" min="1" max="32" value="16" step="1">
+<div class="row"><button id="lin" type="button" aria-pressed="false">Ordinary scale</button><button id="log" type="button" aria-pressed="true">Log scale</button></div>
+</div>
+<div class="records" aria-live="polite">
+<div class="read"><span>First-tick return</span><b id="first"></b></div>
+<div class="read"><span>Weight of the slow mode</span><b id="weight"></b></div>
+<div class="read"><span>Energy of that mode</span><b id="floor"></b></div>
+</div>
+<div class="row"><span class="member">Recorded bell</span><span class="member dash">Rate-one comparison</span></div>
+<svg id="chart" role="img" aria-label="Autocorrelation against a rate-one exponential over physical time"></svg>
+<small>Both signals start at 1. Dots are integer physical times. Connecting lines guide the eye. On the log scale, each vertical unit is a factor of ten.</small>
+<div id="verdict" class="locator" aria-live="polite"></div>
+<h2>What the first tick hid</h2>
+<p>The first-tick number gets smaller as you increase the number of ticks per physical unit. The hidden energy also gets smaller. Less of this mode enters the recording, but the little that remains rings longer.</p>
+<details><summary>Show the exact calculation</summary>
+<p>For j ticks per unit, put a = 1/j, r = a/8, λ = 1 − a² and κ = r². At n ticks the measured autocorrelation is</p>
+<p class="math">r² λⁿ + (1 − r²) κⁿ.</p>
+<p>The slow energy −log(λ)/a is at most 2a. However small its coefficient, the slow term eventually beats a faster exponential, even if that faster curve is multiplied by a fixed finite constant.</p>
+</details>
+<p>For the lattice problem, a fast one-time measurement earns a bound on its own part of the calculation. Other states, including states that can appear after a time translation, need a separate test.</p>
+<footer><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-quiet-grid/README.md">The lattice result</a><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-quiet-grid/LIMITS.md">The four-state proof</a><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-quiet-grid/VERIFY.md">Checks</a><a href="https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-quiet-grid.zip">Offline ZIP</a></footer>
+</main>
+<script>
+(()=>{
+const el=i=>document.getElementById(i), svg=el('chart'),ns='http://www.w3.org/2000/svg';
+let log=true;
+const short=x=>x>=.01?x.toFixed(5):x.toExponential(3);
+function draw(){
+ const j=2**Number(el('size').value),a=1/j,r=a/8,k=r*r,l=1-a*a,t=Number(el('clock').value);
+ const ac=n=>k*l**n+(1-k)*k**n;
+ el('sizeText').textContent=j;el('last').textContent=t+' physical units';
+ el('first').textContent=short(ac(1));el('weight').textContent=short(k);el('floor').textContent=(-Math.log(l)/a).toFixed(6);
+ el('lin').setAttribute('aria-pressed',String(!log));el('log').setAttribute('aria-pressed',String(log));
+ let cross=1;while(ac(j*cross)<=Math.exp(-cross))cross++;
+ el('verdict').textContent='At time '+t+' the bell returns '+short(ac(t*j))+' and the comparison returns '+short(Math.exp(-t))+'. '+(t>=cross?'The faint signal first exceeded the comparison at integer time '+cross+'.':'The comparison is still higher. The first integer time the bell overtakes it is '+cross+'.');
+ const w=svg.clientWidth,x=i=>45+(w-66)*i/t,low=log?Math.floor(Math.min(-t/Math.LN10,Math.log10(ac(j*t))))-1:0;
+ const y=u=>log?18+202*Math.log10(u)/low:18+202*(1-u);
+ svg.replaceChildren();
+ function add(k,a,s){const q=document.createElementNS(ns,k);Object.entries(a).forEach(([f,v])=>q.setAttribute(f,v));if(s!==undefined)q.textContent=s;svg.append(q)}
+ const txt=(x,y,s,align='middle')=>add('text',{x,y,'font-family':'system-ui','font-size':12,fill:'#244755','text-anchor':align},s);
+ for(let i=0;i<=4;i++){
+  const p=log?10**Math.round(low*i/4):1-i/4;
+  add('path',{d:'M45 '+y(p)+'H'+(w-19),stroke:'#d6ddd6'});txt(39,y(p)+4,log?(i===0?'1':'1e'+Math.round(low*i/4)):String(p),'end')
+ }
+ const count=Math.min(w<520?4:8,t);
+ for(let i=0;i<=count;i++){const j=Math.round(i*t/count);txt(x(j),239,String(j))}
+ txt((w+25)/2,261,'Physical time');
+ for(let q of [0,1]){
+  const ps=Array.from({length:t+1},(_,i)=>[x(i),y(q?ac(j*i):Math.exp(-i))]);
+  const color=q?'#006579':'#ab4427';
+  add('polyline',{points:ps.map(p=>p.join(',')).join(' '),stroke:color,'stroke-width':2.5,'stroke-dasharray':q?'none':'6 5',fill:'none'});
+  ps.forEach(p=>add('circle',{cx:p[0],cy:p[1],r:2.6,fill:color}));
+ }
+}
+el('lin').onclick=()=>{log=false;draw()};el('log').onclick=()=>{log=true;draw()};
+['size','clock'].forEach(id=>el(id).addEventListener('input',draw));
+new ResizeObserver(draw).observe(svg);draw()
+})();
+</script></body></html>
+

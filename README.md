@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 31 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 32 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -25,6 +25,10 @@ Two halls give the same return for 17 ticks. What changes at tick 18? Move the w
 **[One More Tick](https://grativy6.github.io/peer-review/yang-mills/one-more-tick/explore.html)** · [Conditional improvement](yang-mills/one-more-tick/BRIDGE.md) · [Which probes see slow modes?](yang-mills/one-more-tick/MEASURE.md) · [Lean and replay](yang-mills/one-more-tick/VERIFY.md) · [New packet](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/one-more-tick.zip)
 
 Two machines give identical first readings. Can one hide a slower motion? The new Lean clients tighten a sufficient test on the finite Wilson lattice and give an error bound for powering the measured matrix. The common physical decay rate remains open.
+
+**[The Quiet Grid](https://grativy6.github.io/peer-review/yang-mills/the-quiet-grid/explore.html)** · [The link argument](yang-mills/the-quiet-grid/LINK.md) · [Limits and controls](yang-mills/the-quiet-grid/LIMITS.md) · [Lean checks](yang-mills/the-quiet-grid/VERIFY.md) · [Quiet Grid ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-quiet-grid.zip)
+
+Can a signal go nearly silent and still contain a long-lived motion? A bound for straight paths covers even nonlinear readings of a coarse slice in a specified range of volumes. The full decay rate remains open.
 
 ## 20 · Off with which row?
 
