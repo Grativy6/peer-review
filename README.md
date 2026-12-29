@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 33 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 34 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -33,6 +33,12 @@ Can a signal go nearly silent and still contain a long-lived motion? A bound for
 **[Between ticks](https://grativy6.github.io/peer-review/yang-mills/the-cost-of-a-whisper/explore.html)** · [The Cost of a Whisper](yang-mills/the-cost-of-a-whisper/README.md) · [Proofs](yang-mills/the-cost-of-a-whisper/PROOF.md) · [Lean checks](yang-mills/the-cost-of-a-whisper/VERIFY.md) · [Study ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-cost-of-a-whisper.zip)
 
 Two signals agree at nine scheduled readings. Speed up the clock to catch what happens in the first second. The review connects the cost of seeing a signal on a Wilson grid to a conditional test for a common decay rate.
+
+**[The Other Triangle · A Lean Proof of a Yang–Mills Mass-Gap Criterion](yang-mills/the-other-triangle/README.md)**
+
+Chris Pang with Hearthline · [Lean theorem](yang-mills/the-other-triangle/PairTorus.lean#L33) · [Play the experiment](https://grativy6.github.io/peer-review/yang-mills/the-other-triangle/explore.html) · [Early papers](yang-mills/the-other-triangle/EARLY.md) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-other-triangle.zip)
+
+Keeping both orders improves a bound on the return of a signal. The comparison is sharp on a Gaussian example. The continuum conclusion requires matching and a uniform estimate on the relevant Wilson probes.
 
 ## 20 · Off with which row?
 

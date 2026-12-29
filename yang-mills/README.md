@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## The Other Triangle · A Lean Proof of a Yang–Mills Mass-Gap Criterion
+
+**[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 29 December 2026** · [Lean theorem](the-other-triangle/PairTorus.lean#L33) · [Study](the-other-triangle/README.md) · [Try both routes](https://grativy6.github.io/peer-review/yang-mills/the-other-triangle/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-other-triangle.zip)
+
+One symmetric function per signal on two neighboring slices gives a sufficient test for a common rate. The [sharp comparison](the-other-triangle/OneFunction.lean#L112) has [an equality case](the-other-triangle/GaussianCheck.lean#L48). The [physical estimate](the-other-triangle/WILSON.md) covers strong coupling. Establishing the weak-coupling bound and physical match remains open. [How the early papers connect](the-other-triangle/EARLY.md) · [52 theorem reports and replay](the-other-triangle/VERIFY.md).
+
 ## The Cost of a Whisper · 29 December 2026
 
 [**Play Between ticks**](https://grativy6.github.io/peer-review/yang-mills/the-cost-of-a-whisper/explore.html) · [Study](the-cost-of-a-whisper/README.md) · [Wilson estimate](the-cost-of-a-whisper/HISTORY.md) · [Checks](the-cost-of-a-whisper/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-cost-of-a-whisper.zip)

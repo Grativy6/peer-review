@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Other Triangle · Chris Pang · Yang–Mills and Lean · Review 21</title>
+<style>
+:root{--paper:#fffaf0;--ink:#172f3b;--forest:#126551;--sky:#2269a7;--red:#a73c2a;--rule:#cec5ae;--gold:#efb94f;--mono:Consolas,'Cascadia Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:#f1ebdc;color:var(--ink);font:18px/1.45 Georgia,serif}main{max-width:998px;margin:22px auto;background:var(--paper);padding:24px 34px 25px;box-shadow:0 6px 35px #35301f19}nav,footer,.tiny,.inputs,.kicker,.phase,.barlabel,.note{font:600 13px/1.42 var(--mono)}nav,footer,.phase,.barlabel,.buttons,.controls{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}nav,footer{padding:8px 0;border-bottom:3px double var(--ink);letter-spacing:.05em}a{color:var(--forest);text-underline-offset:4px}.intro{max-width:76ch;margin:5px 0 20px}h1,h2,p{margin:0}h1{font-weight:400;letter-spacing:-.05em;font-size:clamp(42px,6vw,68px);line-height:1.1;margin-top:19px}h2{font-weight:400;letter-spacing:-.03em;font-size:28px;line-height:1.1;margin-bottom:8px}.split{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:center}.mat{background:#faf4e5;border:1px solid var(--rule);border-radius:6px;padding:13px 14px 12px}svg{width:100%;display:block;max-height:360px}.kicker{text-transform:uppercase;color:#795324;letter-spacing:.08em;font-size:12px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px}button,select{font:600 14px var(--mono);border:1px solid var(--ink);border-radius:4px;padding:10px 11px;background:transparent;color:var(--ink);cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:white}button:hover,select:hover{box-shadow:0 0 0 2px #65959c}summary{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a74220;outline-offset:3px}input{width:100%;margin:6px 0;accent-color:var(--forest);cursor:pointer}.phase{margin:16px 0 0}output,.val{font-variant-numeric:tabular-nums}.formula{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--sky);padding:12px 14px;margin:14px 0 12px;font-size:20px}.note{color:#4d5763;font-weight:400}.big{font-size:32px;line-height:1.1}.num{font-variant-numeric:tabular-nums}.rule{border-top:1px solid var(--rule);margin:19px 0 16px}.cap{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:21px;background:#142f3b;color:#fffaf0;border-radius:5px;padding:20px 23px}.gold{color:#ffcb71}.cap select{background:#fffaf0;border-color:#fffaf0;padding:6px 9px}.cap .note{color:#c2ddd9}label{display:block}.bar{height:11px;border-radius:2px;background:#45616b;margin:3px 0 10px}.bar i{height:100%;display:block;background:#92ddcf;border-radius:2px}.bar i#tested{background:#ffcb71}.small{font-size:16px;margin-top:10px}.footnote{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:21px 0;font-size:16px}.credit{color:#844738}footer{border:0;border-top:3px double var(--ink)}details{font-size:16px;border-top:1px solid var(--rule);margin-top:13px;padding:13px 0}details p{margin:9px 0}.math{font:15px/1.6 var(--mono);overflow-wrap:anywhere}
+@media(max-width:748px){main{margin:0;padding:16px 18px}.split,.cap,.footnote{grid-template-columns:1fr;gap:20px}svg{max-height:325px}.mat{padding:12px 10px}.cap{padding:17px}.buttons button{padding:10px 3px;font-size:13px}.footnote{gap:15px}nav,footer{font-size:11px}h1{font-size:clamp(37px,9vw,54px)}h2{font-size:25px}body{font-size:17px}.formula{font-size:18px}.barlabel{gap:4px}.cap .tiny{font-size:12px}}
+</style>
+<main>
+<nav><a href="https://grativy6.github.io/peer-review/#the-other-triangle">← Gallery</a><span>REVIEW 21 · CHRIS PANG</span><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-other-triangle/README.md">The Other Triangle</a></nav>
+<h1>What did we throw away?</h1>
+<p class="tiny"><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-other-triangle/PairTorus.lean#L33">Yang–Mills mass-gap criterion in Lean ↗</a> &nbsp;·&nbsp; <a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-other-triangle/EARLY.md">Early papers ↗</a></p>
+<p class="intro">Two ways around the square deliver the same total signal. One spends more than the other on the first leg. Can we keep the signal and spend less on the measurement?</p>
+<div class="split">
+<div class="mat">
+<div class="kicker">The two orders &nbsp;·&nbsp; gradient weights</div>
+<svg viewBox="0 0 348 320" role="img" id="drawing" aria-label="A square of two possible routes">
+<defs><marker id="arrowB" viewBox="0 0 10 10" markerWidth="3" markerHeight="3" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#2269a7"/></marker><marker id="arrowG" viewBox="0 0 10 10" markerWidth="3" markerHeight="3" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#126551"/></marker></defs>
+<path d="M46 274L294 274 294 26Z" fill="#e0edf7"/>
+<path id="upper" d="M46 274L46 26 294 26Z" fill="#daeee4"/>
+<path d="M46 274V26H294" fill="none" stroke="#9a9d9a" stroke-dasharray="7 6" stroke-width="3"/>
+<path d="M46 274L294 26" fill="none" stroke="#b48a32" stroke-width="2"/>
+<path d="M46 26L294 274" fill="none" stroke="#647e83" stroke-dasharray="3 6" stroke-width="2"/>
+<g fill="none" stroke-width="5" stroke-linecap="round">
+<path d="M46 274H294V32" stroke="#2269a7" marker-end="url(#arrowB)"/>
+<path d="M46 274V26H286" stroke="#126551" id="rev" marker-end="url(#arrowG)"/>
+</g>
+<g font-family="Georgia,serif" font-size="17" fill="#172f3b" text-anchor="middle">
+<text x="170" y="301">Weight on X</text>
+<text x="25" y="150" transform="rotate(-90 25 150)">Weight on Y</text>
+<text x="170" y="253" fill="#22588c">X then Y</text>
+<text x="170" y="53" id="caption" fill="#185f4d">Y then X</text>
+</g>
+<g id="spots" stroke-linecap="round">
+<path id="project" stroke="#a34132" stroke-width="3" fill="none"/>
+<circle r="7" fill="#2269a7" stroke="white" stroke-width="2" id="xy"/>
+<circle r="7" fill="#126551" stroke="white" stroke-width="2" id="yx"/>
+<circle r="11" fill="none" stroke="#912f23" stroke-width="3.5" id="answer"/>
+</g></svg>
+<div class="note">Each dot is a pair of weights that sum to one. The red ring marks the pair we use.</div>
+</div>
+<div>
+<h2>Keep one route or measure both</h2>
+<div class="buttons"><button id="one" aria-pressed="true">One route</button><button id="both" aria-pressed="false">Both routes</button></div>
+<div class="inputs">
+<label for="t" class="phase"><span>Position along the bridge</span><output id="pos"></output></label>
+<input id="t" type="range" min="0" max="100" step="1" value="10">
+</div>
+<div class="formula" aria-live="polite"><div class="tiny" id="weights"></div><div class="big num" id="cost"></div><div class="note">Squared gradient cost in normalized units</div></div>
+<p id="explain"></p>
+<div class="rule"></div><div class="barlabel"><span>Cost at the midpoint</span><span>½</span></div>
+<p class="small">Try the midpoint. Then move away and restore the other route. The average stays at the center of the square.</p>
+</div></div>
+<div class="cap">
+<div>
+<div class="controls"><label for="b" class="tiny gold">COUPLING × STATIC COST</label><select id="b"><option value=".1">0.1</option><option value=".25">0.25</option><option value="1" selected>1</option><option value="4">4</option><option value="16">16</option><option value="100">100</option></select></div>
+<p class="small">Now integrate across the bridge. On this Gaussian test the true one-step return is known. Compare it with the bound from each proof.</p>
+</div>
+<div><div class="barlabel"><span id="which" class="gold">Return cap</span><span id="limit"></span></div><div class="bar"><i id="tested"></i></div><div class="barlabel"><span>True Gaussian return</span><span id="real"></span></div><div class="bar"><i id="actual"></i></div><span id="match" class="note"></span></div>
+</div>
+<div class="footnote">
+<div><h2>What is real?</h2><p>The example is a correlated Gaussian pair. In this linear example the two gradient weights determine the exact cost. In the general proof we get an inequality. The lower panel uses the full bridge. It is independent of the slider position.</p></div>
+<div><h2>What is still missing?</h2><p>To prove a positive Yang–Mills mass gap we would need control over the cost of measuring the surviving signals as the lattice changes. An equality example alone cannot supply it.</p></div>
+</div>
+<details><summary class="tiny">Show the calculation and the cut</summary>
+<p>For the single route the weights are 1 − t and t. The second route swaps them. The difference in squared costs after averaging is 2(t − ½)². This is the linear example with the common derivative factored out.</p>
+<div class="math">B = βC<br>One-way comparison &nbsp; exp(−3 / (1 + 4B))<br>Two-way comparison &nbsp; B / (1 + B)</div>
+<p>The one-way proof uses a tangent bound. This comparison does not claim that every possible one-way method has the same loss. The upper half is recovered here by using the joint law of both endpoints. A record that somebody discarded it would supply no such information.</p>
+<p>Inspired by Chris Pang’s DARK, section 9.4, “Cost of becoming a triangle”. The diagram uses the square as a space of gradient weights. See the <a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-other-triangle/PROOF.md">derivation</a> and the <a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-other-triangle/SCOPE.md">scope and controls</a>.</p>
+</details>
+<footer><span>CHRIS PANG × HEARTHLINE &nbsp;·&nbsp; 29 DEC 2026</span><a href="https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-other-triangle.zip">Proof ZIP</a><button id="reset">Reset</button></footer>
+</main>
+<script>
+"use strict";
+const el=k=>document.getElementById(k), f=x=>x.toFixed(4);
+let both=false;
+function render(){
+ const t=Number(el("t").value)/100, b=Number(el("b").value), a=1-t;
+ const x=46+248*a,y=274-248*t, s=46+248*t, u=274-248*a;
+ for(const id of ["upper","rev","yx"]) el(id).style.display=both?"":"none";
+ el("caption").textContent=both?"Y then X":"Discarded";
+ el("caption").setAttribute("fill",both?"#185f4d":"#6b6254");
+ const move=(id,i,j)=>{el(id).setAttribute("cx",i);el(id).setAttribute("cy",j)};
+ move("xy",x,y);move("yx",s,u);move("answer",both?170:x,both?150:y);
+ el("project").setAttribute("d",both?"M"+x+" "+y+"L"+s+" "+u:"");
+ el("pos").value=t.toFixed(2);
+ el("weights").textContent=both?"½² + ½² =":a.toFixed(2)+"² + "+t.toFixed(2)+"² =";
+ const raw=a*a+t*t;
+ el("cost").textContent=f(both ? .5 : raw);
+ el("explain").textContent=t===.5?"Here the two orders already agree. Averaging saves nothing.":both?"The total is still one. Averaging saves "+f(raw-.5)+" in squared cost.":"The total is one. The unequal weights add "+f(raw-.5)+" to the squared cost.";
+ el("drawing").setAttribute("aria-label",el("weights").textContent+" "+el("cost").textContent+". "+el("explain").textContent);
+ el("one").setAttribute("aria-pressed",!both);el("both").setAttribute("aria-pressed",both);
+ const precision=1+1/b, actual=1/precision, cap=both ? b/(1+b) : Math.exp(-3/(1+4*b));
+ el("which").textContent=both?"Two-way return cap":"One-way return cap";
+ el("limit").textContent=f(cap);el("real").textContent=f(actual);
+ el("tested").style.width=100*cap+"%";el("actual").style.width=100*actual+"%";
+ el("match").textContent=both?"Exact on the linear Gaussian signal.":"Room left in the bound · "+f(cap-actual);
+}
+el("one").onclick=()=>{both=false;render()};
+el("both").onclick=()=>{both=true;render()};
+el("t").addEventListener("input",render);el("b").onchange=render;
+el("reset").onclick=()=>{both=false;el("t").value=10;el("b").value=1;render()};
+render()
+</script>
+</html>

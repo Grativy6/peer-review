@@ -13,6 +13,10 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## The Other Triangle
+
+29 December 2026 · Chris Pang with Hearthline. [Experiment](https://grativy6.github.io/peer-review/yang-mills/the-other-triangle/explore.html) · [Lean result](the-other-triangle/PairTorus.lean#L33) · [Map](the-other-triangle/MAP.md) · [Earlier papers](the-other-triangle/EARLY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-other-triangle.zip). Strong-coupling example and conditional continuum criterion. See the proof boundary before applying the theorem.
+
 ## The Cost of a Whisper
 
 29 December 2026 · Chris Pang with Hearthline. [Between ticks](https://grativy6.github.io/peer-review/yang-mills/the-cost-of-a-whisper/explore.html) · [Study map](the-cost-of-a-whisper/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-cost-of-a-whisper.zip). The study separates the short-time comparison from the two positive times needed to test a proposed common rate. The gauge calculation is a hand argument with formal components.
