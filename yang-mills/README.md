@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## Standing Room Only · What Failure of a Common Wilson Rate Would Require in Lean
+
+**[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 29 December 2026** · [Study](standing-room/README.md) · [Lean theorem](standing-room/AnyRound.lean#L99) · [Step into round 17](https://grativy6.github.io/peer-review/yang-mills/standing-room/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/standing-room.zip)
+
+A rate that works for every round is equivalent, under the stated assumptions, to [one moving combination per fixed pair](standing-room/PROOF.md). Failure would leave [slow combinations invisible to any finite bank of linear sensors](standing-room/Unseen.lean#L55). The existence of the physical rate remains open. [Replay 78 theorem reports](standing-room/VERIFY.md).
+
 ## Both Turns · A Spatial Lower Bound for the Winning Wilson Signal in Lean
 
 **[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 29 December 2026** · [Study](both-turns/README.md) · [Lean theorem](both-turns/NaturalRadius.lean#L64) · [Turn the link](https://grativy6.github.io/peer-review/yang-mills/both-turns/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/both-turns.zip)

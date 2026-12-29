@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 38 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 39 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -63,6 +63,12 @@ Two families can agree for as many rounds as you like. Each lattice can choose i
 Chris Pang with Hearthline · [Single-link proof](yang-mills/both-turns/NaturalRadius.lean#L64) · [Turn the link](https://grativy6.github.io/peer-review/yang-mills/both-turns/explore.html) · [Finite-window rate](yang-mills/both-turns/WinningRate.lean#L63) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/both-turns.zip)
 
 Turn the same link in opposite directions. The linear cost cancels. The resulting estimate survives the Wilson vacuum weighting. Under matching and a unique continuum vacuum, every fixed round horizon has a positive rate. A horizon-independent rate remains open.
+
+**[Standing Room Only · What Failure of a Common Wilson Rate Would Require in Lean](yang-mills/standing-room/README.md)**
+
+Chris Pang with Hearthline · [One moving combination](yang-mills/standing-room/AnyRound.lean#L99) · [Try all three controls](https://grativy6.github.io/peer-review/yang-mills/standing-room/explore.html) · [Two orders of limits](yang-mills/standing-room/SPECK.md) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/standing-room.zip)
+
+Could one slow signal defeat a common rate? Under the matching and vacuum assumptions, failure would force entire groups of slow directions. Try a vacuum speck that waits until round 17, two signals that nearly cancel and a full house invisible to 15 sensors.
 
 ## 20 · Off with which row?
 

@@ -13,6 +13,10 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## Standing Room Only
+
+29 December 2026 · Chris Pang with Hearthline. [Play](https://grativy6.github.io/peer-review/yang-mills/standing-room/explore.html) · [One combination](standing-room/AnyRound.lean#L99) · [Vacuum subtraction](standing-room/Subtract.lean#L43) · [Map](standing-room/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/standing-room.zip). The proof locates the common-rate question and explains what a failure would force.
+
 ## Both Turns
 
 29 December 2026 · Chris Pang with Hearthline. [Play](https://grativy6.github.io/peer-review/yang-mills/both-turns/explore.html) · [One edge](both-turns/NaturalRadius.lean#L64) · [Positive movement](both-turns/WinningRate.lean#L63) · [Map](both-turns/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/both-turns.zip). The bound through a fixed horizon leaves the infinite contest open.

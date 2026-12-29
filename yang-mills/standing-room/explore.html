@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Standing Room Only · Chris Pang · The seventeenth round</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#232b31;--navy:#0e2736;--gold:#ffce7f;--mint:#97e5d1;--coral:#ff927c;--red:#a0372e;--border:#cfc3ac;--paper:#fff9eb}
+body{background:#efe8d9;color:var(--ink);margin:0;font:16px/1.5 system-ui,sans-serif}
+main{max-width:990px;margin:auto;padding:18px 28px 34px}
+header,footer,.row,.buttons,.tick,.card{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{border-block:3px double var(--border);padding:10px 0}
+header,footer,.cap,.ticket,.tiny{font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}
+header svg{vertical-align:middle;margin-right:10px}
+h1,h2,p,figure{margin:0}
+h1{font:normal clamp(43px,7.5vw,80px)/1.02 Georgia,serif;letter-spacing:-.055em;margin:21px 0 11px}
+h2{font:normal 26px/1.15 Georgia,serif;letter-spacing:-.02em}
+header,.cap{color:#813227}
+.lede{font:20px/1.46 Georgia,serif;max-width:760px;margin-bottom:18px}
+button,select{min-height:41px;border:1px solid #a99d89;background:#fffcf4;border-radius:7px;padding:10px 14px;font:600 14px/1.2 system-ui;color:var(--ink);cursor:pointer}
+button:hover,select:hover{background:#e4dccb}
+button[aria-pressed=true],button.main{background:var(--navy);border-color:var(--navy);color:white}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid #dd8745;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+nav button{border-radius:30px;background:transparent}
+[hidden]{display:none!important}
+section{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--paper)}
+.top{padding:17px 22px}
+.top p{max-width:660px;margin-top:6px}
+.stage{color:white;background:radial-gradient(ellipse at top,#20445a,var(--navy) 80%);padding:21px 23px;font-variant-numeric:tabular-nums}
+.tick{align-items:flex-end;margin-bottom:8px}
+.tiny{font-weight:500;color:#e5edea}
+.read{font:normal clamp(28px,4.7vw,47px)/1.1 ui-monospace,monospace;letter-spacing:-.06em;margin-top:3px}
+.gold{color:var(--gold)}.green{color:var(--mint)}.pink{color:var(--coral)}
+.ticket{background:#224459;border:1px dashed #769aa9;padding:9px 11px;border-radius:5px;color:white}
+#curve{width:100%;height:172px;display:block;overflow:visible}
+.key{display:flex;gap:9px 22px;flex-wrap:wrap;color:#d9e4e8;font-size:13px}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{display:inline-block;width:20px;border-top:3px solid currentColor}.key .gold i{border-top-style:dashed}
+.controls{padding:14px 22px;display:grid;gap:16px;background:var(--paper)}
+.track{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.track label{font-weight:600;font-size:15px;min-width:100px}
+input[type=range]{accent-color:var(--red);min-width:80px;flex:1;cursor:pointer}
+input[type=checkbox]{accent-color:var(--red);width:17px;height:17px;margin:0 7px 0 0;vertical-align:-3px}
+label{font-size:15px;font-weight:550}
+.response{padding:15px 22px;background:#f1e0be;font:18px/1.41 Georgia,serif}
+.proof{padding:15px 22px;border-top:1px dashed #beae91}
+summary{font-weight:600;cursor:pointer}
+.proof p{margin:10px 0 2px;max-width:750px}
+.emph{font-weight:600;font-variant-numeric:tabular-nums}
+footer{margin-top:19px;font-size:11px}
+a{color:#80332c}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:21px 0}
+.cols p{font-size:15px;margin-top:7px}
+#voices{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:14px}
+.voice{border-radius:10px 10px 4px 4px;border-bottom:4px solid #0003;background:var(--mint);color:#072e38;padding:8px 4px;text-align:center;font:600 15px/1.4 ui-monospace,monospace}
+.voice.neg{background:var(--gold);color:#39261c}
+.voice small{display:block;font-size:11px;font-weight:500}
+.equation{font:23px/1.5 Georgia,serif;text-align:center;padding:15px 0;border-block:1px solid #ffffff33;margin-block:12px}
+@media(max-width:650px){
+main{padding:11px 12px 22px}
+h1{margin:16px 0 8px}
+header,footer,.tiny,.cap{font-size:10px;letter-spacing:.055em}
+header svg{width:24px;margin-right:5px}
+.lede{font-size:18px;margin-bottom:12px}
+nav{gap:5px}
+nav button{font-size:13px;flex:1;padding:8px 5px}
+.top,.stage,.controls,.response,.proof{padding:13px}
+.top p{font-size:15px}
+.track{gap:7px}.buttons{gap:7px}
+.track input[type=range]{min-width:55%}
+.buttons button{flex:auto;padding:8px 9px}
+.read{font-size:26px}
+#curve{height:160px}
+.key{font-size:12px;gap:7px 13px}
+.ticket{font-size:11px;padding:6px}
+.cols{grid-template-columns:1fr;gap:15px}
+.response{font-size:16px}
+#voices{grid-template-columns:repeat(4,1fr);gap:5px}
+.voice{font-size:12px}
+}
+</style>
+<main>
+<header><span><svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 1H33V7a3 3 0 0 0 0 6v6H1v-6a3 3 0 0 0 0-6Z"/><path d="M10 2v16" stroke-dasharray="2 2"/><path d="m21 5 1.4 3.1 3.4.4-2.5 2.3.6 3.4-2.9-1.6-3 1.6.6-3.4-2.4-2.3 3.4-.4Z"/></svg><a href="https://grativy6.github.io/peer-review/#standing-room">← Gallery</a> · Review 21</span><span>Chris Pang · Hearthline</span></header>
+<h1>Standing Room Only</h1>
+<p class="lede">The active signal loses half its strength each round. A speck of the vacuum stays put. How long before that tiny guest takes over the room?</p>
+<nav aria-label="Experiments"><button data-show="speck">One speck</button><button data-show="pair">Two voices</button><button data-show="room">Full house</button></nav>
+<section id="speck">
+<div class="top row"><h2>One more round</h2><label>Depth <select id="depth"></select></label></div>
+<div class="stage">
+<div class="tick">
+<div><div class="tiny">Fraction retained</div><div id="retained" class="read green"></div></div>
+<div><div class="tiny">Test limit</div><div class="read gold">75%</div></div>
+<div class="ticket" id="ticket"></div>
+</div>
+<svg id="curve" role="img" aria-label="Fraction retained by round"></svg>
+<div class="key"><span class="green"><i></i>With vacuum</span><span class="gold"><i></i>Test limit</span><span class="pink"><i></i>After subtraction</span></div>
+</div>
+<div class="controls">
+<div class="track"><label for="round">Round <output id="age"></output></label><input id="round" type="range" min="0" max="42" value="16"></div>
+<div class="buttons"><button id="previous">Step −1</button><button id="next" class="main">Step +1</button><button id="tie">Boundary</button><label><input type="checkbox" id="repair">Subtract vacuum</label></div>
+</div>
+<p class="response" id="result" aria-live="polite"></p>
+<details class="proof"><summary>What survives refinement?</summary>
+<p>The amplitude <span id="amp" class="emph"></span> contributes its square <span id="sq" class="emph"></span> to every raw reading. At round <i>n</i> we read 2<sup>−n</sup> + 4<sup>−d</sup>. The test compares that reading with the next one. The last pass is at <i>n</i> = 2<i>d</i> for every depth <i>d</i>.</p>
+<p>Fix a round first and this speck disappears as the depth grows. Fix a depth first and it eventually dominates. One extra reading, the squared vacuum overlap, lets us subtract it from each raw return before forming ratios. The two curves stay visible for comparison.</p></details>
+</section>
+<section id="pair" hidden>
+<div class="top"><h2>How loud is the difference?</h2><p>Two signals share a nearly stationary part. The small parts move quickly in opposite directions. Subtract the signals and the shared part vanishes.</p></div>
+<div class="stage">
+<div class="equation" id="duet"></div>
+<div class="tick"><div><div class="tiny">One signal</div><div class="read green" id="alone"></div></div><div><div class="tiny">After mixing</div><div class="read gold">1</div></div><div><div class="tiny">Before mixing</div><div class="read pink" id="before"></div></div></div>
+<p style="color:#dce7e8;margin-top:18px">Squared movement divided by three different squared sizes</p>
+</div>
+<div class="controls">
+<div class="track"><label for="small">Small part <output id="eta"></output></label><input id="small" type="range" min="0" max="12" value="4"></div>
+<div class="track"><label for="slow">Slow loss <output id="epsilon"></output></label><input id="slow" type="range" min="1" max="16" value="10"></div>
+</div>
+<p class="response">Shrinking the small part leaves the middle score at one. The last score shows how little of the original size survives subtraction.</p>
+<details class="proof"><summary>Why the size matters</summary>
+<p>The transfer multiplies the two coordinates by 1−ε and ½. Its movement on (x,y) is 2εx²+y². Each original vector (1,±a) scores (2ε+a²)/(1+a²). Their difference (0,2a) scores 1 against its own size and a²/(1+a²) against the square of the sum of the input norms.</p>
+<p>This is a two-mode scale check. It explains why the existence result and the numerical rate certificate have different hypotheses.</p>
+</details>
+</section>
+<section id="room" hidden>
+<div class="top"><h2>A place the sensors cannot see</h2><p>Each seat has a signed weight. Add them for the vacuum reading. Sensor <i>k</i> multiplies each weight by its seat number raised to power <i>k</i> before adding.</p></div>
+<div class="stage">
+<div class="tick"><div><div class="tiny">Seats</div><div class="read green" id="seats"></div></div><div><div class="tiny">Vacuum</div><div class="read gold" id="vac"></div></div><div><div class="tiny">Sensor reading</div><div class="read pink" id="sensor"></div></div></div>
+<div id="voices"></div>
+</div>
+<div class="controls">
+<div class="track"><label for="rank">Sensors <output id="nr"></output></label><input id="rank" type="range" min="1" max="15" value="15"></div>
+<div class="track"><label for="which">Read power <output id="power"></output></label><input id="which" type="range" min="1" max="16" value="1"></div>
+<div class="buttons"><button id="oneextra" class="main">Add one more reading</button><button id="back">Read last original</button></div>
+</div>
+<p class="response" id="receipt" aria-live="polite"></p>
+<details class="proof"><summary>Why are all the original readings zero?</summary>
+<p>With <i>r</i> sensors take the alternating binomial coefficients of order <i>r</i>+1. A finite difference of that order annihilates every polynomial up to degree <i>r</i>. The first surviving reading has magnitude (<i>r</i>+1)!. The extra reading distinguishes this example from zero.</p>
+<p>This illustrates the dimension count. The Lean theorem allows arbitrary complex linear sensors. Its slow directions come from the Wilson contest if the common rate fails. These seat weights are a separate example.</p></details>
+</section>
+<div class="cols"><div><h2>What Lean checked</h2><p>Under the matching and vacuum assumptions, failure of a common rate would produce arbitrarily large groups of winners. Every combination in such a group would barely move.</p></div>
+<div><h2>What stays open</h2><p>Does the physical Wilson family force even one combination in each group to move enough? The examples here illustrate the logic. No simulated reading answers that question.</p></div></div>
+<footer><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/standing-room/README.md">Read the review ↗</a><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/standing-room/AnyRound.lean#L99">Lean theorem ↗</a><a href="https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/standing-room.zip">Proof ZIP</a><a href="https://grativy6.github.io/peer-review/yang-mills/both-turns/explore.html">Try Both Turns ↗</a></footer>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const numbers=new Intl.NumberFormat("en-US");
+const gcd=(x,y)=>y?gcd(y,x%y):x;
+function fraction(x,y){let g=gcd(x,y);return x/g+"/"+y/g}
+function val(d,n){return (2**(2*d)+2**(n+1))/(2*(2**(2*d)+2**n))}
+const choice=by("depth");
+for(let d=1;d<=16;d++)choice.add(new Option(d,d,false,d===8));
+function draw(){
+ const d=+choice.value,n=+by("round").value,fix=by("repair").checked;
+ const e=2**(2*d),v=2**n,a=e+2*v,b=2*(e+v),f=fix ? 0.5 : a/b;
+ by("age").textContent=n;
+ by("amp").textContent="1/"+numbers.format(2**d);
+ by("sq").textContent="1/"+numbers.format(e);
+ by("retained").textContent=(f*100).toFixed(3)+"%";
+ by("retained").className="read "+(fix?"pink":"green");
+ by("ticket").textContent=fix?"Pass · centered":n===2*d?"Pass · equality":n<2*d?"Pass":"Fail";
+ by("previous").disabled=n===0;by("next").disabled=n===42;
+ by("result").textContent=fix?"After subtracting 1/"+numbers.format(e)+" from both raw readings, exactly 1/2 remains each round.":n===2*d?"Exactly 3/4 remains. Equality still passes. Take one more step.":n===2*d+1?"Exactly 5/6 remains. Round "+n+" is the first failure. Now subtract the vacuum.":"The exact ratio is "+fraction(a,b)+". The first failure is at round "+(2*d+1)+".";
+ const plot=by("curve"),w=plot.clientWidth,h=plot.clientHeight;if(!w)return;
+ const start=37,end=w-14,X=k=>start+(end-start)*k/42,Y=t=>h-28-(h-47)*(t-.5)*2;
+ let svg="";
+ for(let t of [.5,.75,1])svg+='<line x1="'+start+'" x2="'+end+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="'+(t===.75?"#ffce7f":"#526e78")+'" stroke-dasharray="5 4"/><text x="0" y="'+(Y(t)+4)+'" fill="#f4ecd9" font-size="11">'+100*t+'%</text>';
+ for(let i=0;i<=42;i+=7)svg+='<text x="'+X(i)+'" y="'+(h-6)+'" text-anchor="middle" fill="#f4ecd9" font-size="11">'+i+'</text>';
+ const pts=Array.from({length:43},(_,k)=>X(k)+','+Y(val(d,k))).join(' ');
+ svg+='<polyline points="'+pts+'" fill="none" stroke="#97e5d1" stroke-width="3"/>';
+ svg+='<line x1="'+start+'" x2="'+end+'" y1="'+Y(.5)+'" y2="'+Y(.5)+'" stroke="#ff927c" stroke-width="2"/>';
+ svg+='<path stroke="#fff8e3" d="M'+X(n)+' 7V'+(h-21)+'"/><circle fill="'+(fix?"#ff927c":"#97e5d1")+'" stroke="#122834" stroke-width="2" cx="'+X(n)+'" cy="'+Y(f)+'" r="7"/>';
+ plot.innerHTML=svg;
+ plot.setAttribute("aria-label","Round "+n+". "+by("ticket").textContent+". Retained "+by("retained").textContent);
+}
+function duet(){
+ const x=2**(+by("small").value),y=2**(+by("slow").value);
+ by("eta").textContent="1/"+x;by("epsilon").textContent="1/"+y;
+ by("duet").textContent="(1, 1/"+x+") − (1, −1/"+x+")";
+ by("alone").textContent=((2/y+1/(x*x))/(1+1/(x*x))).toPrecision(4);
+ by("before").textContent=(1/(1+x*x)).toPrecision(4);
+}
+function house(){
+ const r=+by("rank").value, order=r+1;
+ by("which").max=order;
+ const k=+by("which").value;
+ by("nr").textContent=r;by("power").textContent=k;by("seats").textContent=r+2;
+ let weights=[],c=1n,sum=0n,ans=0n;
+ for(let j=0;j<=order;j++){
+  weights.push(c);sum+=c;ans+=c*BigInt(j)**BigInt(k);
+  c=-c*BigInt(order-j)/BigInt(j+1)
+ }
+ by("vac").textContent=String(sum);
+ by("sensor").textContent=String(ans);by("sensor").style.fontSize=ans?'clamp(18px,3.3vw,34px)':'';
+ by("voices").innerHTML=weights.map((v,j)=>'<div class="voice '+(v<0n?'neg':'')+'"><small>Seat '+j+'</small>'+(v>0n?'+':'')+String(v)+'</div>').join("");
+ by("receipt").textContent=k===order?"The extra reading is "+numbers.format(ans)+". It separates these weights from an empty room.":"All "+r+" original sensors and the vacuum report zero. Every seat has a nonzero weight. Try one extra reading.";
+}
+const displays={speck:draw,pair:duet,room:house};
+function show(id){
+ for(const b of document.querySelectorAll("nav button")){const selected=b.dataset.show===id;b.setAttribute("aria-pressed",selected);by(b.dataset.show).hidden=!selected}
+ displays[id]();
+}
+for(const b of document.querySelectorAll("nav button"))b.onclick=()=>show(b.dataset.show);
+for(const id of ["depth","round","repair"])by(id).oninput=draw;
+choice.onchange=()=>{by("round").value=2*choice.value;draw()};
+by("next").onclick=()=>{by("round").stepUp();draw()};
+by("previous").onclick=()=>{by("round").stepDown();draw()};
+by("tie").onclick=()=>{by("repair").checked=false;by("round").value=2*choice.value;draw()};
+by("small").oninput=by("slow").oninput=duet;
+by("which").oninput=house;by("rank").oninput=()=>{by("which").value=1;house()};
+by("oneextra").onclick=()=>{by("which").value=by("which").max;house()};
+by("back").onclick=()=>{by("which").value=by("rank").value;house()};
+window.addEventListener("resize",draw);show('speck');
+</script>
+</html>
