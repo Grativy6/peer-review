@@ -13,6 +13,10 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## The Cost of a Whisper
+
+29 December 2026 · Chris Pang with Hearthline. [Between ticks](https://grativy6.github.io/peer-review/yang-mills/the-cost-of-a-whisper/explore.html) · [Study map](the-cost-of-a-whisper/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-cost-of-a-whisper.zip). The study separates the short-time comparison from the two positive times needed to test a proposed common rate. The gauge calculation is a hand argument with formal components.
+
 ## The Quiet Grid
 
 29 December 2026 · Chris Pang with Hearthline. [Play](https://grativy6.github.io/peer-review/yang-mills/the-quiet-grid/explore.html) · [Study map](the-quiet-grid/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-quiet-grid.zip). The proof client uses the earlier One More Tick sources and the pinned Lean 4.36.0 release. See the explicit volume condition and the limits on time evolution.

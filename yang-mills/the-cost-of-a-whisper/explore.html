@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Between ticks · The Cost of a Whisper</title>
+<style>
+:root{--paper:#fcf8ec;--ink:#192d38;--deep:#132e39;--rust:#a04025;--t:#116760;--line:#cec7b8;--mono:'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.44 Georgia,serif}main{max-width:980px;margin:0 auto;padding:30px 28px 45px}nav,footer,.row,.labels,.tag{font:600 12px/1.5 var(--mono);letter-spacing:.04em}nav,footer,.row,.labels{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding-bottom:11px;border-bottom:2px solid}a{color:var(--t);text-underline-offset:4px}button,select{color:inherit;background:#fffdf4;border:1px solid #817966;font:600 14px var(--mono);padding:8px 10px;border-radius:4px;cursor:pointer}button:hover,select:hover{border-color:var(--t);background:#e5f2ec}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d57210;outline-offset:3px}h1{font-size:clamp(40px,7vw,72px);line-height:1.03;margin:27px 0 8px;font-weight:400;letter-spacing:-.04em}p{margin:6px 0 17px;max-width:75ch}.controls{display:grid;grid-template-columns:minmax(170px,1.3fr) 1fr 1fr auto;gap:22px;align-items:end;margin:23px 0 19px}label{font:600 13px/1.5 var(--mono);display:grid;gap:8px}input{width:100%;height:30px;accent-color:var(--t);margin:0}output{font-variant-numeric:tabular-nums}.meter{display:flex;justify-content:space-between}
+.reading{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;background:var(--deep);color:#fff9e8;border-radius:8px;padding:20px 20px 17px;gap:20px}.eyebrow{color:#92dfcf;font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em}.chart{min-width:0}.chart svg{width:100%;display:block}.tag{color:#ffe6bb;margin-bottom:8px}.legend{font:13px/1.5 var(--mono);color:#f3eddf;display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0 0}.legend b{color:#8be2d0}.legend span{color:#ffb084}
+.big{font:400 clamp(41px,5vw,64px)/1.2 Georgia,serif;color:#ffb084;letter-spacing:-.04em}.aside p{font-size:16px;margin-bottom:10px}.aside{padding-right:8px}.gap{border-top:1px solid #657a80;padding-top:9px;font:13px/1.5 var(--mono)}.tickbox{padding:16px 0 18px;border-bottom:2px solid var(--ink)}#ticks{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;margin:8px 0 10px}.stamp{padding:6px 0 5px;background:#d9e9da;color:#184e48;text-align:center;font:600 14px/1.5 var(--mono);border-radius:4px}.stamp small{display:block;font-weight:400}.stamp.last{background:#f5ddc8;color:var(--rust)}.row b{color:var(--t)}h2{font:400 29px/1.14 Georgia,serif;margin:21px 0 10px;letter-spacing:-.02em}.note{display:grid;grid-template-columns:1fr 1fr;gap:30px;font-size:16.5px}summary{cursor:pointer;font:600 14px/1.4 var(--mono)}details{border-top:1px solid var(--line);padding:15px 0;font-size:16px}details p{margin-top:14px}.formula{font:14px/1.7 var(--mono);overflow-wrap:anywhere}footer{border-top:2px solid var(--ink);padding-top:15px}#error{color:var(--rust);font-weight:bold}.rust{color:var(--rust)}
+@media(max-width:760px){main{padding:18px 16px 35px}.controls{grid-template-columns:1fr 1fr;gap:14px}.reading{grid-template-columns:1fr;gap:12px;padding:17px 14px}.aside{border-top:1px solid #657a80;padding-top:12px}.aside p{max-width:none}.note{grid-template-columns:1fr;gap:0}h1{margin-top:20px}nav{font-size:11px}.row{gap:4px}.big{font-size:42px}.legend{font-size:12px}.controls button{min-height:36px}label{font-size:12px}}
+@media(max-width:400px){body{font-size:16px}.controls{gap:12px 8px}main{padding-inline:12px}select{max-width:100%;min-width:0;font-size:13px}#ticks{gap:3px}label{min-width:0}.tag{font-size:11px}.labels{font-size:11px}.chart svg{margin-left:-4px;width:calc(100% + 6px)}}
+</style>
+<main>
+<nav><a href="https://grativy6.github.io/peer-review/#between-ticks">← Gallery</a><span>REVIEW 21</span><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-cost-of-a-whisper/README.md">The Cost of a Whisper</a></nav>
+<h1>Between ticks</h1>
+<p>Two signals start at one. Your instrument reads once a second. How much can it miss before the very first reading?</p>
+<div class="controls">
+<label><span class="meter">Seconds matched <output id="many" for="m"></output></span><input id="m" type="range" min="1" max="8" value="8"></label>
+<label>Ticks per second<select id="q"><option>20</option><option selected>32</option><option>64</option><option>128</option></select></label>
+<label>First spectral node<select id="narrow"><option value="1">Even grid</option><option value="64">÷ 64</option><option value="1024" selected>÷ 1,024</option><option value="16384">÷ 16,384</option></select></label>
+<button id="reset">Reset</button>
+</div>
+<div id="error" role="alert"></div>
+<div class="reading">
+<div class="chart">
+<div class="tag">FIRST SECOND &nbsp; / &nbsp; RETURN SIGNAL</div>
+<svg id="chart" viewBox="0 0 470 245" role="img" aria-label="Two return signals inside the first physical second."></svg>
+<div class="legend"><b>━━ Reference</b><span>┄┄ With fast component</span></div>
+</div>
+<div class="aside" aria-live="polite">
+<div class="eyebrow">Hidden starting weight</div>
+<div class="big" id="share"></div>
+<p>This share of the second signal halves every fine tick. The other weights shift just enough to hide it from every scheduled reading.</p>
+<div id="first" class="gap"></div>
+</div>
+</div>
+<div class="tickbox">
+<div class="row"><span>WHOLE SECONDS</span><b id="match"></b></div>
+<div id="ticks"></div>
+<div class="row"><span id="next"></span><span class="rust" id="difference"></span></div>
+</div>
+<section class="note">
+<div><h2>Try a finer clock.</h2><p>Hold the other settings steady. The reference curve stays put. The fast component still halves in one tick, even as that tick shrinks. The marker on the left follows it.</p></div>
+<div><h2>Where’s the catch?</h2><p>Moving the slider builds a <em>new pair</em>. No single pair here fools every possible reading. The proof uses all fixed integer times in the limit, or a separate comparison with suitable companion signals.</p></div>
+</section>
+<details><summary>How the two signals are built</summary>
+<p>A spectral node <i>x</i> contributes its weight times <i>x</i><sup>t</sup> at time <i>t</i>. For a match through second <i>M</i>, use nodes <i>j</i> / (2<i>M</i> + 2), with <i>j</i> from 1 to <i>M</i> + 1. Optionally divide the first node by the selected factor. Add one much faster node <i>h</i> = 2<sup>−ticks per second</sup>.</p>
+<p>Lagrange interpolation shifts the old weights to pay for the new one while keeping all polynomials through degree <i>M</i> unchanged. Every weight stays nonnegative. The first unequal moment has a known exact value.</p>
+<div class="formula" id="algebra"></div>
+<p>The stamps check integer moments with exact rational arithmetic. The graph and displayed magnitudes use rounded numbers. These are synthetic positive transfer operators. See the <a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-cost-of-a-whisper/CONTROLS.md">proof and controls</a>.</p>
+</details>
+<footer><span>CHRIS PANG × HEARTHLINE &nbsp;·&nbsp; 29 DEC 2026</span><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-cost-of-a-whisper/PROOF.md">The three-time test</a><a href="https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-cost-of-a-whisper.zip">Offline ZIP</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), abs=a=>a<0n?-a:a;
+function gcd(a,b){while(b)[a,b]=[b,a%b];return abs(a)}
+function frac(a,b=1n){if(!b)throw Error("zero denominator");const g=gcd(a,b)*(b<0n?-1n:1n);return [a/g,b/g]}
+const Z=frac(0n),O=frac(1n),add=([a,b],[c,d])=>frac(a*d+b*c,b*d),sub=([a,b],[c,d])=>frac(a*d-b*c,b*d),mul=([a,b],[c,d])=>frac(a*c,b*d),div=([a,b],[c,d])=>frac(a*d,b*c),sum=f=>f.reduce(add,Z),eq=(x,y)=>x[0]===y[0]&&x[1]===y[1],prod=f=>f.reduce(mul,O);
+function val([a,b]){const e=abs(a).toString().length,f=b.toString().length;
+return (a<0n?-1:1)*Number(abs(a).toString().slice(0,15))/Number(b.toString().slice(0,15))*10**(Math.max(e-15,0)-Math.max(f-15,0))}
+function draw(){
+const m=+el("m").value,q=+el("q").value,n=+el("narrow").value;
+el("many").value=m;el("error").textContent="";
+const nodes=Array.from({length:m+1},(_,i)=>frac(BigInt(i+1),BigInt((2*m+2)*(i?1:n))));
+const fast=frac(1n,2n**BigInt(q));
+if(val(fast)>=val(nodes[0]))throw Error("Choose a finer clock to fit the extra node.");
+const basis=x=>nodes.map((u,i)=>prod(nodes.map((v,j)=>i===j?O:div(sub(x,v),sub(u,v)))));
+const orig=basis(Z).map(x=>x[0]>0n?x:Z),a=div(O,sum(orig)),ref=orig.map(x=>mul(a,x));
+const alt=basis(fast).map((x,i)=>sub(ref[i],mul(a,x)));
+if(alt.some(x=>x[0]<0n))throw Error("negative weight");
+const x=nodes.concat([fast]),A=ref.concat([Z]),B=alt.concat([a]);
+const nth=(p,k)=>sum(x.map(([u,v],i)=>mul(p[i],frac(u**BigInt(k),v**BigInt(k)))));
+let gap;
+const tape=el("ticks");tape.replaceChildren();tape.style.setProperty("--n",m+2);
+for(let k=0;k<=m+1;k++){
+ const r=nth(A,k),s=nth(B,k),same=eq(r,s);
+ if(same!==(k<=m))throw Error("moment test failed");
+ const d=document.createElement("div");d.className="stamp"+(same?"":" last");d.innerHTML="<small>"+k+"</small>"+(same?"=":"≠");tape.append(d);
+ if(!same)gap=sub(s,r)
+}
+if(!eq(gap,mul(a,prod(nodes.map(v=>sub(fast,v))))))throw Error("first difference failed");
+const curve=p=>{const weights=p.map(val),rates=x.map(val);return t=>weights.reduce((s,w,i)=>s+w*rates[i]**t,0)};
+const f=curve(A),g=curve(B),X=t=>40+t*414,Y=y=>213-y*188;
+let svg="";
+const line=(x,y,u,v,color="#55717a",dash="")=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+color+'" stroke-dasharray="'+dash+'" fill="none"/>';
+const label=(x,y,w,anchor="middle")=>'<text fill="#c2d6d3" font-family="monospace" font-size="14" text-anchor="'+anchor+'" x="'+x+'" y="'+y+'">'+w+'</text>';
+for(let j=0;j<=4;j++){let v=j/4;svg+=line(40,Y(v),454,Y(v),"#385563")+label(34,Y(v)+5,v.toFixed(2),"end");svg+=label(X(v),235,["0","¼","½","¾","1s"][j])}
+svg+=line(X(1/q),23,X(1/q),214,"#fff9d1","2 4")+label(X(1/q)+5,14,"tick 1","start");
+for(const [fn,col,ds] of [[f,"#8be2d0",""],[g,"#ffb084","7 4"]]){
+ let d="";for(let j=0;j<=640;j++){const t=(j/640)**2;d+=(j?"L":"M")+X(t).toFixed(2)+" "+Y(fn(t)).toFixed(2)}
+ svg+='<path d="'+d+'" stroke="'+col+'" stroke-width="3.5" fill="none" stroke-dasharray="'+ds+'"/><circle cx="'+X(1/q)+'" cy="'+Y(fn(1/q))+'" r="5" fill="'+col+'" stroke="#132e39" stroke-width="1.5"/>';
+}
+el("chart").innerHTML=svg;el("chart").setAttribute("aria-label","After one fine tick the reference is "+f(1/q).toFixed(4)+" and the competitor is "+g(1/q).toFixed(4)+". Both reach "+f(1).toFixed(4)+" at one second.");
+el("share").textContent=(100*val(a)).toFixed(2)+"%";
+el("match").textContent=(m+1)+" equal readings, including zero";
+el("first").textContent="After 1/"+q+" s · "+f(1/q).toFixed(4)+" vs "+g(1/q).toFixed(4);
+el("next").textContent="First unequal whole second · "+(m+1);
+el("difference").textContent="Absolute gap "+Math.abs(val(gap)).toExponential(6);
+el("algebra").textContent="Fast share α = "+a.join("/")+". Signed difference at second "+(m+1)+" = α ∏(h − xⱼ).";
+}
+function render(){try{draw()}catch(e){el("error").textContent=e.message;throw e}}
+for(let id of ["m","q","narrow"])el(id).addEventListener("input",render);
+el("reset").onclick=()=>{el("m").value=8;el("q").value=32;el("narrow").value=1024;render()};
+render()
+</script>
+</html>

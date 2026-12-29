@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## The Cost of a Whisper · 29 December 2026
+
+[**Play Between ticks**](https://grativy6.github.io/peer-review/yang-mills/the-cost-of-a-whisper/explore.html) · [Study](the-cost-of-a-whisper/README.md) · [Wilson estimate](the-cost-of-a-whisper/HISTORY.md) · [Checks](the-cost-of-a-whisper/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-cost-of-a-whisper.zip)
+
+The same nine readings can hide a large difference before the first second ends. A comparison at two positive times gives a precise target for a common decay rate on a dense family of physical tests. Establishing that rate and the required matching remains open.
+
 ## The Quiet Grid · 29 December 2026
 
 [**Try the faint signal**](https://grativy6.github.io/peer-review/yang-mills/the-quiet-grid/explore.html) · [Read the study](the-quiet-grid/README.md) · [Checks](the-quiet-grid/VERIFY.md) · [Download](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-quiet-grid.zip)

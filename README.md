@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 32 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 33 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -29,6 +29,10 @@ Two machines give identical first readings. Can one hide a slower motion? The ne
 **[The Quiet Grid](https://grativy6.github.io/peer-review/yang-mills/the-quiet-grid/explore.html)** · [The link argument](yang-mills/the-quiet-grid/LINK.md) · [Limits and controls](yang-mills/the-quiet-grid/LIMITS.md) · [Lean checks](yang-mills/the-quiet-grid/VERIFY.md) · [Quiet Grid ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-quiet-grid.zip)
 
 Can a signal go nearly silent and still contain a long-lived motion? A bound for straight paths covers even nonlinear readings of a coarse slice in a specified range of volumes. The full decay rate remains open.
+
+**[Between ticks](https://grativy6.github.io/peer-review/yang-mills/the-cost-of-a-whisper/explore.html)** · [The Cost of a Whisper](yang-mills/the-cost-of-a-whisper/README.md) · [Proofs](yang-mills/the-cost-of-a-whisper/PROOF.md) · [Lean checks](yang-mills/the-cost-of-a-whisper/VERIFY.md) · [Study ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-cost-of-a-whisper.zip)
+
+Two signals agree at nine scheduled readings. Speed up the clock to catch what happens in the first second. The review connects the cost of seeing a signal on a Wilson grid to a conditional test for a common decay rate.
 
 ## 20 · Off with which row?
 
