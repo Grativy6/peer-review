@@ -13,6 +13,10 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## Both Turns
+
+29 December 2026 · Chris Pang with Hearthline. [Play](https://grativy6.github.io/peer-review/yang-mills/both-turns/explore.html) · [One edge](both-turns/NaturalRadius.lean#L64) · [Positive movement](both-turns/WinningRate.lean#L63) · [Map](both-turns/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/both-turns.zip). The bound through a fixed horizon leaves the infinite contest open.
+
 ## The Last Signal
 
 29 December 2026 · Chris Pang with Hearthline. [Play](https://grativy6.github.io/peer-review/yang-mills/last-signal/explore.html) · [One-tick criterion](last-signal/AcrossCutoffs.lean#L80) · [Map](last-signal/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/last-signal.zip). Each lattice selects its own winner. The common positive rate on the physical family remains open.

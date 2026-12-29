@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## Both Turns · A Spatial Lower Bound for the Winning Wilson Signal in Lean
+
+**[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 29 December 2026** · [Study](both-turns/README.md) · [Lean theorem](both-turns/NaturalRadius.lean#L64) · [Turn the link](https://grativy6.github.io/peer-review/yang-mills/both-turns/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/both-turns.zip)
+
+Opposite turns yield a quadratic cost for the [spatial comparison](both-turns/PROOF.md). The [time estimate](both-turns/WINDOW.md) gives a common rate through each fixed number of rounds under matching and a unique vacuum. Keeping the rate away from zero as the horizon increases remains open. [Replay 88 theorem reports](both-turns/VERIFY.md).
+
 ## The Last Signal · A One-Tick Test for a Whole Wilson Family in Lean
 
 **[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 29 December 2026** · [Study](last-signal/README.md) · [Lean theorem](last-signal/AcrossCutoffs.lean#L80) · [Step across round 73](https://grativy6.github.io/peer-review/yang-mills/last-signal/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/last-signal.zip)

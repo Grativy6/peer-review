@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 37 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 38 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -57,6 +57,12 @@ Two neighboring slices can move easily in isolation. Put them back into the chai
 Chris Pang with Hearthline · [Lean theorem](yang-mills/last-signal/AcrossCutoffs.lean#L80) · [Give label 8 a turn](https://grativy6.github.io/peer-review/yang-mills/last-signal/explore.html) · [Wilson calculation](yang-mills/last-signal/WILSON.md) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/last-signal.zip)
 
 Two families can agree for as many rounds as you like. Each lattice can choose its own winning signal. Under fixed-label matching and density, a recurring lower rate of movement for those winners would cover the whole family. The physical lower bound remains open.
+
+**[Both Turns · A Spatial Lower Bound for the Winning Wilson Signal in Lean](yang-mills/both-turns/README.md)**
+
+Chris Pang with Hearthline · [Single-link proof](yang-mills/both-turns/NaturalRadius.lean#L64) · [Turn the link](https://grativy6.github.io/peer-review/yang-mills/both-turns/explore.html) · [Finite-window rate](yang-mills/both-turns/WinningRate.lean#L63) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/both-turns.zip)
+
+Turn the same link in opposite directions. The linear cost cancels. The resulting estimate survives the Wilson vacuum weighting. Under matching and a unique continuum vacuum, every fixed round horizon has a positive rate. A horizon-independent rate remains open.
 
 ## 20 · Off with which row?
 
