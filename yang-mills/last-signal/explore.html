@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Signal · Chris Pang · One-tick Wilson test in Lean</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#142c31;--teal:#076b65;--paper:#f8f5ed;--line:#d5d5c7;--shell:#edebe2;--gold:#ffbf76;--glow:#80e6d0}
+body{margin:0;background:var(--shell);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:22px 30px}
+header,nav,.tools,.line,.chips,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer{border-bottom:1px solid #bcbeb2;padding-bottom:14px}
+small,.label,header,footer{font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+#mark{width:41px;height:20px;vertical-align:middle;margin-right:10px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(42px,7vw,78px)/1 Georgia,serif;letter-spacing:-.045em;margin:23px 0 11px}
+h2{font:normal 24px/1.1 Georgia,serif;letter-spacing:-.025em}
+.intro{max-width:770px;font:normal 19px/1.45 Georgia,serif;margin-bottom:21px}
+section{border-radius:14px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.tools{padding:14px 20px}
+button,select{font:600 14px/1.2 system-ui;color:var(--ink);border:1px solid #a1aea8;background:#fffef9;cursor:pointer;min-height:40px;padding:9px 13px;border-radius:7px}
+button:hover,select:hover{background:#e3e9df}
+button.primary{background:var(--teal);border-color:var(--teal);color:white}
+button.primary:hover{background:#03554f}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid #bd6334;outline-offset:3px}
+label{font-size:14px;font-weight:580}
+select{margin-left:5px}
+.screen{background:radial-gradient(ellipse at 27% 15%,#1a4248,#0b222a 78%);color:#fffdf5;padding:19px 24px 10px;font-variant-numeric:tabular-nums}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.meter{display:flex;gap:6px 13px;align-items:center;flex-wrap:wrap}
+.meter+.meter{border-left:1px solid #517076;padding-left:20px}
+.meter strong{font:normal clamp(28px,4.5vw,49px)/1.18 ui-monospace,monospace;letter-spacing:-.055em}
+.meter p{font:14px/1.4 system-ui}
+.blue{color:var(--glow)}.orange{color:var(--gold)}
+#plot{display:block;width:100%;height:190px;margin:9px 0 0;overflow:visible}
+.legend{color:#c5d9d7;font-size:13px}
+.controls{padding:15px 20px 17px}
+.line{display:grid;grid-template-columns:126px 1fr auto;gap:16px}
+#round{font:600 17px/1.4 ui-monospace,monospace}
+input[type=range]{display:block;width:100%;min-width:0;accent-color:var(--teal);cursor:pointer}
+#stamp{border:1px solid #7ba099;border-radius:3px;padding:2px 7px;color:var(--teal);letter-spacing:.06em}
+#stamp.cut{color:#9c420f;border-color:#c6895b}
+#why{margin-top:10px;font-size:16px;min-height:3em}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:22px 0}
+.notes p{font-size:15px;margin-top:8px}
+details{border-top:1px solid #c3c7bd;padding:14px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin:10px 0;max-width:53em}
+footer{border-top:1px solid #c3c7bd;border-bottom:none;padding-top:14px;font-size:11px;letter-spacing:.04em}
+a{color:var(--teal)}
+@media(max-width:680px){
+main{padding:12px 13px}
+header{font-size:10px;gap:4px}
+#mark{margin-right:3px;width:31px}
+h1{margin:15px 0 9px}
+.intro{font-size:17px;margin-bottom:14px}
+.tools,.controls,.screen{padding:12px}
+.tools label{display:flex;align-items:center;justify-content:space-between;width:100%}
+nav{gap:6px;width:100%}
+button{flex:auto;padding:9px 7px}
+.chips{gap:9px}.meter{display:block}
+.meter+.meter{padding-left:11px}
+.meter p{font-size:12px}.meter strong{font-size:clamp(24px,6.8vw,34px)}
+#plot{height:157px}
+.line{grid-template-columns:1fr auto;gap:5px}
+.line input{grid-row:2;grid-column:1/3;margin:8px 0}
+#why{font-size:15px}
+.notes{grid-template-columns:1fr;gap:18px}
+small,.label{font-size:11px}
+}
+</style>
+<main>
+<header><span><svg id="mark" viewBox="0 0 43 20" aria-hidden="true"><path d="M1 10H9L13 4L18 16L23 1L29 19L34 10H42" stroke="#006861" stroke-width="2.8" fill="none"/></svg><a href="https://grativy6.github.io/peer-review/#last-signal">← Gallery</a> &nbsp; / &nbsp; Review 21</span><span>Chris Pang · Hearthline</span></header>
+<h1>The Last Signal</h1>
+<p class="intro">Every signal starts by losing exactly half its strength. Does the whole family keep losing a fixed fraction forever? Race two families and watch for the first difference.</p>
+<section aria-label="Two families of heat signals">
+<div class="tools">
+<label>First hidden label
+<select id="pair"><option value="1">2</option><option value="2">4</option><option value="4" selected>8</option><option value="6">12</option><option value="8">16</option></select>
+</label>
+<nav aria-label="Move between rounds"><button id="before">Just before</button><button class="primary" id="reveal">First split</button><button id="next">Step +1</button></nav>
+</div>
+<div class="screen">
+<div class="chips">
+<div class="meter"><strong class="blue" id="left"></strong><p><b>Solid · fixed gap</b><br><span id="wl"></span></p></div>
+<div class="meter"><strong class="orange" id="right"></strong><p><b>Dashed · no gap</b><br><span id="wr"></span></p></div>
+</div>
+<div class="linehead" style="margin-top:10px"><span class="legend">Separation = twice the fraction lost at the next reading</span></div>
+<svg id="plot" role="img" aria-label="Selected separation through this round"></svg>
+</div>
+<div class="controls">
+<div class="line">
+<label for="step" id="round"></label><input id="step" type="range" min="0" max="321" step="1" value="72">
+<span id="stamp" class="label"></span>
+</div>
+<p id="why" aria-live="polite"></p>
+</div>
+</section>
+<div class="notes">
+<div><h2>Two at a time</h2><p>Compare the current leader with one challenger at the same age. Keep the stronger signal. Only then look at its next reading. Every label comes back, so a late bloomer gets another chance.</p></div>
+<div><h2>How long would you wait?</h2><p id="story"></p></div>
+</div>
+<details><summary>Where the readings come from</summary>
+<p>Each label mixes two exponential signals. At round <i>n</i> its score is [<i>r</i><sup>n</sup> + (1−<i>r</i>)<sup>n</sup>]/4. Try <i>n</i> = 0 and 1. The answers are always ½ and ¼, whatever the mix. At the next comparison the two halves can age very differently.</p>
+<p>In the solid family, <i>r</i> = ¾ everywhere. In the dashed family, beginning with the hidden label, each pair of labels 2<i>j</i> and 2<i>j</i>+1 uses <i>r</i> = 1−1/(<i>j</i>+5). No single label has <i>r</i> = 1. The family gets arbitrarily close. Numbers on screen are rounded.</p>
+<p>The horizontal line tests separation 0.4, or a loss of 20%. A single reading below it rules out that guarantee for this family. No finite stretch above the line certifies the infinite future. These are exact two-mode examples. The physical Wilson estimate remains open.</p>
+</details>
+<footer><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/last-signal/README.md">Read the review ↗</a><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/last-signal/AcrossCutoffs.lean#L80">Lean theorem ↗</a><a href="https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/last-signal.zip">Proof ZIP</a><a href="https://grativy6.github.io/peer-review/yang-mills/the-long-clock/explore.html">Compare the two clocks ↗</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), maxRound=321;
+let solid,dashed,split;
+function run(hidden){
+ const r=j=>j<hidden?.75:1-1/(Math.floor(j/2)+5);
+ const score=(j,n)=>(r(j)**n+(1-r(j))**n)/4;
+ const data=[];let i=0;
+ for(let n=0;n<=maxRound;n++){
+   const u=n-1,s=Math.floor(Math.sqrt(Math.max(u,0))),j=Math.min(s,u-s*s),old=i;
+   if(n>0&&score(i,n)<score(j,n))i=j;
+   data.push({i,j,old,y:2*(1-score(i,n+1)/score(i,n))});
+ }
+ return data;
+}
+function reset(){
+ const hidden=2*(+el("pair").value);
+ solid=run(Infinity);dashed=run(hidden);split=hidden*(hidden+1)+1;
+ el("step").value=split-1;
+ el("story").textContent="Label "+hidden+" first competes at round "+split+". The fixed family tends to separation 0.5. In the other family, ever slower labels pull the separation toward zero. Move the first hidden label to delay the split.";
+ render();
+}
+function graph(n){
+ const plot=el("plot"),w=plot.clientWidth,h=plot.clientHeight;
+ if(!w||!h)return;
+ const start=35,end=w-12,bottom=h-25,top=11,stop=Math.max(10,n);
+ const X=t=>start+(end-start)*t/stop,Y=y=>bottom-y*(bottom-top);
+ let out="";
+ for(let val of [1,.75,.5,.4,.25,0]){
+   const test=val===.4;
+   if(val===.5&&h<170)continue;
+   out+='<line x1="'+start+'" x2="'+end+'" y1="'+Y(val)+'" y2="'+Y(val)+'" stroke="'+(test?"#bbccc6":"#3a555b")+'" '+(test?'stroke-dasharray="2 4"':'')+'/>';
+   out+='<text x="1" y="'+(Y(val)+4)+'" fill="'+(test?"#fff":"#b9d4d1")+'" font-size="11">'+val+'</text>';
+ }
+ for(let t of [0,Math.floor(stop/2),stop])out+='<text x="'+X(t)+'" y="'+(bottom+18)+'" fill="#c6d9d6" text-anchor="middle" font-size="11">'+t+'</text>';
+ for(let [v,c,d] of [[solid,'#80e6d0',''],[dashed,'#ffbf76','stroke-dasharray="6 5"']]){
+   let pts=v.slice(0,n+1).map(({y},k)=>X(k)+','+Y(y)).join(' ');
+   out+='<polyline points="'+pts+'" stroke="'+c+'" stroke-width="3" fill="none" stroke-linejoin="round" '+d+'/>';
+   out+='<circle cx="'+X(n)+'" cy="'+Y(v[n].y)+'" r="'+(d?3.7:5.8)+'" fill="'+c+'"/>';
+ }
+ plot.innerHTML=out;
+ plot.setAttribute("aria-label","Separation at round "+n+" is "+solid[n].y.toFixed(6)+" and "+dashed[n].y.toFixed(6)+". Reference line at 0.4.");
+}
+function render(){
+ const n=+el("step").value,a=solid[n],b=dashed[n];
+ el("round").textContent="Round "+n;
+ el("left").textContent=a.y.toFixed(6);el("right").textContent=b.y.toFixed(6);
+ el("wl").textContent="Leader "+a.i;el("wr").textContent="Leader "+b.i;
+ el("next").disabled=n>=maxRound;
+ el("stamp").textContent=n<split?"Same record":"Records split";
+ el("stamp").classList.toggle("cut",n>=split);
+ let text="Both start with label 0. The score goes from ½ to ¼. Both lose half.";
+ if(n>0&&n<split)text="Challenger "+b.j+" ties the leader. Both keep label 0. Every comparison and follow-up so far agrees."+(n===split-1?" Take one more step.":"");
+ if(n>=split)text=(b.old!==b.i?"Label "+b.i+" takes the lead in the dashed family.":"Label "+b.i+" stays ahead or wins the tie against "+b.j+".")+" It loses "+(50*b.y).toFixed(2)+"% on the next reading, below the 20% test. The solid family still clears it.";
+ el("why").textContent=text;
+ graph(n);
+}
+el("pair").onchange=reset;
+el("step").oninput=render;
+el("before").onclick=()=>{el("step").value=split-1;render()};
+el("reveal").onclick=()=>{el("step").value=split;render()};
+el("next").onclick=()=>{el("step").stepUp();render()};
+window.addEventListener("resize",render);
+reset();
+</script>
+</html>
+

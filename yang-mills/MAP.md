@@ -13,6 +13,10 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## The Last Signal
+
+29 December 2026 · Chris Pang with Hearthline. [Play](https://grativy6.github.io/peer-review/yang-mills/last-signal/explore.html) · [One-tick criterion](last-signal/AcrossCutoffs.lean#L80) · [Map](last-signal/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/last-signal.zip). Each lattice selects its own winner. The common positive rate on the physical family remains open.
+
 ## The Long Clock
 
 29 December 2026 · Chris Pang with Hearthline. [Experiment](https://grativy6.github.io/peer-review/yang-mills/the-long-clock/explore.html) · [Lean result](the-long-clock/RunningLimit.lean#L65) · [Map](the-long-clock/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-long-clock.zip). The short-clock obstruction applies to the stated simultaneous updates. The longer-clock lower bound on the interacting family is open.

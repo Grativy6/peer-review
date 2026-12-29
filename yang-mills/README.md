@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## The Last Signal · A One-Tick Test for a Whole Wilson Family in Lean
+
+**[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 29 December 2026** · [Study](last-signal/README.md) · [Lean theorem](last-signal/AcrossCutoffs.lean#L80) · [Step across round 73](https://grativy6.github.io/peer-review/yang-mills/last-signal/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/last-signal.zip)
+
+A fair contest narrows the comparison to one signal at a time. A proposed rate that fails forces [all sufficiently late winners to fail together](last-signal/AcrossCutoffs.lean#L50) on sufficiently fine, large lattices. The [Wilson proof](last-signal/WILSON.md) states the matching assumptions and the open movement estimate. [Replay 81 theorem reports](last-signal/VERIFY.md).
+
 ## The Long Clock · A Wilson Lattice Speed Limit in Lean
 
 **[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 29 December 2026** · [Lean theorem](the-long-clock/RunningLimit.lean#L65) · [Study](the-long-clock/README.md) · [Compare the clocks](https://grativy6.github.io/peer-review/yang-mills/the-long-clock/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-long-clock.zip)
