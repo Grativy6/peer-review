@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Long Clock · Chris Pang · Wilson lattice in Lean</title>
+<style>
+:root{--paper:#fffbef;--ink:#152e36;--mint:#7de3c0;--gold:#ffd08c;--peach:#ff9072;--green:#036554;--line:#c7c2b4;--mono:Consolas,'Cascadia Mono',monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#e9e8dc;font:18px/1.45 Georgia,serif}main{max-width:1010px;background:var(--paper);margin:22px auto;box-shadow:0 7px 35px #1729341c;padding:24px 35px 30px}a{color:var(--green);text-underline-offset:4px}nav,footer,.line,.adjust,.buttons{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav,footer,.mono,.line,.adjust,.tiny,.heading,.legend,summary{font:600 13px/1.45 var(--mono)}nav,footer{border-bottom:3px double var(--ink);padding:9px 0;letter-spacing:.05em;text-transform:uppercase}footer{margin-top:20px;border:0;border-top:3px double var(--ink)}h1,h2,p{margin:0}h1{font-size:clamp(43px,6.5vw,71px);line-height:1.1;font-weight:400;letter-spacing:-.045em;margin-top:21px}p{max-width:75ch;margin:7px 0 18px}h2{font-size:27px;letter-spacing:-.02em;font-weight:400;line-height:1.1}.adjust{display:grid;grid-template-columns:2fr 1fr 1fr auto;align-items:end;gap:21px;margin:20px 0}input[type=range]{accent-color:var(--green);width:100%;cursor:pointer;margin:3px 0 0;height:31px}button,select{border:1px solid #82785f;color:var(--ink);background:#fffaed;border-radius:4px;font:600 14px var(--mono);padding:9px 13px;cursor:pointer}select{display:block;width:100%;margin-top:5px}button:hover,select:hover{box-shadow:0 0 0 2px #a8bdb5}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c86626;outline-offset:3px}.well{background:#142f39;color:#fff8e6;border-radius:8px;padding:23px;display:grid;grid-template-columns:1.5fr 1fr;gap:23px;align-items:center}.plot{min-width:0}.plot>svg{width:100%;display:block}.heading{letter-spacing:.07em;text-transform:uppercase}.label{font:600 14px var(--mono)}.read{border-top:1px solid #46606a;padding:11px 0 7px}.read:first-child{border-top:0;padding-top:0}.num{font:normal 29px/1.24 var(--mono);letter-spacing:-.045em;font-variant-numeric:tabular-nums}.pair{color:var(--gold)}.short{color:var(--peach)}.long{color:var(--mint)}.tiny{font-weight:400;font-size:12px;color:#cad9d8}.well p{font-size:16px;margin:10px 0 0}.buttons{justify-content:flex-start;margin-top:12px}.buttons button{padding:5px 11px;font-size:13px;background:none;color:#fff8e6;border-color:#809a9e}.buttons button[aria-pressed=true]{background:#e4efe7;color:var(--ink)}.summary{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:23px 0 0}.summary p,details p{font-size:16.5px}.band{font:600 14px/1.5 var(--mono);margin:14px 0;padding:11px 14px;background:#f3e9d3;border-left:4px solid #a7512c}.proof{border-top:1px solid var(--line);padding-top:15px}summary{cursor:pointer}.math{font:14px/1.7 var(--mono);overflow-wrap:anywhere}.read .line{flex-wrap:nowrap}.read output{display:block}label>output{float:right}.center{color:#c9dbda}
+@media(max-width:790px){main{margin:0;padding:12px 17px 24px}.well,.summary{grid-template-columns:1fr;gap:15px}.well{padding:17px 15px}.adjust{grid-template-columns:1fr 1fr;gap:14px}.adjust label:first-child{grid-column:1/-1}.adjust button{grid-column:1/-1}nav,footer{font-size:12px}.num{font-size:24px;margin-left:auto}.read{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;padding:9px 0}.read .tiny{width:100%}.plot{max-width:510px;width:100%;margin:auto}.summary{gap:5px}body{font-size:17px}.heading{font-size:12px}.label{font-size:13px}}@media(max-width:375px){main{padding-inline:12px}.num{font-size:21px}.label{font-size:12px}h1{font-size:39px}.read{column-gap:5px}}
+</style>
+<main>
+<nav><a href="https://grativy6.github.io/peer-review/#the-long-clock">← Gallery</a><span>Review 21 · Chris Pang</span><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-long-clock/README.md">Read the result</a></nav>
+<h1>The Long Clock</h1>
+<p class="mono"><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-long-clock/RunningLimit.lean#L65">Wilson lattice speed limit in Lean ↗</a> &nbsp;·&nbsp; <a href="https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-long-clock.zip">Proof ZIP</a></p>
+<p>Look at one signal on two neighboring slices. Now put those slices back into an entire chain with exactly the same two-slice law. How far does the signal move when you update the chain?</p>
+<div class="adjust">
+<label for="depth">Refinement depth <output id="n"></output><input id="depth" type="range" min="0" max="24" value="10"></label>
+<label>Physical rate m<select id="rate"><option>0.1</option><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select></label>
+<label>Clock parameter t<select id="price"><option>0.01</option><option>0.1</option><option>0.25</option><option selected>1</option><option>4</option><option>16</option></select></label>
+<button id="reset">Reset</button>
+</div>
+<div class="well">
+<div class="plot">
+<div class="heading">Relative squared motion · Gaussian control</div>
+<svg id="plot" viewBox="0 0 500 298" role="img" aria-label="Relative squared motion against lattice refinement"></svg>
+<div class="buttons"><button id="linear" aria-pressed="true">Linear</button><button id="log" aria-pressed="false">Log scale</button></div>
+</div>
+<section aria-live="polite">
+<div class="read pair"><div class="label">━━ Pair · short</div><output class="num" id="pair"></output><div class="tiny" id="pairlimit"></div></div>
+<div class="read short"><div class="label">┄┄ Chain · short</div><output class="num" id="old"></output><div class="tiny">Tends to 0</div></div>
+<div class="read long"><div class="label">━━ Chain · long</div><output class="num" id="new"></output><div class="tiny" id="newlimit"></div></div>
+<p class="center" id="duration"></p>
+</section></div>
+<div class="band" id="ratio"></div>
+<section class="summary">
+<div><h2>Why does the box matter?</h2><p>The pair can move as a unit. In a long chain the same signal appears on many neighboring slices. Moving all of them coherently takes more time when their momenta are independent.</p></div>
+<div><h2>What does Lean say?</h2><p>The bound for a full stationary slab limits motion at the short clock across the Wilson family under explicit conditions. The positive response shown here is for a Gaussian chain. The Wilson lower bound at the long clock remains open.</p></div>
+</section>
+<details class="proof"><summary>Show the clocks and equations</summary>
+<p>Write a = 2⁻ⁿ and q = exp(−ma). Both models have adjacent correlation q and the same variance. The update time is exponentially distributed. Its root mean square is s. The curves use B = βs², so the coupling cancels when the budget is specified.</p>
+<div class="math">Short · B = t/a<br>Long · B = t/a²<br>Pair · (1+q) B/(B+2q/(1−q)) + (1−q) B/(B+2q/(1+q))<br>Chain · 2B sinh(ma) / √(1+2B cosh(ma)+B² sinh²(ma))</div>
+<p class="mono">The graph uses floating-point formulas. See <a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-long-clock/GAUSSIAN.md">the derivation</a> and <a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-long-clock/Oscillator.lean">the Lean limits</a>.</p>
+</details>
+<footer><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-long-clock/MOTION.md">Wilson bounds</a><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-long-clock/VERIFY.md">Replay</a><span>Chris Pang × Hearthline</span></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+let log=false;
+const disp=x=>x<.0001?x.toExponential(4):x.toFixed(6);
+function calc(n,m,t){
+ const a=2**(-n),x=m*a,q=Math.exp(-x),b=t/a;
+ const pair=(1+q)*b/(b+2/Math.expm1(x))+(1-q)*b/(b+2*q/(1+q));
+ const chain=B=>2*B*Math.sinh(x)/Math.sqrt(1+2*B*Math.cosh(x)+(B*Math.sinh(x))**2);
+ return [pair,chain(b),chain(b/a)]
+}
+function draw(){
+ const n=+el("depth").value,m=+el("rate").value,t=+el("price").value,data=calc(n,m,t);
+ const cols=["#ffd08c","#ff9072","#7de3c0"];
+ el("n").textContent=n;
+ ["pair","old","new"].forEach((k,j)=>el(k).textContent=disp(data[j]));
+ el("pairlimit").textContent="Tends to "+disp(2*t*m/(2+t*m));el("newlimit").textContent="Tends to "+disp(2*m/Math.sqrt(2/t+m*m));
+ el("duration").textContent="One fine tick lasts 1/"+(2**n).toLocaleString("en-US")+". The long update runs "+(2**(n/2)).toLocaleString("en-US",{maximumFractionDigits:2})+"× as long.";
+ el("ratio").textContent="At this depth the short update on the isolated pair gives "+(data[0]/data[1]).toLocaleString("en-US",{maximumFractionDigits:3})+"× the motion of the short update on the full chain.";
+ const X=i=>47+432*i/24, Y=x=>log?18-238*(Math.log10(x)-.31)/7.31:256-119*x;
+ const line=(a,b,c,d,col="#46606a",dash="")=>'<path stroke="'+col+'" stroke-dasharray="'+dash+'" d="M'+a+' '+b+' L'+c+' '+d+'" fill="none"/>';
+ const label=(x,y,t,where="middle")=>'<text font-size="14" font-family="monospace" text-anchor="'+where+'" x="'+x+'" y="'+y+'" fill="#d1dfdd">'+t+'</text>';
+ let svg="";
+ for(const v of (log?[1,.1,.01,.001,.0001,.00001,.000001,.0000001]:[0,.5,1,1.5,2]))svg+=line(47,Y(v),479,Y(v))+label(41,Y(v)+5,v<=.001&&v>0?"1e"+Math.round(Math.log10(v)):v,"end");
+ for(let i=0;i<=24;i+=4)svg+=label(X(i),276,i);
+ svg+=label(264,297,"refinement depth n");
+ svg+=line(X(n),15,X(n),256,"#f9f6dc","4 4");
+ for(let j=0;j<3;j++){
+  let path="";for(let i=0;i<=192;i++){const x=i/8;path+=(i?"L":"M")+X(x).toFixed(3)+" "+Y(calc(x,m,t)[j]).toFixed(3)}
+  svg+='<path fill="none" stroke-width="3.4" stroke-linecap="round" stroke="'+cols[j]+'" d="'+path+'" stroke-dasharray="'+(j===1?"6 7":"")+'"/>';
+  svg+='<circle cx="'+X(n)+'" cy="'+Y(data[j])+'" r="5" fill="'+cols[j]+'" stroke="#142f39" stroke-width="1.5"/>'
+ }
+ el("plot").innerHTML=svg;
+ el("plot").setAttribute("aria-label","At depth "+n+" the pair with the short clock moves "+disp(data[0])+", the chain with the short clock moves "+disp(data[1])+" and the chain with the long clock moves "+disp(data[2])+".");
+ el("log").setAttribute("aria-pressed",log);el("linear").setAttribute("aria-pressed",!log);
+}
+el("depth").oninput=draw;el("rate").onchange=draw;el("price").onchange=draw;
+el("linear").onclick=()=>{log=false;draw()};el("log").onclick=()=>{log=true;draw()};
+el("reset").onclick=()=>{el("depth").value=10;el("rate").value=1;el("price").value=1;log=false;draw()};draw()
+</script>
+</html>

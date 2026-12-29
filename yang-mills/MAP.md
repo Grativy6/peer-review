@@ -13,6 +13,10 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## The Long Clock
+
+29 December 2026 · Chris Pang with Hearthline. [Experiment](https://grativy6.github.io/peer-review/yang-mills/the-long-clock/explore.html) · [Lean result](the-long-clock/RunningLimit.lean#L65) · [Map](the-long-clock/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-long-clock.zip). The short-clock obstruction applies to the stated simultaneous updates. The longer-clock lower bound on the interacting family is open.
+
 ## Six Routes Around a Box
 
 29 December 2026 · Chris Pang with Hearthline. [Experiment](https://grativy6.github.io/peer-review/yang-mills/six-routes/explore.html) · [Lean result](six-routes/SixConclusion.lean#L80) · [Study map](six-routes/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/six-routes.zip). An untuned winding obstruction, a separate sufficient movement test and a Gaussian timing control.

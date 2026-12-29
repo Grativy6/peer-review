@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## The Long Clock · A Wilson Lattice Speed Limit in Lean
+
+**[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 29 December 2026** · [Lean theorem](the-long-clock/RunningLimit.lean#L65) · [Study](the-long-clock/README.md) · [Compare the clocks](https://grativy6.github.io/peer-review/yang-mills/the-long-clock/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-long-clock.zip)
+
+The [stationary comparison](the-long-clock/WilsonMovement.lean#L82) separates each live matched signal. A [uniform lower fraction](the-long-clock/ArmLimit.lean#L61) would give the gap criterion. The new study tests which update durations could reach that fraction on a full slab. [Replay the 69 new theorem reports](the-long-clock/VERIFY.md).
+
 ## Six Routes Around a Box · A Wilson Lattice Obstruction in Lean
 
 **[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 29 December 2026** · [Lean theorem](six-routes/SixConclusion.lean#L80) · [Study](six-routes/README.md) · [Try the three zeros](https://grativy6.github.io/peer-review/yang-mills/six-routes/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/six-routes.zip)
