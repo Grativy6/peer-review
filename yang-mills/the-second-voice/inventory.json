@@ -1,0 +1,2058 @@
+{
+ "tick": {
+  "PositiveCompression": {
+   "sha256": "0f9c419871896467edc2a0cf8f22d36d12b7a9cedd0e035f64f09d628766d0e0",
+   "names": [
+    "PositiveCompression.combine",
+    "PositiveCompression.step_budget",
+    "PositiveCompression.tested",
+    "PositiveCompression.bound"
+   ]
+  },
+  "WilsonBridge": {
+   "sha256": "a769706ed6920b1ef4f99fcfc972f8a843b06c021ec708f7d552e436ebfe20bc",
+   "names": [
+    "ProbeBridge.form_of_cap",
+    "ProbeBridge.spectral_of_centered",
+    "ProbeBridge.positive_of_physical",
+    "ProbeBridge.spectral_of_cap",
+    "ProbeBridge.spectral_of_one_rate"
+   ]
+  },
+  "BandReader": {
+   "sha256": "a32ef0cef5a195e365867a5ca38ba478c5265a64eecded854bca8179b62543e7",
+   "names": [
+    "ProbeBridge.symm_norm",
+    "ProbeBridge.capture_image",
+    "ProbeBridge.capture_mean",
+    "ProbeBridge.necessary_rate"
+   ]
+  }
+ },
+ "room": {
+  "MoreTime": {
+   "sha256": "ffa8b3606373c50437edda4d9d6e8bb1fc729bf5e4a30bb55c101db6597172d8",
+   "names": [
+    "StandingRoom.firm",
+    "StandingRoom.symmetric",
+    "StandingRoom.wait_return",
+    "StandingRoom.future"
+   ]
+  },
+  "Overlaps": {
+   "sha256": "5ab6c14b1d7c374d8c554fad084690681be4777377b800f760d6a51f157f4d53",
+   "names": [
+    "StandingRoom.movement",
+    "StandingRoom.split_estimate",
+    "StandingRoom.apart",
+    "StandingRoom.same_pose",
+    "StandingRoom.realign",
+    "StandingRoom.convert_near"
+   ]
+  },
+  "AllLate": {
+   "sha256": "f570775a9b591ddf5fd6710baa0a67d8533c5eea060b6abbe187a82e4799efe5",
+   "names": [
+    "StandingRoom.small_rate",
+    "StandingRoom.enough_time",
+    "StandingRoom.lose",
+    "StandingRoom.one_rate",
+    "StandingRoom.exchange",
+    "StandingRoom.all_frozen"
+   ]
+  },
+  "OldSignals": {
+   "sha256": "407597535cef94373100cc07db4e82f694b43c0c5a11b0105114ac987266227a",
+   "names": [
+    "StandingRoom.cool_label",
+    "StandingRoom.cooling",
+    "StandingRoom.old_bank",
+    "StandingRoom.escape",
+    "StandingRoom.recurring"
+   ]
+  },
+  "Seats": {
+   "sha256": "5fe31820832ce14102ec8840c967024dd56c15294102ad2dddb54152120c4464",
+   "names": [
+    "StandingRoom.pack",
+    "StandingRoom.capacity"
+   ]
+  },
+  "StandingRoom": {
+   "sha256": "0316d0643d9929501afbe7c1593293b695c4a0d9c00194607b5e954cf6965a91",
+   "names": [
+    "StandingRoom.uniform_iff",
+    "StandingRoom.empties",
+    "StandingRoom.bounded_seats"
+   ]
+  },
+  "SlowSpan": {
+   "sha256": "5ec18ab08cfef7cd333735dd299b0c78336e927781aa6e4831633eb43024ab22",
+   "names": [
+    "StandingRoom.coefficient",
+    "StandingRoom.free",
+    "StandingRoom.whole_span"
+   ]
+  },
+  "Choir": {
+   "sha256": "b7352d0a796819b71123477e78818ea72193b4a2e57201da037c58029d144445",
+   "names": [
+    "StandingRoom.pair_bound",
+    "StandingRoom.combine",
+    "StandingRoom.missed"
+   ]
+  },
+  "OneVoice": {
+   "sha256": "904923f945dd7a6091a94bf1d398e11ed4140abd46908ccde37c9176f215e03a",
+   "names": [
+    "StandingRoom.slow_spaces",
+    "StandingRoom.blind",
+    "StandingRoom.one_moves_iff"
+   ]
+  },
+  "OneTickSpace": {
+   "sha256": "667128d0c185e49d1664262f3ca37da96d5822ad80fe18f9dd5551149eb270c6",
+   "names": [
+    "StandingRoom.small_image",
+    "StandingRoom.cost_eq",
+    "StandingRoom.combine_tick"
+   ]
+  },
+  "AnyRound": {
+   "sha256": "c5a29e99a811f5b8c4e6abe6ff9ae5fb18ff841863e8055dc8737b3f1fa35f96",
+   "names": [
+    "StandingRoom.common_iff",
+    "StandingRoom.many_slow",
+    "StandingRoom.one_per_group"
+   ]
+  },
+  "OneSpeck": {
+   "sha256": "0b14b5cbe5728fb497a46a198ddc9634410e407d4a99648f909b8c0403d71781",
+   "names": [
+    "StandingRoom.stationary",
+    "StandingRoom.stay",
+    "StandingRoom.persistent",
+    "StandingRoom.offset",
+    "StandingRoom.no_floor",
+    "StandingRoom.speck"
+   ]
+  },
+  "Subtract": {
+   "sha256": "b1057cd73d6ac7b92fe14d0e3548b7c1ef1624a6d4f99490518cabb66d208fc1",
+   "names": [
+    "StandingRoom.norm_vac",
+    "StandingRoom.centered",
+    "StandingRoom.decompose",
+    "StandingRoom.repair",
+    "StandingRoom.dist_zero",
+    "StandingRoom.restores",
+    "StandingRoom.loses_forever",
+    "StandingRoom.same_limits"
+   ]
+  },
+  "TwoOrders": {
+   "sha256": "ede9875aa61acd91bb383874a0758bb6291bde2ee984cfb442352c5e3bba47c9",
+   "names": [
+    "StandingRoom.clean_required",
+    "StandingRoom.fails_fixed",
+    "StandingRoom.split_orders"
+   ]
+  },
+  "Unseen": {
+   "sha256": "5ce17fade344e720c59f97c866822f9b07b3b5a3432a542e522dc3335f1569d4",
+   "names": [
+    "StandingRoom.hide",
+    "StandingRoom.all_sensors"
+   ]
+  },
+  "SharedTurn": {
+   "sha256": "ae37eee802aa9d3c7df00b808bad628f71d1443f98bf6737f3796d1cc7040c33",
+   "names": [
+    "StandingRoom.realize_all",
+    "StandingRoom.combo_bound",
+    "StandingRoom.rings_to_mobile",
+    "StandingRoom.sufficient"
+   ]
+  },
+  "BeforeMixing": {
+   "sha256": "e8e96609b96a775c24a2ee323e3ffdfc9d082157da22607223e96326be666fe4",
+   "names": [
+    "StandingRoom.promote",
+    "StandingRoom.one_loud",
+    "StandingRoom.priced_seen",
+    "StandingRoom.priced_rate"
+   ]
+  },
+  "SharpPrice": {
+   "sha256": "1891e88ce5fb7097b829548f37e9751cbc8f7a886fd87c978f1f5728d26664df",
+   "names": [
+    "StandingRoom.scale",
+    "StandingRoom.can_pay",
+    "StandingRoom.exact_price"
+   ]
+  }
+ },
+ "turns": {
+  "Opposite": {
+   "sha256": "b25d264934dca11d01d2d9bfcb26d9c86623ba8a3cc1ffff2a422844a0b3d8bf",
+   "names": [
+    "BothTurns.inverse",
+    "BothTurns.turn",
+    "BothTurns.still",
+    "BothTurns.Bend.join",
+    "BothTurns.translated",
+    "BothTurns.reversed"
+   ]
+  },
+  "FourCorners": {
+   "sha256": "d71bd49a34cfab5f8fa7f1ecfdade57add3edc26aaf1bf29400d8597c7eb42a1",
+   "names": [
+    "BothTurns.lower_trace",
+    "BothTurns.temporal",
+    "BothTurns.spatial"
+   ]
+  },
+  "TurningCost": {
+   "sha256": "632ef5156b6f19dc4d3fe89dd6d38d5710f3d503d1a326cc5ef39f04a0a7d6be",
+   "names": [
+    "BothTurns.shifted",
+    "BothTurns.plane",
+    "BothTurns.area",
+    "BothTurns.curvature"
+   ]
+  },
+  "OneEdge": {
+   "sha256": "ed60f6ef9f2f686ffbb7f26158fa56f404dbcec315632973311f80504dba8e9d",
+   "names": [
+    "BothTurns.single_energy",
+    "BothTurns.one_corner",
+    "BothTurns.pair_area",
+    "BothTurns.single_faces"
+   ]
+  },
+  "VacuumBend": {
+   "sha256": "fbd69736f58fb7a9e8f649e41fe1d432df3053a994031a5f4dfe7a8ce2cc2925",
+   "names": [
+    "BothTurns.int",
+    "BothTurns.weighted",
+    "BothTurns.integrate_sq",
+    "BothTurns.wpos",
+    "BothTurns.jpos",
+    "BothTurns.marginal",
+    "BothTurns.vacuum",
+    "BothTurns.joint_bend"
+   ]
+  },
+  "RowPrice": {
+   "sha256": "655a6fc2fbac4d6d6a2658e136d3b0d1a6911fb89797419f7dfe10ab006bf04d",
+   "names": [
+    "BothTurns.split",
+    "BothTurns.jc",
+    "BothTurns.jcc",
+    "BothTurns.ri",
+    "BothTurns.rc",
+    "BothTurns.row_price"
+   ]
+  },
+  "SpatialReply": {
+   "sha256": "55d3a7d81b68a78a3123d61f56918f9c4c80b4f8dfa075e054831d7f6e6ebd06",
+   "names": [
+    "BothTurns.wc",
+    "BothTurns.dc",
+    "BothTurns.tc",
+    "BothTurns.tp",
+    "BothTurns.response_price",
+    "BothTurns.compare"
+   ]
+  },
+  "CrossReading": {
+   "sha256": "bc9c58b76ebc1253556f49d1b715cd0487b9f9ad5d61e14819e7081a86fa6989",
+   "names": [
+    "BothTurns.weight_norm",
+    "BothTurns.unit_weight",
+    "BothTurns.symm_avg",
+    "BothTurns.replace_kernel",
+    "BothTurns.cross"
+   ]
+  },
+  "JointMotion": {
+   "sha256": "e10af16df30a2b768a134502648d97df0e75361bc8e706febf6c3189eb012b68",
+   "names": [
+    "BothTurns.calc_pair",
+    "BothTurns.motion_eq"
+   ]
+  },
+  "WilsonReply": {
+   "sha256": "6a44824a55a5db208c4dcd252b95f3a3c9ee0a0409128eba039f5237c20d5cdb",
+   "names": [
+    "BothTurns.one_slice_at",
+    "BothTurns.one_slice",
+    "BothTurns.realize"
+   ]
+  },
+  "ChosenTurn": {
+   "sha256": "f87c9ed9b3f98c00cb72dd17a91a4a51b7cad99b25d0b0fce02d404b1f45b3b4",
+   "names": [
+    "BothTurns.profile_exists",
+    "BothTurns.profile_eq",
+    "BothTurns.winner_bound",
+    "BothTurns.lower",
+    "BothTurns.witness_pays"
+   ]
+  },
+  "SmallLink": {
+   "sha256": "e93378de131b166acb2d99ba330e4119469a2650618a4a2941130dfcd84692b7",
+   "names": [
+    "BothTurns.sizes",
+    "BothTurns.obtain_link",
+    "BothTurns.positive"
+   ]
+  },
+  "LiveWinner": {
+   "sha256": "32f0d511c84f37c006b6b28ffb0a18260ddd1122c8bff08d15a0f0cac694543c",
+   "names": [
+    "BothTurns.hot_live",
+    "BothTurns.varies",
+    "BothTurns.one_positive_turn",
+    "BothTurns.finite_rate"
+   ]
+  },
+  "Roster": {
+   "sha256": "6af76a65f63d5a64d6ba4874e7a5a1a03738f679a5b838b42459ec5cf23591a4",
+   "names": [
+    "BothTurns.later",
+    "BothTurns.roster",
+    "BothTurns.covers",
+    "BothTurns.above",
+    "BothTurns.under",
+    "BothTurns.positive_rate",
+    "BothTurns.calibrate",
+    "BothTurns.limit",
+    "BothTurns.rate_limit"
+   ]
+  },
+  "FiniteWindow": {
+   "sha256": "03b88956009b417ee47b00d8c39aa57dee6703c9f7b703d4845ec7abc7e59ab5",
+   "names": [
+    "BothTurns.live_score",
+    "BothTurns.strict_loss",
+    "BothTurns.enters",
+    "BothTurns.threshold",
+    "BothTurns.finite_window",
+    "BothTurns.exact_remaining"
+   ]
+  },
+  "SpatialTest": {
+   "sha256": "0ec9122e9df71f0e9aa4b9f7e10ab93c3397577844f59d2ce358336cd8f31d1b",
+   "names": [
+    "BothTurns.paid",
+    "BothTurns.pay_pos",
+    "BothTurns.whole_from_spatial",
+    "BothTurns.collapse"
+   ]
+  },
+  "NaturalRadius": {
+   "sha256": "541293a1d28df956f8a93fde663ecd3ef3e4497fd9ff735e0ddbaaf6c18d413c",
+   "names": [
+    "BothTurns.radius_exact",
+    "BothTurns.one_edge_bound",
+    "BothTurns.natural",
+    "BothTurns.live_lower"
+   ]
+  },
+  "WinningRate": {
+   "sha256": "91a0ff199a15af9cd18cd401e3f1454b6c60a1a08b4c74d6db4837719dab194e",
+   "names": [
+    "BothTurns.linear",
+    "BothTurns.raw_chosen",
+    "BothTurns.live_at",
+    "BothTurns.positive_window",
+    "BothTurns.from_turn",
+    "BothTurns.one_turn_suffices"
+   ]
+  }
+ },
+ "signal": {
+  "Persistence": {
+   "sha256": "776cb8ac3e20c43566a2f5fc7ec92d9a5283f727ff812a9e35b01feafc9221e2",
+   "names": [
+    "LastSignal.vanishing_error",
+    "LastSignal.geometric",
+    "LastSignal.multiple",
+    "LastSignal.back",
+    "LastSignal.sustain",
+    "LastSignal.exposed"
+   ]
+  },
+  "TwoAtATime": {
+   "sha256": "b066dfc98a2a44612a4f552f6a7b728103107de089333c36262453045bee40c3",
+   "names": [
+    "LastSignal.returns",
+    "LastSignal.two_options",
+    "LastSignal.cautious",
+    "LastSignal.exact_screen",
+    "LastSignal.approximate"
+   ]
+  },
+  "NoEscape": {
+   "sha256": "6d332e2022c01ee0ac1ca8066fcfcfe0eb1b078389882bba17b1af401e7aa6b2",
+   "names": [
+    "LastSignal.persists",
+    "LastSignal.pressure",
+    "LastSignal.eventually_fails",
+    "LastSignal.replay_iff"
+   ]
+  },
+  "MovingTarget": {
+   "sha256": "1324ce5eaa5111920999c65131ba0fc1f4b252adadfadc7ea0d508ceb74f9b46",
+   "names": [
+    "LastSignal.uniform_failure",
+    "LastSignal.diagonal"
+   ]
+  },
+  "Cooling": {
+   "sha256": "8c3683d24872e42e53314879696f9e20c615bf62c0b5a31c9a42f278c17e5e49",
+   "names": [
+    "LastSignal.clock",
+    "LastSignal.unbounded",
+    "LastSignal.q_pos",
+    "LastSignal.read",
+    "LastSignal.raw_nn",
+    "LastSignal.base_pos",
+    "LastSignal.shape",
+    "LastSignal.cap_iff",
+    "LastSignal.individual"
+   ]
+  },
+  "WholeFamily": {
+   "sha256": "671004aaaa2c82b47d306214f30f03caa05cfa8a73f2e1ad2aa226e2e367b00d",
+   "names": [
+    "LastSignal.all_iff",
+    "LastSignal.whole",
+    "LastSignal.last_signal"
+   ]
+  },
+  "SharpReading": {
+   "sha256": "70115c7d9d17602a8ca73364de07973e59320741334b029196ca3a66e803609f",
+   "names": [
+    "LastSignal.ratio_iff",
+    "LastSignal.ceiling",
+    "LastSignal.below",
+    "LastSignal.edge_iff",
+    "LastSignal.sharp",
+    "LastSignal.separation",
+    "LastSignal.spectral_iff",
+    "LastSignal.positive_iff"
+   ]
+  },
+  "OneStep": {
+   "sha256": "ec3e76c52600ddc33b67bf652c7d9b6f1dd4b1a41906069719c09ab18c5ff620",
+   "names": [
+    "LastSignal.jumps",
+    "LastSignal.reverse_steps",
+    "LastSignal.window",
+    "LastSignal.bracket",
+    "LastSignal.paired"
+   ]
+  },
+  "Neighbor": {
+   "sha256": "ff5de795de2883ed92081d54350fe094ab0b05244b0183f5df2284a762b6871e",
+   "names": [
+    "LastSignal.jump_identity",
+    "LastSignal.detect_iff",
+    "LastSignal.at_cutoff",
+    "LastSignal.match_times",
+    "LastSignal.from_tick",
+    "LastSignal.to_tick"
+   ]
+  },
+  "WilsonFamily": {
+   "sha256": "63fa452705fdce269072c0b9b9433e212ea96729d2b2850c81e95669566e760b",
+   "names": [
+    "LastSignal.matched",
+    "LastSignal.nonempty_resolution",
+    "LastSignal.strict_q",
+    "LastSignal.winner_suffices",
+    "LastSignal.every_round",
+    "LastSignal.one_tick_iff",
+    "LastSignal.if_no_separation"
+   ]
+  },
+  "CutoffContest": {
+   "sha256": "939456067da8c2149148e242796e10b3b7bc6153b6379c63fefd44e30c83b41e",
+   "names": [
+    "LastSignal.board_pos",
+    "LastSignal.board_shape",
+    "LastSignal.hit_pass",
+    "LastSignal.candidates"
+   ]
+  },
+  "AcrossCutoffs": {
+   "sha256": "4fc4b88ffc3d223a428058c273071700b62977ef7db38e755ac519b8674196f6",
+   "names": [
+    "LastSignal.board_limit",
+    "LastSignal.obstruction",
+    "LastSignal.cofinal_suffices",
+    "LastSignal.fixed_round",
+    "LastSignal.cutoff_iff",
+    "LastSignal.exists_common"
+   ]
+  },
+  "PriceOfMotion": {
+   "sha256": "d62807ba1227965cfa0552e61f69c9f8b96299003395763fca14dbde7027592f",
+   "names": [
+    "LastSignal.prep",
+    "LastSignal.slab_pays",
+    "LastSignal.one_slab",
+    "LastSignal.all_directions"
+   ]
+  }
+ },
+ "clock": {
+  "ReturnClock": {
+   "sha256": "e846ccc8b750a54ce9cda0cb3b83d05d8d6d69627162f8aa8470b29b3f420721",
+   "names": [
+    "LongClock.run",
+    "LongClock.tail",
+    "LongClock.coarse",
+    "LongClock.one_tick",
+    "LongClock.round_error",
+    "LongClock.returns",
+    "LongClock.late_loss"
+   ]
+  },
+  "QuietCopy": {
+   "sha256": "0f6bb59016cd2272c262eabbc8cce6aac0dd986b60310952e0bf040837b40ce4",
+   "names": [
+    "LongClock.fraction",
+    "LongClock.tracking",
+    "LongClock.derivative"
+   ]
+  },
+  "BatchGeometry": {
+   "sha256": "ec3332abceda349bb2b4960f6191d3fffc2cc80ae2009538c9987dca609e10d6",
+   "names": [
+    "LongClock.twice_cost",
+    "LongClock.transfer_error",
+    "LongClock.sum_sq",
+    "LongClock.perp",
+    "LongClock.errors",
+    "LongClock.balance",
+    "LongClock.kinetic"
+   ]
+  },
+  "SlabSpeed": {
+   "sha256": "2c1d419bb84c4e27f9a1d1e99ec03c219d52e57279e8c8705601f52649ca2d6a",
+   "names": [
+    "LongClock.compare",
+    "LongClock.block",
+    "LongClock.optimize",
+    "LongClock.speed"
+   ]
+  },
+  "LongTest": {
+   "sha256": "0dc0022433b80140866c38c2fcbf4edbd3ccc4592aac35ac932b506db704de71",
+   "names": [
+    "LongClock.hot_mass",
+    "LongClock.bound",
+    "LongClock.to_cap",
+    "LongClock.rounded",
+    "LongClock.live"
+   ]
+  },
+  "TwoClocks": {
+   "sha256": "e1859b1c94e62751d9a5b72e015a2394094f8e0c8eb126a3c9856bbaedda37e3",
+   "names": [
+    "LongClock.short_clock",
+    "LongClock.too_short",
+    "LongClock.longer"
+   ]
+  },
+  "WilsonArms": {
+   "sha256": "e8ac3a188231ae44f784b0b657a04ef90733b88fc2c44e8ef3b6c39983444d7e",
+   "names": [
+    "LongClock.arms_energy",
+    "LongClock.reading",
+    "LongClock.twice_heated"
+   ]
+  },
+  "ArmLimit": {
+   "sha256": "3507fac6aa491b099e3dd1556e282b159eaa1dc47c01a8740723213702a56be0",
+   "names": [
+    "LongClock.strict",
+    "LongClock.uniform"
+   ]
+  },
+  "MotionScale": {
+   "sha256": "1e0d7cf28cd983d6c27427dba257305bb590fac6a66850a909c96ff6195cfea7",
+   "names": [
+    "LongClock.heated_pos",
+    "LongClock.absolute",
+    "LongClock.ceiling",
+    "LongClock.necessary"
+   ]
+  },
+  "WilsonRun": {
+   "sha256": "f84c3c953ad5e01ab208b60513330d63fee307196ba70b96a2f91f629f7aa7d0",
+   "names": [
+    "LongClock.leading",
+    "LongClock.running_family",
+    "LongClock.Family.law",
+    "LongClock.Family.bound",
+    "LongClock.Family.arms",
+    "LongClock.nested",
+    "LongClock.mesh_zero",
+    "LongClock.length"
+   ]
+  },
+  "WilsonMovement": {
+   "sha256": "ed03838fbb37e7abb51a1b4f11d4dcf3d1423e6d33b09acdf37606a678a41184",
+   "names": [
+    "LongClock.reference_limit",
+    "LongClock.separation",
+    "LongClock.per_word",
+    "LongClock.sufficient"
+   ]
+  },
+  "Anchor": {
+   "sha256": "0d88ecc3fc703bd88daacd15c20ca24f2a7166696ca6c5eb1d5a8d00ee43ab8d",
+   "names": [
+    "LongClock.small_window",
+    "LongClock.cross",
+    "LongClock.residual",
+    "LongClock.pinned",
+    "LongClock.pinned_wilson"
+   ]
+  },
+  "WilsonClock": {
+   "sha256": "42e2382b2c3353fb5651dbace2944f7b85d82403905b963719e50d20b15b7096",
+   "names": [
+    "LongClock.dial",
+    "LongClock.physical_length",
+    "LongClock.pinned_cost",
+    "LongClock.speed_limit"
+   ]
+  },
+  "RunningLimit": {
+   "sha256": "3c291d35f07a9086f41c447dc5104537b24a6e55d190b0d7c0d2340001bac737",
+   "names": [
+    "LongClock.prefactor",
+    "LongClock.cost_identity",
+    "LongClock.stalls",
+    "LongClock.running_obstruction"
+   ]
+  }
+ },
+ "six": {
+  "Refresh": {
+   "sha256": "4a9934721f6fdb3c66a4d4eb4f6efa65f17710e236f1c0c324a8789bf456d3da",
+   "names": [
+    "Refresh.track",
+    "Refresh.normalized",
+    "Refresh.moved",
+    "Refresh.upper"
+   ]
+  },
+  "Steady": {
+   "sha256": "0479e62d9e41772f98a585f23c871b1fc19463e01df2d018fc3772c3613cb9cc",
+   "names": [
+    "Refresh.small_tolerance",
+    "Refresh.steady"
+   ]
+  },
+  "Flight": {
+   "sha256": "5158bc4c3de0640de500397b0afd9d3e87ebaa71dc3ba092fd7fdc08b5a89b11",
+   "names": [
+    "Refresh.lip",
+    "Refresh.travel",
+    "Refresh.price"
+   ]
+  },
+  "CostScale": {
+   "sha256": "087aa6041b76cbb89ce5edc742d9e35cffeae01bda827e6cc1a911ebab494462",
+   "names": [
+    "Refresh.scale",
+    "Refresh.common"
+   ]
+  }
+ },
+ "triangle": {
+  "Across": {
+   "sha256": "62ebcf6d9566eb765002c202523e7b1d021c44c17d0372a325774a77eb7b1021",
+   "names": [
+    "Across.area_slope",
+    "Across.slope",
+    "Across.endpoint",
+    "Across.combine",
+    "Across.tangent",
+    "Across.decay"
+   ]
+  },
+  "TurnBack": {
+   "sha256": "35b9c12d03f1708a5091d38dc1d40602f846f915873ce458a00764664bc7b8de",
+   "names": [
+    "TurnBack.backwards",
+    "TurnBack.consecutive",
+    "TurnBack.price",
+    "TurnBack.rounding",
+    "TurnBack.moments",
+    "TurnBack.convex",
+    "TurnBack.twice"
+   ]
+  },
+  "BothWays": {
+   "sha256": "069d8ab2022bdfe8685b09d056b8e72db9d47c5a8d49bdcb63feddc8b9a81b5e",
+   "names": [
+    "BothWays.triangle",
+    "BothWays.average",
+    "BothWays.cross",
+    "BothWays.bill",
+    "BothWays.endpoint",
+    "BothWays.sharp"
+   ]
+  },
+  "PairedRate": {
+   "sha256": "cabe8fe3343a91d2dfa3ad4770f5f204c6fdd8d833d13f45c94b8cd3f63205b7",
+   "names": [
+    "PairedRate.price",
+    "PairedRate.exact_price",
+    "PairedRate.half_chain",
+    "PairedRate.odd_return",
+    "PairedRate.late_cap",
+    "PairedRate.late",
+    "PairedRate.passage",
+    "PairedRate.overspend"
+   ]
+  },
+  "OneFunction": {
+   "sha256": "2b35b81d3f9691d2fbf0e5706da9415ca08fa3bd6160e409e44844bb1311843f",
+   "names": [
+    "OneFunction.average_cost",
+    "OneFunction.total",
+    "OneFunction.endpoint",
+    "OneFunction.sharp"
+   ]
+  },
+  "Scale": {
+   "sha256": "17219cf3938211e3a6b9858f80c9bd82aed89e7d547fdc2daa91a42148955cbe",
+   "names": [
+    "PairScale.finite",
+    "PairScale.cap",
+    "PairScale.overspend",
+    "PairScale.common",
+    "PairScale.fixed_word"
+   ]
+  }
+ },
+ "whisper": {
+  "FirstPositive": {
+   "sha256": "c9c20758e4fb2adf47100873d6a532b736bcc76f85c431c67e1d4777fae0f968",
+   "names": [
+    "FirstPositive.heat_pos",
+    "FirstPositive.connected"
+   ]
+  },
+  "WitnessPrice": {
+   "sha256": "7937e1ca38a2291d59c3aaa76f008088109baacc152d6251316b6d5dc4ef20ac",
+   "names": [
+    "WitnessPrice.after_two",
+    "WitnessPrice.zero_signal",
+    "WitnessPrice.price",
+    "WitnessPrice.no_vanishing"
+   ]
+  },
+  "FilterTail": {
+   "sha256": "f14e8ecb82c54c959be0888edb85ffd22b2def0f4dcf5b9ecb729fddd6f2ac08",
+   "names": [
+    "ShortTime.Firm.complement",
+    "ShortTime.Firm.con",
+    "ShortTime.Firm.power",
+    "ShortTime.Firm.budget",
+    "ShortTime.dense_approx",
+    "ShortTime.erase",
+    "ShortTime.Law.firm"
+   ]
+  },
+  "LagBound": {
+   "sha256": "8f283abd4012e866954a6113665b580b80de8c3f9da18709aeef8e36510b8d25",
+   "names": [
+    "ShortTime.Law.lag",
+    "ShortTime.Law.unit",
+    "ShortTime.lag_limit",
+    "ShortTime.exact_moments"
+   ]
+  },
+  "FilterMoments": {
+   "sha256": "3787a6e89f59751d674b0e468eae8a628fcab9d83acd1d45bc574e4bdcdea6d6",
+   "names": [
+    "ShortTime.recurrence",
+    "ShortTime.symmetric_power",
+    "ShortTime.weight",
+    "ShortTime.filter_loss",
+    "ShortTime.exchange",
+    "ShortTime.Law.split",
+    "ShortTime.read_filter",
+    "ShortTime.norm_filter"
+   ]
+  },
+  "NoFlash": {
+   "sha256": "1b02ecbe29aca6c8cb37cd9e9ee3aaa04d42ab0857d7e18bbf21e66344ff118b",
+   "names": [
+    "ShortTime.shrinking",
+    "ShortTime.heat_law",
+    "ShortTime.lattice",
+    "ShortTime.first_tick"
+   ]
+  },
+  "PhysicalCap": {
+   "sha256": "045e73280c86373f8b3fb17cf7c4a087045e4c7ca982ccfe80c74ff551a7b85b",
+   "names": [
+    "PhysicalCap.half",
+    "PhysicalCap.iterate",
+    "PhysicalCap.centering",
+    "PhysicalCap.one"
+   ]
+  },
+  "ResidualSample": {
+   "sha256": "6bd85cb38914f5df80f2a1727c75de207e02216f52ae8f86f0afeb9930512227",
+   "names": [
+    "ResidualSample.factor",
+    "ResidualSample.remove",
+    "ResidualSample.unchanged",
+    "ResidualSample.sparse_iff"
+   ]
+  },
+  "ResidualCriterion": {
+   "sha256": "a981bd6d1235ebb703e959cc1a1d794421eef2606d91f5a07aa43229b53462e0",
+   "names": [
+    "ResidualSample.necessary",
+    "ResidualSample.criterion",
+    "ResidualSample.all_short"
+   ]
+  },
+  "PositiveTimes": {
+   "sha256": "0c4fcdb4e2c2db8421e6cbf172793a6cc1c5df23c785b7cb0564bb6feccb9602",
+   "names": [
+    "Later.failure",
+    "Later.price",
+    "Later.cancel",
+    "Later.two",
+    "Later.replace",
+    "Later.criterion"
+   ]
+  }
+ },
+ "quiet": {},
+ "local": {
+  "Pencil": {
+   "sha256": "a3a7991cde25b3cd82e04063f02a6d97d96cab2e261dbb682d67e9abe08a6710",
+   "names": [
+    "SecondVoice.on_diag",
+    "SecondVoice.cross_combine",
+    "SecondVoice.independent_cost",
+    "SecondVoice.cancelled",
+    "SecondVoice.scale_cost",
+    "SecondVoice.pivot_value"
+   ]
+  },
+  "WhichVoice": {
+   "sha256": "dcb9824087ab3022e37b5a99bbb2d4556f367ec8bd1e999486cc7f94c269c493",
+   "names": [
+    "SecondVoice.quiet",
+    "SecondVoice.nonnegative",
+    "SecondVoice.no_mix",
+    "SecondVoice.decision",
+    "SecondVoice.strict_witness"
+   ]
+  },
+  "PairTest": {
+   "sha256": "87546c793a8195b154928b653157884308cab25b428ab4731ab341abcacb0edf",
+   "names": [
+    "SecondVoice.at_pair",
+    "SecondVoice.pair_test",
+    "SecondVoice.existence"
+   ]
+  },
+  "PreviousBlock": {
+   "sha256": "e135666f42bc844afb4eccace41da3b5f278ee662e7408f35b42513bafb3bd06",
+   "names": [
+    "SecondVoice.reheated",
+    "SecondVoice.previous_norm",
+    "SecondVoice.base",
+    "SecondVoice.compose",
+    "SecondVoice.twice_wait",
+    "SecondVoice.cost_back"
+   ]
+  },
+  "AtTheEdge": {
+   "sha256": "0da0309abe332218c262f2e3e1f9925fb425920d0449da61e1bf0e8dfb99f270",
+   "names": [
+    "SecondVoice.residual",
+    "SecondVoice.old_upper",
+    "SecondVoice.old_lower",
+    "SecondVoice.late_edge"
+   ]
+  },
+  "Separated": {
+   "sha256": "eb949e65158b93e5c779f48c0b4b6d42ac1b45a08213f380fb448d8746bce38c",
+   "names": [
+    "SecondVoice.elbow",
+    "SecondVoice.stable",
+    "SecondVoice.shared",
+    "SecondVoice.diagonal",
+    "SecondVoice.miss"
+   ]
+  },
+  "LongWait": {
+   "sha256": "4a2329de56461bb20741d33573fcc087cd9dbd75cc7a938e1e5207311f9d2f15",
+   "names": [
+    "SecondVoice.block_err",
+    "SecondVoice.separate"
+   ]
+  },
+  "NoResidue": {
+   "sha256": "6e97cc6e0b7fc6582cb3e4e0a96b8f742d245c83abdf736e8686618b4c4d253d",
+   "names": [
+    "SecondVoice.edge_pos",
+    "SecondVoice.old_fades",
+    "SecondVoice.sharp_miss",
+    "SecondVoice.transfer"
+   ]
+  },
+  "ScaleAway": {
+   "sha256": "743cfd37481bcd44449d8c316984f2d4de2593baf75e2f51507e2f6f8031e656",
+   "names": [
+    "SecondVoice.adds",
+    "SecondVoice.stays",
+    "SecondVoice.symm",
+    "SecondVoice.shrinks",
+    "SecondVoice.fall",
+    "SecondVoice.drop"
+   ]
+  },
+  "EdgeVector": {
+   "sha256": "fe865a628dd982a5a79bfb430eb5e9970ca7b84721c504cac1dfc597c790e452",
+   "names": [
+    "SecondVoice.cauchy",
+    "SecondVoice.fixed",
+    "SecondVoice.unscale",
+    "SecondVoice.sampled"
+   ]
+  },
+  "HamiltonianLine": {
+   "sha256": "392679bf1be5ba0cd3098bb8af579926ef1cfd702cd335df643c010b01848e50",
+   "names": [
+    "SecondVoice.generator",
+    "SecondVoice.point",
+    "SecondVoice.visibility",
+    "SecondVoice.if_silent"
+   ]
+  },
+  "WhatTransfers": {
+   "sha256": "548452f2641d98a84a25582e670327673f7755c96243e25d964b4732809a2159",
+   "names": [
+    "SecondVoice.calibrated",
+    "SecondVoice.best",
+    "SecondVoice.alternative",
+    "SecondVoice.reclaim"
+   ]
+  },
+  "ThreeClose": {
+   "sha256": "012ddad4fa10205b7bda6f9b07fe948c6e54c0834ce1a6bdc96c290cc383aa00",
+   "names": [
+    "SecondVoice.separable",
+    "SecondVoice.three_close"
+   ]
+  },
+  "PhaseLine": {
+   "sha256": "080718ce9601ffb0db5fa6dd01f28b4cace07fb3ace3377edb5c81dbee849aa0",
+   "names": [
+    "SecondVoice.clock_phase"
+   ]
+  },
+  "ThreeClocks": {
+   "sha256": "9a73a0b6c5af96b9ae65560c65c93ec96757dda08a5662004c04e106a92dd6de",
+   "names": [
+    "SecondVoice.boost_ray",
+    "SecondVoice.triangle"
+   ]
+  },
+  "NoChorus": {
+   "sha256": "d0df3fe7ed2fc5afff1fbddce288feaca8c36988154119aa19dfe4213d7dbb59",
+   "names": [
+    "SecondVoice.near_phase",
+    "SecondVoice.add_error",
+    "SecondVoice.incompatible",
+    "SecondVoice.no_chorus"
+   ]
+  },
+  "SeparatedRounds": {
+   "sha256": "4d629f811c15a52654b3bc87f52ef7efbfbbbf06a78f42bd34d5a18ab9d97cbe",
+   "names": [
+    "SecondVoice.frequent",
+    "SecondVoice.sparse_cap",
+    "SecondVoice.below_one",
+    "SecondVoice.sparse_positive",
+    "SecondVoice.all_pairs",
+    "SecondVoice.sparse_iff"
+   ]
+  },
+  "FullValue": {
+   "sha256": "798235bbc7e86c6c5808550c7fa73411dea9de3a43db5d7f890cdf6be2892980",
+   "names": [
+    "SecondVoice.no_line",
+    "SecondVoice.at_value",
+    "SecondVoice.spread",
+    "SecondVoice.value_iff"
+   ]
+  },
+  "OneBlock": {
+   "sha256": "a7365ce4d37cc6c07007f2975dbdcdddc895a03e0a79238fa5b6351d010d56cd",
+   "names": [
+    "SecondVoice.tick",
+    "SecondVoice.block_pays",
+    "SecondVoice.forward",
+    "SecondVoice.blocked"
+   ]
+  },
+  "FromReturns": {
+   "sha256": "eb4da7577dca052cd0bf0162f5f777717320b1a143246f01811e58a3879b9296",
+   "names": [
+    "SecondVoice.faded_bound",
+    "SecondVoice.block_positive",
+    "SecondVoice.block_common",
+    "SecondVoice.always",
+    "SecondVoice.full_block",
+    "SecondVoice.common_lower"
+   ]
+  },
+  "Area": {
+   "sha256": "48ae1c6bbbdae9ac4bfffe3bbe8598cd81f267fce5bc8e78eb65a2de7f187bcf",
+   "names": [
+    "SecondVoice.shear",
+    "SecondVoice.remainder",
+    "SecondVoice.area_reply"
+   ]
+  },
+  "AreaTest": {
+   "sha256": "f2e8a3efd0d039d06d42d2e8f66989d322d1fbd2c4f35c4c2e814eab931a30ac",
+   "names": [
+    "SecondVoice.bridge",
+    "SecondVoice.to_series",
+    "SecondVoice.first_answer",
+    "SecondVoice.lower_bound"
+   ]
+  },
+  "CrossCooling": {
+   "sha256": "3cb9d628ead31a05a4edf456590e62b51e50e2e00d97a97693a95fc18f9632a0",
+   "names": [
+    "SecondVoice.across",
+    "SecondVoice.heated_err",
+    "SecondVoice.fixed_ineq",
+    "SecondVoice.angles"
+   ]
+  },
+  "AreaUpper": {
+   "sha256": "c661e2ea296160901c7811cb87259c1f359b714db4640bb76a0ae74a478b4064",
+   "names": [
+    "SecondVoice.squeeze_area",
+    "SecondVoice.upper",
+    "SecondVoice.area_frequent"
+   ]
+  },
+  "AreaLaw": {
+   "sha256": "8247e8a517a2b745c0a7ed34049a63098e432bc2894e55888bae9d39655a595b",
+   "names": [
+    "SecondVoice.read_iff",
+    "SecondVoice.ratio_limit",
+    "SecondVoice.vanishes",
+    "SecondVoice.area_law",
+    "SecondVoice.area_iff"
+   ]
+  },
+  "FourReadings": {
+   "sha256": "e8220aad9c3ead2cd29081232410b6bd4855520af1a334be96d5d21d34ed36bf",
+   "names": [
+    "SecondVoice.read_area",
+    "SecondVoice.read_test"
+   ]
+  },
+  "BlindChannel": {
+   "sha256": "21128716f8199052d6591f4e6dd556bfb2d4b5c9c5aa31084870fd29286b4601",
+   "names": [
+    "SecondVoice.Control.interval",
+    "SecondVoice.Control.powers",
+    "SecondVoice.Control.moments",
+    "SecondVoice.Control.unchanged",
+    "SecondVoice.Control.combined",
+    "SecondVoice.Control.zero",
+    "SecondVoice.Control.cancel",
+    "SecondVoice.Control.one_yes",
+    "SecondVoice.Control.other_no"
+   ]
+  }
+ },
+ "release": {
+  "PositiveType": "0f13b39c80ccbf6e0680e40a31c8c30a150ec172fa4be72681d3db1897f802e0",
+  "UnitaryCharacter": "b1e59c5b5a8edcee349d37e0971ca4bb7afd0f3f25636d65869555f7342689f9",
+  "Blocking": "c9fd340642ef3cff812767ee431d6b567a720913ad05bd3b06d5c4eb3eb914b9",
+  "LinkOrientation": "cfeb3e007a516bdbe57d07154c448b6e22cf7077e7353d53d0b698ebe3b339f3",
+  "PlaquetteAction": "b77042160a872b96751686904e0c6e7c11f95e9f005f88fdc14d3a79e10b25fc",
+  "WilsonHaar": "d06d0fd52b31a8b67f3700fde07b8b6b8f23e0686177baa29119fa23cd4510f8",
+  "GaugeProjection": "dbe31afebf0a63926f0062bee5e3ad66b957afbc8c85cc173147b8b2f4ae1878",
+  "SlabPeak": "369fde95914ab56aa2546f18fa499c22d9439d1f25574d761081459fbc2c093c",
+  "KernelCompact": "a946d2df5b7db5539847616ff73a75277712084852fef565d5bfd73cf000ad1d",
+  "SlabTotal": "6b5fffbea6de16a3276901874c44af2e0c9efa334b8217c5b987638b93477a57",
+  "Transfer": "2bce6dc783c34db273df5576b0c781c9bda968eb61c3b142a7e145b0dcae6e23",
+  "Mosco": "71ccb56cac306fcfd5f809fecb993f4fa3ec80240902ac02dd2e1f439c79ad16",
+  "OperatorFormRecovery": "62087ab92537b6c8070cdc1fa6b180c279436a7d2b5cbaae1d7a465a7125162b",
+  "ShiftCoercivity": "3f627d89c4df566a49c238ce2490a5bc0b860e3fbf63b358cd5e88078d4ce38d",
+  "OperatorResolvent": "6ba23da4e56f25dde076a4677997fdd0eb7b1de2098f45b32bcc42bf67353982",
+  "ComplexShiftEstimate": "344f4417d36a559ea84193ee0f6b00a62788de32044ea65db8eddccfa646bd13",
+  "SquareRootAssociation": "78d8782148918f91b523855ee1dbfb3030bcfc3893e63d255a1b046634611e8b",
+  "SpectralMeasure": "ca60482d78b527eea78fc3d6b6ef113b56137e883f686ed271907377a5bb683f",
+  "LocalizedGap": "40900999e367d907e7ec7a9556f1697b7ef1c1119aa2dbe14226b3cb2c54d990",
+  "BorelResolution": "707f06e2bf5c8ae1dbd64c755971c19c51dc591132a0020c1281f036e73a93fe",
+  "SpectralZeroKernel": "2d88447b4e2ece3ab20bbee74b881e9d796d8de8e2a9ba48a74314dab2777619",
+  "GapTransfer": "bbcbc82326911388cd75f1d2636fa2c814d75746dc7603c72dec8fe9166deaaf",
+  "PositiveEdge": "c327815aa10fe14cac820d3f715f050d98954c3c6aaa383a995316fc0767adc4",
+  "Reconstruction": "cc18714fe5264a97b4f676e42fb031660faeb8426a06080e779cdfbaff29c55f",
+  "PhysicalSemigroupUniqueness": "4252679093e25593beb0826e42eb70d8d1df5ae5ad1a18af5e399948cb840308",
+  "SemigroupSymmetry": "046f4dc65fad6ac17c99e7fda60df4b3c780b82a2fdff947e31d8ad9e482a80b",
+  "GeneratorCoercivity": "c931917489b3cc64fad3a9cc080cc73474a7a0dd84f57b02953747d74ea7569a",
+  "FormDynamics": "fcd316e9ca9b3daf2665dad4e7a9f971e77fc6180611d8b718c61ce63e1f3dd4",
+  "FormCore": "2bb36ea76dd74c5d42638a00650c0522db1325c150bd517b35743a10baf8b793",
+  "CenteredResolvent": "6606a6aa3017364b7db54c353e649e5b8bbde1f75b0d2ec79dc13ffe1e65f00c",
+  "MidpointShift": "baa391427b0f27b6a213e62c215d0a64939eee8aebb87915dcbb274b1d6ac20a",
+  "SeparationCoercivity": "58bdf1e58a151928db1b81fcf08fce89c6f3a0dee9352ce8cad7f2540de5c5bb",
+  "GapEquivalences": "e8d432b3df6b8a2704c172d5e18a65420d9344c5c59f22c71bb6d13d64465f3b",
+  "ZeroEdge": "a055af3038c02070df1cfc21739f59a5835955308e4fc0efaea7ffc022555b68",
+  "UnitResolvent": "58c38c8972d31e4c7039ecc95b365246ac08fe603c04fcb8d54ef971733b8172",
+  "HeatSymbol": "b34155f430e60cff0139b0769cae92d034eaee462b73949c74c5129e0637b304",
+  "HeatCalculus": "133bb45a22ee1dee506337ff66174b9657abb1025e64d27af062673787f2fe8f",
+  "HeatConstruction": "a253b045f38e8df57f9ca44f687d017055a8d9bc8b21863d50a7a239c5033463",
+  "RootConstruction": "a89aeac100fe515a26e2ca66096dc860d206eed5d5a931514b8051db49a27f23",
+  "LargeTimeLimit": "124504b354a39ac93f293e6a8792b77fd488bef6406d8bda9780397474b16183",
+  "StepRayleigh": "414913422ac6a052125881f336adf55d872b4491af7dde164ab6759082bf766c",
+  "SampledDecay": "70fca89950f0dc6920955eded22614ca9e7a6b53faacc2d6361ae79028068be6",
+  "IncreasingWindow": "532e4c4c8e5e64990963bdd811477994fc8c26a4d8b56ca7965a6401d1d4fb07",
+  "DiscreteSpectralMeasure": "d47075e4a4ddc5a15ecf7a2d60ba96b97651cd7eb47b2df85b3587dde685003e",
+  "DirectPhysicalGap": "ecbaab58f11fc53261b3c401b16a01a5a94a00cff1d8f85863ad82b87c62584d",
+  "StepNorm": "f8486c2f5cec9719d86939570ceff263262cb7540c238f4ea31ec7f9c40aff23",
+  "StepScaling": "1a0b9876ab3df07ed2bfb440abce99c2584df46613a767fbda7b82c512f50976",
+  "CanonicalDynamics": "1d903e3d73a79b2890800b0c327441b7b6373a9392feaa89f8934d03dab50284",
+  "TransferLog": "75a21d5ae339aa6c9b738fe8cf11de77b3ce0fc4268c6f21163c6097e2e4f9d3",
+  "Scales": "809caa14544d0232cfe09e88f4a0f5ac91899b961f0ff6342f702c547b25246e",
+  "ReverseBlock": "58885ed25bf13d339253514ba34d05f24f12c0c59690ba68aff5fc20386d0d9f",
+  "ReversePhysical": "a1f87f3cd180bc9713d80b988ca8878c7bb1544430610dcfdc6c8f77ce1737f2",
+  "CompressionPower": "9aa517a3a5ea648ecfb5ea5fd414d40c87def2ab49ff3cdf98090147f1249169",
+  "CompressionScale": "2c4e7d7db72fb396cdbf7d0ae63a1a196278c864b51f065b06f8e0ec7b43df85",
+  "LogCompression": "b6e38783265dd724cd10f1669c4f850839e6f96f8d8f2237ada12498af77abd1",
+  "EliminatedBlock": "d143e1966e8318d210fb8dbe6b02bc81a22a9a7764852d682855d1b9885ee789",
+  "FunctionalIntertwining": "71950ca330a40fa3b58a1c239b95673865b2437676b1a78a7b2e9de0a6b42f41",
+  "VacuumEigen": "efeba883665134a8fdc9851d4d4b0b9d2872e1815cc42fcb78ebe4c392144e54",
+  "SlabVacuum": "b6e715513d9571e84fd316c09a0e26bec11c4cf7ccd81c6e5286a3ec9751abc3",
+  "KernelAverage": "8e40ac13e4f6a69c08b91b23c643a7fe36421dfb8bfc12a07665d025027664c2",
+  "WilsonMeasure": "e117fbf915eb21e025ef16b2f40483d9f49991e67c64feb21f1ece243bd67dac",
+  "KernelPositive": "aca037642fb26090bfdc8320fe5335aa22bf75b446a4c4f67882e626454a2f1d",
+  "SlabOrder": "1442b681a673a07a588b4f13c30080b785cdc927ab30fbc883a0a258474876d4",
+  "SlabAnalytic": "2ce2f9b48a718852eb8e97ece6b1a5b1f1243a2cf231e5368cacad66acf7223f",
+  "SlabNull": "d634a944a17a008e6021338fa6d8af171ef1bab16cbb2364141528b68d5961ba",
+  "SlabPropagation": "711698fe58077c8dae02826b79534fbc2fdfa98db70207d60a6489e9f7cf8fbc",
+  "SlabInjective": "cdb94ffff5545c70052eed3b8ded6ec96c06826c17390cffe3f877f781cec9d2",
+  "PhysicalVacuum": "17aac846a53dbfd47e65a68ce4bbcc623c9e1d18bc28a78695bc463367617964",
+  "PairingLimit": "9816b957d772c44fc5c0ee5445f89b8e8013bd7f251b140031c7cbdd632495d6",
+  "MoscoLimit": "13242c3f78d341fd7ba28af6809233e1e60ecb8ff1ad2d2e4970ce26f7b5202b",
+  "RateRecovery": "95a6a48e6f798d9c56976e40582968deced80d1e984f23c69be5d48410ca79ac",
+  "SpectralWindow": "9ce68d955cc75bcaa95d806aa44d6b4a3d41df124cf69a04c122dbb0fdba69dd",
+  "SpectralWindowComplete": "1c873db88d10e82b463cc50ba6862e35273b892602fafa029892742741daf336",
+  "WindowBridge": "f67e05e900b2cdb923e690af692e1d3326345834aa71f659253d6bf9164b3392",
+  "MoscoSpectrum": "a56a236fad5c1547d263fdaa4215d5674e0a937538911d721a4d837646dc2bd4",
+  "Polarization": "e9fd872675892e477a0ac9636ab042fed079af3c2fdbd1ad00a55466cab03413",
+  "ClosedForm": "987307e58a960fcecb8592c2855f0ce0cbf6ff0c4f1578ed604ff49b97e3195e",
+  "DualForm": "bd9c5be1705d40a248ce80a1873e70231f5938c427218911133a0ff7ed215629",
+  "MoscoDiagonal": "45ed2160b930948a19ef962fd68bf4ff6eac9a6d3161ab6b67add67549be2b96",
+  "ShiftConvergence": "6be71e9a7aa7d1fc249264acd45638abc2fef15d0479285d02f6f54991134f0a",
+  "StrongCalculus": "9c3a5211706a311153991fbe7fac75ff344f41f710dca0522abf7ae7f65d455b",
+  "CompactTests": "6701a69c5b0c0e5c075238869f9b7e4e1b015844f94ca774708a060e3d57fc9d",
+  "SpectralTest": "225bef2549e8ebffeacc0d7bc2b76ab8e78d5b1c9645d4ddc52f45b38e377398",
+  "ScalarSpectral": "36824f7afd105cfb862633ccc455f4a1997cbef83cae48948b7c6a605d826f17",
+  "SpectralEndpoint": "acd91f75c378ee075064d3196cada7ea1fa8098a9dac121183a361d0d2422e71",
+  "FiniteEnergyMeasure": "a6edc06677179092d509e959daf2dbeaec5f5984d702b0c78665f70b5b21e87c",
+  "WilsonMoment": "f478802f1fee45b6ed070f5eac1a56bf9c0190ddf12aa718624f50665ecd6a36",
+  "ProjectionConvergence": "ba87189e0cf56e8f342eccd58130e5256479254000e3309957ce808061ddf50a",
+  "CyclicSpectral": "f9fc311cff113c436663fc8f4a5ac0543146bf818271e91fdfda01a7054abf9e",
+  "MeasureSandwich": "9c4b75b20536f0ee4e10e1985f13775fb809fadfd775ae54f3b6761091485f05",
+  "IndicatorExtension": "131b566689b2c721d49f4198668e78ed882fe0088a514ec0d124444d8de61e9d",
+  "BorelConvergence": "e5c7886c6b726aaa728ef1e364d2ac12151e0efd194a8ebe58ed8decbb579683",
+  "ProjectionLaws": "e7f13f34195b6c6c7df45dd562ba78221009e3e5308f6f140ede9fae4f4236a9",
+  "WeakExtraction": "45815e0253acc09333005a0f30a2ad90e2392cc9c92918d9e4df3ac8ac32f6c2",
+  "ResolventMosco": "3724a7f4bfac0f80811d08c431aac7f5e7d2a698a267e4ed2c956d76ea84afa0",
+  "MoscoSubsequence": "d2ed3dc9e608574671a36b07a7e3f7b6196e42b24bacc03595eb925e70bacb15",
+  "MoscoForward": "81628a1935758ca702904fb6e684d953e0b2d0621c10e41406bccad4f5bdc074",
+  "HeatResolvent": "05b9ab9e2d2800be2435236bb17eccd8df5392a0f156be2d236f55a1d44fa6b7",
+  "MoscoHeat": "6daf1be2ad7d4e32d55ff469622b7a18e6396684d489bed5282ff73bbafa215f",
+  "ThreeModes": "e5d4b6d4707510ede76cc7c9865a8f3830e6e5333514fa5bf0bfb30cc1f556ee",
+  "MoscoProjections": "e9ff288fb38922d8aca93e9b6ab8a23b6f4c1fdcfda5e2c12ec18b3f4dd2684c",
+  "ResolutionLaws": "86e842e264bf2579d1c57484c06cee410860d1a8243e907ba8cb42abc821530c",
+  "WilsonTransferMeasure": "02f0d5e831a7b2ac958b9c3aecab9fd1fc56a3685bc7eb93485ef07b36057793",
+  "DirectSplitting": "cc7a064fce81521087ad596556e5efd387c07c42afeca1ae87960b839f795290",
+  "GaugeLog": "bf4d231d9f451efd289fb02df1400cb7c3f4fdd9eb22ba7b0ab39640b42f925f",
+  "WilsonHamiltonian": "62b605b5aa7a4075f69644e985e5a1caae17f75c5253fd13701036df16033239",
+  "GroundTransform": "0ed8845eba04b2a4e9f36c74177d515d06bbe8aaf51b5f6d369b5d3a8558a175",
+  "GroundUnitary": "30f974b98a68bcf57b7b701dd724aae0fae9254483e5f7cdd9e924d384c81697",
+  "GroundBalance": "f2323e6e7d2b50f70fd3eec05854089d4112bd07da791ec3e183e38c9192fa7c",
+  "GroundOperator": "5081e550c28195cec9270efa9316088856605ca1cdef83e5b452318f65b9b044",
+  "TransferFormClosed": "9f2865bbe2500d60eeeef06b65c4f702a817848622be12ca2f5171f8cfe5ee12",
+  "CanonicalScaling": "c62d02dda0dc3e0b196e40a4754ba2aeb4537015bea0937b88b97a17dc9934cd",
+  "GroundSpectrum": "8fdbd12764edb5df040f3b14910d922b0240d55265e29e0654fa1199275673ca",
+  "GroundSpectrumGap": "e10f7e9705de60a6ecdbce1fbf2fc6a876e7f702afa15a81530eb01d0478f596",
+  "GroundSpectrumEnergy": "f6b22ac6f9a56732dd636bfd5c86433284314ed338027c28891a3e8634e9f24a",
+  "GroundSpectrumMeasure": "343efa61fc6274109637dd847aa69b2d1a1cd2b536e7eea26c14a81ad49d5558",
+  "GroundClustering": "3bf9f60a6acd8f25a3584fc912c2373c1ac219193478d1660bd0c043ad6226f9",
+  "GroundSpectrumWilson": "8b72f1fe04b9826c8abfab152563e810fc2a67bbb85c9f499a75bab7609084d5",
+  "ReflectionHaar": "2083b5b52f953e2a08093efeb27d2b7b64c13b311e93ef3d38f69479087fd9cf",
+  "TimeReflection": "39f467ffdcb6d73a79217fc51023da79f2218392700de47fd095853bad778507",
+  "TemporalGauge": "80670fed7f3af56d7ef7ad6838ca1251e3b8362d87b3c6650faaa2bd25364b7a",
+  "GroundSpectrumPlaquette": "732aa66d47b3e482a0c3af4d6f423c197e962b0d152d97e0ab2a7dac33eb4350",
+  "WilsonTorus": "ccde089796c45e0090deed7b20d522877b700450dcf56cec0ebb24c052677bb3",
+  "DoobGap": "7ae445b0916aefc611d5da2c2a644aef50f8336b9d700f85cf40b01f6a808fbe",
+  "DoobEnergy": "1ab98b5963bbdfdc3c67ef30fe9630a5a65704603bbcb3e631f4a6afcad3500a",
+  "DoobEmpty": "96fb43bfe5035232ff946bc30d10480ed736d43808a23d21b10b3f55436cff59",
+  "GroundSpectrumEmpty": "fd4a595c055dd81a3d00cb0e23475074d93d04c6bbf301d27595e99af69a7753",
+  "WilsonEmptyGap": "744fa138efea2add1d80983bf258aaa44bc82322eb330b72353f11ad1b17f768",
+  "WilsonTorusGap": "aedd507659a19becb8b4c14ce0c5713ce02ac64844dd1fb9c04f4441e458bea9",
+  "MainNext": "af1d09357bfc78cf16102b53fc1c49be4e921fe0a4e39a17575f7ea9d4ca6ddb",
+  "MainNextTorus": "b3907f1dd6b9f985e6865c0e3180368023a99399d6fefb18c79a5ede8b228181",
+  "WilsonSectorKernel": "98d44a7e854b95eab9ca564dd9dd832572df5c9ecec14eaf35f3e403bb63358e",
+  "WilsonSectorTaylor": "9cabdc3ab3c16426ba03ebf94792c09b41b989eebe080d80f4de1f507646dabd",
+  "WilsonSectorRank": "a2bd6ab458723fb96f21e01fccc55a4aa892771fbe08981c5cacab81612d1fe5",
+  "WilsonSectorPhysical": "4e775d79395fd75b0f86725d3e6d59a1b96e0a7c72a5ef739b8de0e685721750",
+  "WilsonSectorSpectral": "3ae2dcfcc08c0028a418d9afc3375c7fd254f2725b48155b201db31b85539ea9",
+  "WilsonSectorTorus": "244ed93d61fa2f5e8a89a9b6d3534e6812c4373c4b1d4f72b850dcb2d62a54c0",
+  "HermiteComplete": "40604e7b7c33713fc617c20ebc69eb20cb0eaf0a85e1a86884cb6b5a6c311e51",
+  "HermiteModes": "d809a2ed54ea2f9c2365834b34b8623432858c72ac854b062158329c1a80d241",
+  "HermiteTail": "e9c02d2bb3dce390a84d1af962e2f9265dfe4b079f725e1c1817574aaae7b10e",
+  "HermiteEmbedding": "af634a8189e9e9e5fe9a9321e54ecb28e61c82c7683706fb539a7427e690bbea",
+  "HermiteCompletion": "ab9e490e68234aa9c41756f75f141069e110f61d9f9168f35ee438b02b3d0142",
+  "SchwartzOscillator": "31e131fb016bb0ff6d4f17d95d3813c16825f3ab8155eaecd1cfa317e9bf3f77",
+  "HermiteCommutator": "1f3812dee09670711de6f3ecf868e436968823807cf8041d2d888605f5f2bea5",
+  "HermiteGraph": "c14c8aeea8484906ba3179d3347308c34be9bbce7eafeb89d3f473b662c8d252",
+  "HermiteSobolev": "e8b83b34eb92298e4540f7ef79b1e704b6695a687e923e3923e843fc47690c6f",
+  "HermiteTopology": "a35d9b24f150116c6dcfd4d0f6021ef3b0008ca3b5011623fd19d9ca75f3c92f",
+  "HermiteSchwartz": "03aab330f3c8a670ee44d5b9728a6f89ff7f303e34366f99bbab8d0c700d7487",
+  "HermiteProjection": "be0dc5002bddd99ef39486b6d5b75570d6b2439902169a26c20b52cb6cad179f",
+  "HermiteSingle": "6c65bf580ff875edca92a986962a8616c34e54da0fb200a493090caa7d0b9df7",
+  "HermiteSynthesis": "b3680399468bd0f6cad81135d070a44555fe9360d684d4882278622606177d79",
+  "HermiteVector": "d3fa6400a6508a9e7f258cdfed133b0010a608168bc3d757807b07848bed3c51",
+  "HermiteProjective": "dd494b210dc831fcca27527659e2247e2bdaf4ee08f2ce2eb510cad1c13f433b",
+  "HermiteDomination": "8f9800d3b24813206da142c5126e6905c0253fbd8a0cae2ab0a8e3c776cb1777",
+  "BoundedRP": "ae917642e808a2eb49eb5f2ba7c7b3685eac44f33d59dd5c44fcd3c64947a5c5",
+  "WeakPolynomial": "f56bbbb98f3788fcc1ef31dab3dce43f239d8b8fb2e1daad147ee258f7457485",
+  "SchwartzCutoff": "867f9d1f60eeab9bd61b0aa0f70b0164e521ec1c23c62d8164456a72b0f91dac",
+  "CylinderBounds": "f7a5a56dd5d61dec89b0c9d5fe9155e7af368052a1c8b1338c331c224597362d",
+  "CylinderLimit": "7c273f1b920738a997a20837fc92627c28b9b089ebf6dfce5f2e6ab0bdd6ba28",
+  "SchwartzMoments": "6cdb4527c35e5c621afcb209e7b23046a1ce1f35e5d172d878d1397c7715e2c8",
+  "CylinderPair": "073319d102f8875da276bc55295ae56086a844d4b364c26ffad84551bc1af49b",
+  "PolynomialRP": "065f89e839137a3c8ff1ed0abbfefe1c414202fe028fd2bc38e2d3674ceaabec",
+  "DualEvaluation": "d951cbab15ffb997f5caceb6001e1740bad9e590aa65b5c4792e09326c547fad",
+  "DualPolynomialRP": "85f15af398ef75ffb1f14c84ad04c9823666fedbff1541f9f2e9e43e96bdae8c",
+  "CylinderMoments": "41eb2c78f7587ad69bb695117bd5dee668fecadebce9646a60b27154168aa638",
+  "CylinderMV": "74c19b0117f0cb2eb7821027e6292aeccaa397661c07bbc38d04c20431975e7a",
+  "SchwartzCylinder": "22499c4523a0a3a42fb6379ea80ab1b172b7b6d5ba69d3ab3340e912ac6cb506",
+  "HermiteDual": "c3d2ea3c432ea424bb3d167c1942e20aca506b7cfd51122b3a93a59938cac913",
+  "HermiteRiesz": "5fae889e8881085ab2c50ff132e41e8a3d0b53df0e886f5726448d95c6b7562a",
+  "HermiteDistribution": "40b0330afb2f5067d1767a0a40c8638fb9711e19a714fbea425abf3f3017acce",
+  "HermiteComplexScale": "cfaf5f62983e5d2398a0600b2644408b534381286199b190687393535b10a579",
+  "HermiteResolvent": "bf6123ed88394826b37585195a399ec6eadb003a79538a17c19efecfb62d81e0",
+  "HermiteCore": "d6f020f3b39f29e98f7d44e2c40610c03739d655e443d81570ddc22eac952dbd",
+  "HermiteGround": "915bacd9bfd1ced6f8e64e217e1a3c580031c58771b4e41c2d3f85dc3f589da2",
+  "HermiteCreation": "5ae2b6ff202a12457bba459397538be8cd34c14705a93a445666c11aa81cb5f9",
+  "HermiteGaussianNorm": "705646121c767eecd983590e2c9f0f46aae0f998aa47380e9a14fe4e4654560c",
+  "HermiteLadder": "59e8f6b07ba85a5662b10325f0055946cdd0e76f1d19a4800dfc9daa85db5882",
+  "HermiteMoments": "c7bc582e55b2aff055ef51807486f9b21b1bf443d05fc589fb616cb442dd67da",
+  "HermiteGaussianUnique": "accd6323f269e939339ccb6a47537f37e96e26456d7c443a9e880faeeac0adec",
+  "HermiteProduct": "3dcb4a4f2db092e95f84e96d355763e1c194f73503b511e65a5ec089305d05ee",
+  "HermiteTensor": "8edb34370f8c0eb6d83c88e00560b5998000ad5fd10faaf32b4f2e38da398534",
+  "HermiteFactorization": "06b752b8d126d22d5511eb80e4c3733c1df33229c3cc1496cf9bf9f9bf8aabd1",
+  "HermiteBasis": "c0dc998d14c17cc979696e1218406369429792ff12d7b9df7e5a70830e7b7d5a",
+  "PrintRepairSchwartz": "e0d153dceeea9cab29f05d0197df890dbe036599e3da43833e2fd7462e4f8a39",
+  "EuclideanTest": "4ff054133f08f5c7afd428ab46144eaf2c81dad7618fef89accc5e822e581f8f",
+  "EuclideanContinuity": "5503daca86d02819433d5e02a924259014f404921481862fd951dbdccae7cd40",
+  "OrderedTests": "794bdc808f3077d5168d721a716aeacb112d671d62688e01f82c8eb0b478dc1b",
+  "PositiveComparison": "fe2681466dec6c7c8574a70f7a9c719af0496f82c28fb418352212ab30b7b376",
+  "BundleKernel": "6cd31b028c6a24d947423ac397052d60e7969d47b14bebd92d31c051430b76a6",
+  "BundleCutoff": "ca05bddd1455bc7bc8f79f99e7b5d0dc92e8f789b50a6c41ea3d891b74281c63",
+  "BundleSchur": "6667ef8fc97eb5ec9582e7d8877a63187d2e6fc6698854bbd1125f11ea71960b",
+  "BundleDistance": "1333a2ba9312d51d26267235d42b3c9752ecbe7df0c7004fa1d34133dd3bddd3",
+  "BundleWeight": "9d2566aeef5540bbc19679bf180daf4b18c667b699da88d11dbce0e9ebb8b530",
+  "BundleWeightedCutoff": "8a9be49f96adbe9a645dca0519ac19d0a770a1cf8c1079841954f40d6dc3a3d5",
+  "BundleHeat": "54e882cb4cf5d742e91f348a07770223f6866448289f0386235452255be04c93",
+  "BundleDuhamel": "c36c2230d6d77893de2ec12f527157b20193c7fe888f7b80fd198ad3343b0c5f",
+  "LaplaceJoint": "3ed25c51734d5ce06e4ac86a17c4e4b8bf7ae0af940ed18049ab80ad8c06cda5",
+  "LaplaceOrder": "54d2789d1f33c863bb2e995a160ddda1e02da81cbecceca68d034f05ed02944c",
+  "FractionalHeat": "7e3b7e67ffd49d22f23bf9c4f71faee1b717004a056265942140be9eb75a12fe",
+  "ShellTimes": "f8a1a3f3e82cd08374f91ce9c42f49d42e7827f4e3c63bc48ce29a00e4d4e49f",
+  "BundleFractional": "e26e89f284acc2f563e5ae397da76c58e2b0fd7910675a5ba7eb2e3cf75f11ea",
+  "BundleShell": "5e6886522c86083404847f69f5cd72cb503a94fb243fdaebde915386b44f9f51",
+  "BundleConnection": "2ac4052f852b3ac83de29515fd543388c32e7e450ab9d129501f475e55a1ad06",
+  "BundlePositive": "45c1e9595486254b769f68c127e8ec7dfd8e1c6c19a60a89fd0f60b7122fe176",
+  "BundleSmoothing": "d08141d18dd0d297fe4eb474947c80a4abf049e861188fef3c2f9d90c09006a1",
+  "LaplaceLocality": "c8053cdd97c1d0bd53e96766780b7261bc38047974e6876d1fc6cb5fd48064d9",
+  "BundleCovarianceIntegral": "6a41180acc2e15ba91d496593154b26754efccfa3aaa3e61b17b27d2eaf669df",
+  "BundleDifference": "0936b76494d8bf0c6f0ace33b7e324c0838b16306b53a7598e1c983fe1893f2b",
+  "BundleStability": "633f4848f62dedde5d6f4ea50c2ede4e6b6622b72f2858465205b1a5d5ca8bee",
+  "BundleHeatBridge": "a7cb2a11135f75c30565f107a69929c977473c4506cdf2be03b9a15ec52db3d2",
+  "MomentSupport": "b202d6939645c8a6b7426ec3d857e8b51ac430d6fef2b8f90135d9e607824e78",
+  "MomentCore": "9a4b30afab14c9ad7fb61593574bc7f8db4ba9155895f8e09469499b10185968",
+  "SupportLog": "dbcdea5779b13b2557e1c290dafe0402d8ad13abf7c076631fc3e705c01cfd98",
+  "TransferIndicator": "990b39146f10374098b7c98de1f0906513903c41b68e4bf46f7cde17d00058f4",
+  "PeriodicAverage": "ef51ddf0b725c1da85da88aca2747b2e7b705add46f9b358a2957c13ea42a83c",
+  "PeriodicCuts": "8592aa249167d2d5090dfb897a4accaed30a10d042b34ef70f8eee54a6ed8cfe",
+  "SlabFactorization": "d563ecce345d82236af9ad9c19afb72c82632aa9da2af8f1c42a1d207ea7fd13",
+  "OrderedSlab": "07ef23eb991bb10ae4028c0231b8969a1f8fffa7e12115982bdbba0faf717bd7",
+  "WilsonSlab": "de6677a7a1ab524315d1e7875106b7ee2978452f2b5d0bf8d20127de9ebb8796",
+  "WilsonLinkRP": "b680fd6ce219b4053e5059fc76d0ed38d06b957dd05fa0e379615ead1a1b26c4",
+  "PeriodicWilson": "6f0b30aa03d8a40a6208ed77b62f62b605b32e2c99b5c3669ac4146fc0a124cf",
+  "PeriodicCircle": "7d918f53ce0728a625c20e7b318bac8c3847bc9848f2a3f8ce617695675f3748",
+  "PeriodicHaar": "29672b9b3ee088ca94a276d0361e3052269f281b4b918caacd64fa5b643afc13",
+  "PeriodicTorus": "e96c7976509956bb602db3a12d51ab9e508b16fa6221357b20b282078c574c41",
+  "PhysicalAlgebra": "0a6e484d5d495d19afb4ae8b5b783d7bfc5f6d03e3fdd29614145d8402b2d355",
+  "BlockPositive": "7e60caa498a12e53538907659da94c52af914eeaff1748ac0fdffa0251734bf2",
+  "LocalReflection": "9e696e874da691271c8e1b5bd4de9c2fb13919fd229c3fe93ee8ed0c6ce9b3c4",
+  "InfiniteWilson": "2b8fe0be1d9f6c0147d3dd67ca4c9935a37de0bac960b9b7340f3c339c94933f",
+  "InfiniteLimit": "02688a3a4583bc18f49bb70b6807fe531d487263c5093e39a92bff8f0c2f99a2",
+  "FlatTorus": "4bcfe57e9b761d5e2e526fb402b69bd749746ba4bb2b9059689106d1af07800d",
+  "FlatWilson": "947b0496406fdc7fe2977cc52dd6ffe6b0adaa4172f12a3098c993f1d0cb057d",
+  "PeriodicEmbedding": "00dbc1f8a028df2fc46aca1220642982a7564c43eb3377a74fca58eda2859c77",
+  "InfiniteGauge": "44a7578d08e351a9046f02061a8243eef534a2c31bd0c94788dace3f74c269cc",
+  "LogReverse": "d0eb6d879e82afdc41adbf7cb070abecabbec88fd1d6f9fc98ce617685e5cfa1",
+  "ExactEdge": "361db252b521c85b56791f8214b816d4a1e98bec0baef9ac7b76c72350ea20de",
+  "ExactReduction": "4ca8bd5e48ce26def44b763ddbc326d45202c01122c94ee712f2f1ddc5448652",
+  "ExactCyclicity": "1be5148daea30897a9c9f72fcc3b41d983b9408796ab829feca81a23d018c660",
+  "SiteReflection": "9a22f6581d262773a268639a98ae4e2e7981fa71ba41cf61f2eef0b9101eb8fa",
+  "PhysicalPullback": "a3755b78017de0f093797a8688ba451bdb7bb254d040cb646e3c366fa59a9eec",
+  "ShiftDescent": "d57f7f3bcd231802d52e6e2092b654a288b204f7398d59baf6a0075ae47c16a1",
+  "InfiniteAlgebra": "f17fbfd805e0e365bce554c63d4f4e3504ae7aa8fb572ed5ff91bdde0749b52a",
+  "SiteCoordinates": "f58937d5378bec52536ef8795bda9d9ea48de68a4abaac810f2bd2e4db238e4d",
+  "SiteSlab": "273f2a648252f17e53488b915aac2b8f724657ae0daf3a9f88222cc6386ae0fa",
+  "SiteHaar": "6c47c90d6811f7167c8b13e7924e5be878ed729c1b45315db075f81301f30756",
+  "PeriodicSite": "7cb224d609a306f5e51b929fa8262c75bd9f6ef0c93bdce153cd12080928e30e",
+  "InfiniteTransfer": "c42b4231f8216335333a9d800716993248da38bf7f87fe34558c67d66d4ae086",
+  "FlatSymmetry": "8f11fc2d6ec8aaa61d5ec889a0c7dc7b874e4b562d3d6586c4479e9922ae79f9",
+  "InfiniteReflection": "92e1feb51bc1598753b21ad63d4824c28e4a239f574c023b40869db732863f92",
+  "HaarUpdate": "b9f02696a14c7c6d91befedbec34edd87039b7d087e214b7495b582fd11bfe43",
+  "FiniteDLR": "3b16b8913d7b12c070f4d2d7765c8aab7921c4c349a1f1be7badb27ff94d254d",
+  "GibbsWindow": "8bd86215c97e2a25d20b95a3c1a438322144cf2b466a145dc91d174eb0b2129a",
+  "GibbsDifference": "8dba4f96ae3f5f6aaf899edbcfb39675657a70480903f4180f045e87051bce8f",
+  "GibbsLimit": "e4f98fd49d3a0f6679bf3b5455f4d191eadf8383ba12a224e1d5337b3e487cd5",
+  "GibbsKernel": "0e226156dc40a8d438671edd3b6621dfd637573916400199be36267a44f49a99",
+  "GibbsMeasure": "d851c271894b1b3ee497c7379ad4bb2671334c362097aa398f1dce282d2343e8",
+  "InfiniteGibbs": "d01e2eac3b751a5231b3138c0fa562b48507b7ec73987702aff1ed16e9e4082f",
+  "FixedCutoffOS": "89ae017c688115bd53a7a627d7d581976165d62330342091f9a67b2a01b0c134",
+  "SupportDomain": "e2fda1d8bc177e8cf979a7021680e512d374c723a4a52ac32d2627e6a095fda0",
+  "PhysicalBounds": "4514981856e415addcead8fc3232af7b368a961db59b26904e5cba4008595f32",
+  "GraphEnergy": "d1bec548acd8a33c6efa1065e0af0a0d61f1c4012757491b1f474284ebe40a0f",
+  "MatrixMosco": "c63eb628f00238d8bb46bf3ecd5ea152adca9b1f826854dc0b6031803561ac96",
+  "DivergentRates": "d71767c90c50e9a5f3b88ecd79708b7f5fff49bac29535276149627306326a5a",
+  "EuclideanGap": "11d23b4d28bf1e42874bd15e0e1d90eec2f0097b78aafb45c70a97ac3e369fb8",
+  "QuotientGap": "667ebfb14bbecc135f34fed08e6838b0d5ff3b3b9ff5bc2464c1a4d8f3a6c74a",
+  "ObservableLimits": "1aa52e1a0f68414711bc4c13736c6ad68901fdecc1d77c0df0cee10dd3afbb14",
+  "MatchedLimit": "e2f974234e4da64cd02cd6a1ac07c8be1370170df861ed284c6d98bfee2cd01b",
+  "MatchedReconstruction": "9c7b01e387cfe62fcdd40079a6bfb623cdc4be9587d83e0c69e8f516ec5f7c63",
+  "Susceptibility": "50ecc97ce1a34ca929ce711dc99e03deebc124530575e87c0fb7d31c3647b665",
+  "VacuumSusceptibility": "7c8f291ba5f4caf03b3c20be811453970a0a2a74b5112dc4bae3677fd31c13f3",
+  "ReconstructedBounds": "0fbce2fa2679560ac879cc9d6cae2a0265ac0af5439e740ca4890db1b86216a7",
+  "LaplaceUnique": "74508d41060f859f71d239a7157ca19141f2e13e641f77613b777d32042420cc",
+  "LaplaceSmooth": "a223234d014fea490a430b13d8b614e674c781d98e358dc44df2a4dc39d8c05f",
+  "TwoPoint": "b24d82a0d23f766da655bec2d3d4da000db5b996900b3cf278f638859677c8d6",
+  "LaplaceThreshold": "9e501289808c37f84264d091516955e13877fa828293b622c0b72c856622629b",
+  "JointEnergy": "8b8418428361a391c5ee746c288f4bf5aec57a08cbc08bb7285f82983ebc4583",
+  "JointSpectrum": "f258291ed1e0a9074b5ce6684f7a874f074d113d135a9e8abbf55749b7588282",
+  "EigenProjection": "e93a3b12b0927ac92f09a990d23ddb634dd4c5df10fda940c52fd18166e19839",
+  "LowEnergyPVM": "ade6878aa645cc61ee850035bb3647ad52bf4281f800b43fbb33567f4efce427",
+  "Rayleigh": "fa0e1f87d090ddddc89ff6fd3391f6e38c6bcc1ea65e281fa0b38f3bfc67f636",
+  "AppendixGap": "955bcbccd4b29e4720fc40c6ac6482f8d2b2194d81269f89f46980aa270a6578",
+  "FormIsometry": "9bc3500e24c415aeceafba07ad8995decc4398c675cc08128cac6e049ddd04b1",
+  "SecondRepresentation": "da45b609d68b39f2fd14745f769c8a9d403cce8d19c6f7206a89c8eb8042a302",
+  "ReducedSymbol": "033b91400f22f7a4943c365deddbe43f77d6c086563da6bc23f0a3ee6225b77a",
+  "ReducedResolvent": "51d89e9e499000802283142d87cfbe184778dfd8039eca6e944df7d1c505cb73",
+  "LaplaceAnalytic": "7a09f66e3663f1dfaaaf6a53dbce364e997150f058de21ab46d54622fb0208cd",
+  "LaplaceFubini": "42314b5e29c58561362a1ae8b4e78af72d4759def43861f7d26ea33a52bc369c",
+  "CorrelatorTransform": "eada38fb0d617faa430267da038607017fa66923d7b28df1c418b4e9d60abbff",
+  "ReducedSusceptibility": "5aa2162861c6bff73406ee7829a514b56bfe5a4b30f4f7a389a2d9fb09f2722d",
+  "PhysicalCoercivity": "7cd5aea816e27bb77b2cff8f314432a253fdfe7aea77d80cc4bd52f020f4350d",
+  "FlowIteration": "1a8da899aa3e8f330fd3ab92dd065f25fc77fea5ff6328671e09869304ba7d9e",
+  "MassLimit": "355088bbf440fc45201afb95f1d828632471958447e2f3b26ce798bf9723fd31",
+  "StationaryCore": "b65ea8c4e3509f0972ab000508c6fd7f5b8f6b36003b25697b36e91fc2722f49",
+  "StationaryClustering": "9ca48190a90dc1bd74287e31cbd6948481786c20750bb042b452d3e42cf38668",
+  "DenseVacuumCore": "c6e45f85106156e835b400ea88e1cff4b7f92777ef68f8364a6019282c6a1c2d",
+  "ClusteringCore": "6660486815d87049595c8e5acc4a1b2c4acaa5dec50efe63e77bff5b1b3d4c13",
+  "ClusterCovariance": "b6b0ddb0ec5989c5d221cdcce887b817df0563900517333fb30c5ff4d0d51a54",
+  "ClusterInheritance": "7bacbf5edfdfc8112a123f518b994a0c534190451a013d98baa5904b3d922a26",
+  "OrderedGenerator": "8a3052e614492988c2d4371ea33118feffc2b77a6cc2fd7151f2e89b1a298126",
+  "OrderedShift": "f100b651df2efc731d16879dd9eac4b0e0e162cf09cb6af871af5073a5bc1ecd",
+  "OrderedContinuity": "755246c8a3f1110a821495a004ed8b10a10ae1b6e2d47c0b479ddebbf4f6dd26",
+  "CanonicalRecovery": "ffb56d039dd961bc0fac4ca26f68f8db6844a6d56ec1b9ae69ef508177f26192",
+  "CorrelationDecay": "f382d694acef4d934a09408558c671d27a5bdb20b698e01c0ab282fd465e28de",
+  "ReflectedDecay": "d63fd1050cc1a8c7bd2a521524420d0eec26adcb4f46232b28f929b13de8ea87",
+  "OrderedReconstruction": "f7281b501e513fb187fbde76c9bc7dd929bf126d236e0dbd573d265eee07c37e",
+  "OrderedInput": "5a895481bc4c533d22ee7af4066ef4f7238af71251c697472ec6ff6ffb94190d",
+  "OrderedSpan": "e921143ac4efe746b9917c3946f8852c7519c4982c1442b28df131164cff8dac",
+  "OrderedProducts": "2df5759dc4cdc1b0c6c29f9417ad1759c45e217bee1842e5db20d44dab2a953a",
+  "OrderedWords": "fe9619dcb61a039617c02c62476ddd049f0e675550a7fe0786e712a6eb59af8b",
+  "OrderedMoments": "15ae493fb83be516ecc4a00b159fc04fc6a375f599d804dcdefe07cb04332890",
+  "OrderedClosure": "57a3fc32cdcdfa17f771fe414c36c82bfb83a4dbebdecdfd5d12d022a687c090",
+  "OrderedPhysicalCore": "c0b32749eeede15ffca51c501b22314beeac724b3655fe883c1133993d659ea5",
+  "PrintRepairOrdered": "a7ef127cf55b0e249d8b2c43ddec82cac4253bf4db500ce2b6c34dd6659d6725",
+  "LocalNet": "12f80d33f264bbb17bdcd1f5f1c540e9afcb73cb84d0facc215df5c42d26c801",
+  "FieldScalar": "f7bc1773104ac170414066f666a76b787a878428036803b7054ad61fcfd767af",
+  "FieldIndicators": "feebce5a95a298fedbacfc50ce58fa0dbfb2d558ad0701155f402f0889381b7a",
+  "FieldResolution": "b97bcc32221a7f9dc407dbe767ee45a61f294ee7bb43d51b1be659623e274641",
+  "FieldResolvent": "5ec4129b0b1ba56a601f9b29d6cc4677e2d8e96036c6f540c9636ca0836ae612",
+  "FieldPVM": "0255780f04e1ac81694e9af129b8d13abd6848f611d86e395bc0af9e9d0f41a4",
+  "FieldSpectrum": "66c714651dd2f130e72bc1e3fbb3defcfe3267c1bd39bc9e9a1d1ff50a96a3f4",
+  "FieldMoment": "2e2b9120b820faff1bdd438082772a393b31a2056f18f6021b0621ec080dc004",
+  "FieldDomain": "420b7f8466988bed26ceb5ab345386d63ba939fed99ef47284c8dcc44ae9c189",
+  "FieldPositive": "9036299dfca9e57b24e8bc773930b1d21deb2048babd7adb7e52464a880e808d",
+  "FieldHeat": "57d8cee49edbda9374dbcae102bd9c06b5dac7fc32d82fd726e8149293f8b9eb",
+  "RealTimeSymbol": "0bd6f24b17bf5d1099b030e3c649ac22e32d20035cc096d09edbb17c5cc21a08",
+  "RealTimeFlow": "679f04a90d567bbd800e294964500b1abfc12a204b9b959a4251001e06c90db7",
+  "ComplexTimeFlow": "e26631ac6a4dd2c4e2030a35c5c570826f72899ff7c89bc4ce6529d58acec2c8",
+  "ComplexTimeCutoff": "7dfaca6a18b3bd2a67ed79e6f2315e5a3e8656248c00a11790c9b08050dca978",
+  "RealTimeMoment": "50d9ad8f998a1a0af4816905f84845771f64db4dd20014eeb118fe9b1cf96d01",
+  "RealTimeDerivative": "f7b6563475573c4aba78afa6382c50409328fce7bc59b104c5e475017bc08ca8",
+  "HermiteGrowth": "c432ead63a07257aef911942e0a05e8634159f3aaafbe5e6106e74dce5caa5ad",
+  "HermiteKernel": "a2a96a8d3c657d74aced8bc32180880a682525c03d18dfc7808f04b6908a6fba",
+  "LocalSchemeKernel": "57f228449692dd1d47b1e0d65dd0108f539e1a12151e89c0ab73b2d9693b280b",
+  "LocalDescendants": "3aea5b05bd6966a6c0a9d277e776a189a9e648deabf00d7656a206c3f9af5c23",
+  "LocalIdentification": "7e602731deeee6d86598bb95d61f6f5ba27f7584879d6fe20c239be5cdd0e28f",
+  "UVDistributions": "d6225b18e08560eff6cadaea089f925dba194fac06bda800aec43b4d6150c878",
+  "UVStress": "4ed61ddc5d2f7fb50804c6f276eeb1f8b382cc14bff7029d54dc38cb59afc589",
+  "UVSymmetry": "9402a9b55bbafc6b394087db8ef003f745b14c5df8b8500313fe928395dd5168",
+  "RealTimeGenerator": "c583a25e3ae78a8f7241fc09453fadc68e0114c275bf79a77161e6dd1900fc18",
+  "ComplexTimeBoundary": "01742bf44478d72f8ee2ddbd46853f5578a2ec890794cb5f701bdd53208de8f6",
+  "SplitContinuation": "9794e942afff6f4a1fd8f7da7542e6c8ba1812289d03f3842a9f22c06959d581",
+  "WordReflection": "002627d17f4b686bf6c86a4bb56f9281289f2374c37420f4165358f1c3930896",
+  "ReflectedUnitary": "ae76e669343159955316608a467ffa83530e75eccfbd8ec5a05cfa8b758ca2ab",
+  "WordRealization": "128d303f93d3354013511cb2c060478ab7b0d5d84dfc943bab2da668b0b50d88",
+  "WordTime": "81049fb6d20d546a8ffd534acd19d156dd7ce470703e83460579fbf6a6ca33e3",
+  "HermiteTensorBasis": "9d592f3467506efb1e3cc457c7ff3bdc234247048bd3d69902849f6fed9f24f2",
+  "OrderedFlat": "d79a0eab68d0132f1fcea5c09847e59bf80031a164ad07fc19800e0354c50c61",
+  "TensorContinuity": "c9354c00fae9ac48f4151f011dcf36bc22e54bc1c68636a1176abb223a4f629c",
+  "LocalTensorFamily": "518bef0e4bf9cfb66f4265af1d4b1998d939f64c7501df9a180f4f339b44af23",
+  "TruncatedField": "1d9007bf112156ca251e9e345566e09feaa1ece76471f704fcf281c7d54afbf4",
+  "ConnectedTest": "f9bd1a0cc04726e03dcddefa84f058b909fe6461c4758837572cea87f5228e2e",
+  "TruncatedLimit": "9486e22247659a90158489a88bf03cefb563feeddad70e898c3162dd46ef562c",
+  "LocalCumulant": "d0c484de3add4f1d922f40a3d9fdc5008e3720609353546dee45068b796ae2e0",
+  "LocalWords": "b737b0931b8f1c4d6820ec4423dad9f6fac931c7d3052164c49a579b6193e0bf",
+  "OrderedSeparation": "26465da72b5c6efccfb61017ca2686efbc0c0b34d01faa97033465c425cef5c0",
+  "OrderedFlatPair": "a16c3bf55f409532aba33e20d06901790f213e0a55caf0216ba38098a869ad42",
+  "OrderedContacts": "661914bbc9d5de21be0952464f04e573244b75463af1da333d3c05a57691e66a",
+  "LocalWordBridge": "17453e5d29e6114230a263b8f911280317142e9bd716a3efee5b61c341441651",
+  "LocalContinuity": "1d622931b35842f1eb72fb34dd79045a3fab9f72605228fcbcb9cdd6ee1bcd7a",
+  "OrderedSchwinger": "3945b59fb42b27f292d85cb780a514345fb238ab3243c4abea075da652b42066",
+  "OrderedTimeMatrix": "8fa1911a497bc5d96bb91ef2076a4086ea3be7e49a3eae508fabd7046e3dc7ea",
+  "LocalTime": "84fc3471e183b0e1b1d090a904e3a5893d5e01d91a2e8b8c57f3ed3aa0b1ec5e",
+  "LocalClusterTime": "3c71797b70baa9b231b557c831dd97f533a47bd2e749c6d4569d4f1081b20647",
+  "OrderedSpatial": "e273ba44e3fa3ecb237e3855633089cb6a2432522491a58a594224acb8c5e26b",
+  "OrderedSpatialTests": "bd1f3a3a5d910c57366070aef39f06ec2b699f88bf3292c76e1d57d1e3ad6425",
+  "LocalSpatialWords": "8df64cd45a82f5e15dd7777e6bb0ac654415ae411e362f5ae70c03e2dc6a53a9",
+  "LocalSpatialCore": "f475c3476a264307965c1b3fdfbdba6877c8a0b9bc1fadec63f76eb01f080fe3",
+  "LocalSpatialContinuity": "92656cbb3f02bcae425086940d335139337b7f502bdfa06366ae0f5eece4ab24",
+  "LocalSpatialAction": "944eaa8376c608cd1af1beebd49899dc3a0c99c78b0a5f197eb06ddf42a134a8",
+  "GeneratorTransport": "2cdf68f96ffeab3abd0c8d53486ac8ba2da445571b46e8f03072b508a966a7ff",
+  "LocalSpatialGraph": "af54dd053bdb06281d04c2eecc1008a88ff70c33c8d1f40013839ad6af1cde1b",
+  "LocalHamiltonian": "37592c0c15ef02e3f147fc6d2c093b656066ab6c226b10baf9f5cffd06b3d605",
+  "HermiteVectorKernel": "29b70dc78e27e9f2c5ae76893a89fdd13c2e4d5a34b6fd4ee8c1f7c0a7f64d5b",
+  "LocalMultilinear": "1ec0ed8b8c758735d7dd37b993fe17c440ed39ca66d415cff1312decf0df8d38",
+  "ComplexLocal": "a5425ef1566a20b5fd034094156c6ac22fd2f90913cb2f64ac5058caad981671",
+  "PositiveWords": "83560abdbf87b1cc34cba5e2a3a3c1c35ee008d1b18b70b957f89340973b15f1",
+  "ComplexWords": "92f5cc01650440ed02c4d1073166b8413150a2cd868fa7dfb32f93d082a47e87",
+  "OrderedComplexTime": "74f813e1cbfde297933caba8d86efef5e5deb6c8f86fcfc128324c91d6e5cdfb",
+  "OrderedComplexSpace": "d07c02393a09a48593afee78b2e809d765d6bc8f0e1e6228b334471e4b6c57a2",
+  "RealTimeSymmetry": "a23f984305e7f288f90cdffa2d918a468c849d44a71c0d8b99c52f9b9d5e9ba5",
+  "RealTimeTranslations": "2628623214ae9a47f8653d6f95000b83c7b3941863ad9fb6d2c421dcba2030e9",
+  "RealTimeVacuum": "4ac6d0ef3d3195cab26bf85adc2f2af362e3606c647d6e065bdf1293f2f4890a",
+  "RealTimeAssembly": "5323a3cd0d8eb30ca729e00556c538f6e2c01dea8a3d15223a122ba9b61df1b0",
+  "OrderedComplexTranslations": "44ae9cd8b138a518f7dee6b768233d7ab41a9d22bce2783ad8e953325a08ec29",
+  "OrderedSplit": "4af59de6d0a177672951501a2c8de5f2b780215b4c55b4d77eb02476c8426459",
+  "CompactSpatialAction": "f749d3eaa76b1bf7d4f0c324ebfa20d8628aca61c0a7713589ebc942858f68ef",
+  "CompactSplit": "8c31a15e6f6a509b9cd90510842e18fab5598a390c7c54b54c92a6f20b45603c",
+  "UnitComparison": "14f727dca82f3ee9122993e2c132b7ba2b852b29d4f465f739d049d9b9b8f1dc",
+  "OSComparison": "ecd58a2f2a374967e939b417324d7051ae131d31cea25582258812cf860ba2f1",
+  "PrintRepairForms": "59aad30e30141d16c70005530b4bc5023f09c5802de859676beb97b94032c30d",
+  "PrintRepairSamples": "fdbdc649ece67597f8ea49e6f858b96afa3fcfc55a7473fc6bb2ac234430fea1",
+  "PrintRepairMomentEdge": "312f308ac580d7a665bbafecf93b411bac53a6449916596ca8018f9ff6dfde7d",
+  "PhysicalSamples": "940cf5000f11963f3af4cc6a298627e96b83cdd373fdaf47ef38179be939bd66",
+  "TorusGridTest": "8a25a13f0317c48d30d1376b4654207b231c86c7aecee25e7fea0ecf11c54a08",
+  "SampledThreshold": "83f051af7afc2be9859285ddbece627c9200f23ce607de581328e8fb3dc8d0ce",
+  "IWilsonEscape": "6a524b690f40ef2786ffc864352dd515f0c38abb0d08721491f1356eddeca6b2",
+  "IWilsonCriterion": "a13999bb999465e527a6cbbc988950eb65611634c7572e7ebbbbf82bf3cc5257",
+  "Failure128": "e393ca6543569ee39f712fb3c4eaec1b7d1c214fc52c46d858682838a461fcc7",
+  "AppendixResults": "309aff48f2d833fda285ac2d7fdc820fd17f22f98b4bfcf773d969d1c1d679a0",
+  "MarginalDecay": "56fb6e8e24b254dc9f6a5059922c22b62163e3649caddf0d064dd009764cd082",
+  "RenormalizationProduct": "ed9a555868fbe248789be9fe81b5eb04616074bef4206e613a4cb3b8d4f4d34c",
+  "UVLeading": "ceac9d5f1eb1b3d0349bbf68923d3f3883b075de56cfac01264d2fc4e195996d",
+  "I34Physical": "4b632dfc6458e22c523bb74f2c88928ffa415e7ac9feb7921b5b042942c3dc8f",
+  "I34Trials": "163edd86e2477939baea95100a1190de4e98e9ab569e2e888c6582a49523fab5",
+  "IWilsonDense": "a81b68dbc638105f05dd9e33bee279ff22d4b67b15f8b5b3739078d9a88a283a",
+  "RetainedTrial": "7b7d8a3c9bbfd777393f1d14a9798eb636698edb5a2736a25928d4ed5622dd2c",
+  "RetainedWilson": "06b66aaf1c845f8f2cb44d9b77016738406d4a094c4c2b4084d06294e39e8fff",
+  "RawGrid": "0b55f6935dd09c79566cb22c238b9c99734fe4fb71b9b7c547d1d5aba4ea90c2",
+  "RowCriterion": "1ad40387ef548f3ecfaac61eaaedaf38da2d057e89df628d8b207a7b201969aa",
+  "RetainedDouble": "8091972e1f2d24e80d5876f1dca643d19aeed3e03596d2010881ab2e1cd5c048",
+  "FiniteTrial": "06cd2389c111fb9ffedd98acd6c72cf2d3d5f47b085f1045f9c52eb520cd4555",
+  "RowTorus": "60d0bc46de903eb31089ab63d5616981fb224c051b2f61b5fa0a8a729ddcbce9",
+  "RowUniform": "11deed7f9b6699de9177bae8f86f62d55a6e1b24e979294d7a31dbead19666f8",
+  "UniformSchedules": "be4fbc9baa866761f0ad32c1c298820b75c157074f6152dbe7ee08f634231719",
+  "AllVolumeRows": "94bef620332ca42fe4a86e24e2cb84ae032454a3dccaf7058fed3ca1f6c6db49",
+  "TwoLevelHeat": "c548349326ce612db3720c4f80831ab403601e49cdf14b1deb1c74d64c39448c",
+  "RepairM14": "77c475ab0effcab4890f6c5b5fae594aee541d25076932041cb83a00650b3bba",
+  "IWilsonTorus": "2270af5d0b9718203bfac932645e3fc2e064d38dd1f11e2d4e701f3ed9ca5b2b",
+  "MainNextScale": "88334a93b29f89115b92c99151124c814f4863d25808e1a1b9c432d2cf692ffb",
+  "TreeGauge": "b8c905cf26898a07aef4690d73dde27a379ce28e4366e6cb811d7f951a9be9fd",
+  "TreeGaugeQuotient": "12b02813db6012223c37bedbad39872e1cb2988c336bd3141dbb0ff0f3298bff",
+  "SpanningTree": "c77a85b412af354b1f1c4a6570e334b4b4b03897ecd9b460343e54bd70dc2bee",
+  "TreeSlab": "6b084ce915949760576359d3d808b5d36f23d62bbf64f531e1ad8566afac2bae",
+  "OrbitSlab": "8b35dfbab5f6e39f46bfdd15bb6cd377e42707311018d63f260e7db10bd0cf20",
+  "TreeRows": "e06e3653888971196868ea5f85377af1fdea2fc61a95bc7040e17ab52723fa33",
+  "IWilsonReference": "1351eacb20cbdda92a635830ca528783ed573353b3106d8cff54e9b1f8b05114",
+  "LocalWilsonRow": "2d81449de6fe5c8f3964edba0446571093b6e1dc3a5845cfad561d5212ad217c",
+  "OneLinkRow": "ae7a02c3c5e443f47119e46478424f7eb8c842119ac5b590c015eac42c04525c",
+  "WilsonCoefficient": "18a246c03436b39e51f8c4addcda76373d9bc0d630f8878cc2da909db6cbed4a",
+  "QuantitativeLink": "b51a0757c06d55df580217de6e7de53f874da976abc9e9dd88e08f1e0f22660b",
+  "TreeOptimum": "9bd06d51c269288a70baf65f9169c810a4ca7b06173d82564d155ac84d5a5e04",
+  "PositiveMove": "c64f6584735df6663ac01e843bf1f7033442b5f247a6143bb7a3ce612304b29a",
+  "OneLinkMove": "e5244221360aa1a72bbb375ac2a5b69333b6594ef87a13b4cb4a2dae1ee97e2b",
+  "StationaryTrace": "f9511c0e2a5fdcbbb4bca6daa03a3cb75bc4c53bc0fdc9efced242d731159c18",
+  "EndpointMoment": "82916f683ae6ea8aec3ff535c0a014fa3ad1d0f02e70ccb79c0c0287fd0e1b5d",
+  "FiniteNext": "b62d3c105f801296670b5a3ec54bb9efaeb3deff73b5d3fbbe06883d0ef5b787",
+  "FiniteNextWilson": "1a384a88f9050197c018e2467dbde41e21d3cf52fcbd26a2328120f394f0dbc7",
+  "Predictor": "26aca6746088aafc057540a36c0c7bb2321583885dfc8a42d18fbe7f20cb3116",
+  "GroundPathSplit": "333f54bf8199e50738cee818aa84abf863c6f4ad4446fcacef5bc8137af25cc2",
+  "JumpForm": "5f73ed33abd8809658a0ac066451900eb2c7c63163c2ea3a9cb3982f829dab56",
+  "PathReflection": "c02e4dc138397a2241f159e44e7ce63786125370a484184e37d97c90c5e43267",
+  "BlockTransfer": "e49886e3a62bbedc4ced2c62ce67d20fb800f62045f71ec3eb2ea247332af0a2",
+  "PathBoundary": "8f71bd851383d6b9a7a286c4623b9a39a33877b9a26b9560406958998d0f879a",
+  "GroundPathForward": "35b79a143492851f283e5b5ec2a2e67821ccf2f1fdb5f11a0d4b1469ca4e1ad2",
+  "GroundPathCore": "a2ff3aec1fd2e2669a20b213b5dbd42e90e13fe120bedd346a19eaa1ab0a8eca",
+  "PathUniqueness": "3414e7df9b0161418845a06e970f1e39a3e13fcad79b40ef4b24c43991b1e86e",
+  "GroundPathFinite": "1c4b0dd63a174e2500c1fce6fa8f1f497f819bfd396c633f17aead3cda0074fb",
+  "StationaryWilson": "1b1f0d0caf938812d52a2c84a3409a89e6e7545fc89eab695c0a8e387e769d7b",
+  "StationaryPair": "853995450432216dfc79dc9aeab0521cc24d0d42cfbf28b9ffe3c7839ff8fc24",
+  "BilateralPredictor": "5052e46cf3e65bf074b7c0dccf2c62ae6e463e38f645daa945f9418c73d2d4af",
+  "AsymmetricPredictor": "ffad6212e0fea169e1aae049b117f166a0d716e0968ac9a808706807ed3e5e72",
+  "WilsonTorusGround": "7b5b148dda3fa3fcddc7adc0a3fb3d4a09630716269c565d70e06ae5b2691f92",
+  "TorusPredictor": "c7e687826d2733e445161454ebbe541933ec1b231c216675c7cfb31ef7693344",
+  "TotalVariance": "d2b2167013867ee8b78c957406bf70098aa13963ea6022c9fec097b6349c6a8b",
+  "EfronStein": "84a0d2b1dae16548e5329a3d666928989431eb3943b0633f8097d878f4408cfe",
+  "SingleLink": "d7e9ace4152f5c853f97b9b64f8840bd487024f6da6bd47a003aaaf46401465d",
+  "WilsonColumnLink": "95d25188d58bc00363a94f03a2cfe2e0eb7d99e608288faaf2ee851ec49e85ac",
+  "WilsonColumnTensor": "e1ef1c4462773cc2bc6a20c5af43b64b08ba0337838d4122ffe1449275ba4a69",
+  "WilsonColumnLaw": "0faa0f1eb9bc43cccc6b6dd1334cad848c010448f5205a2e005a5cb718e06822",
+  "WilsonSparseTorus": "9613ef96e5b62c53da58c25748e4961a4fa624ddf2309e9bd4a1d6a3a007db41",
+  "WilsonColumnDensity": "9e4d1c5d8263455f01e4192f354d92c2dd7efa0a168504a3a073ef7abff83906",
+  "WilsonColumnSlab": "c09f59349725c80d7c23c085fe6c8b6c7abdbb0a44777c115c23850ad353c496",
+  "WilsonColumnPush": "3b8077f0021641d64ca30e8d26989ba82cb139d9e3632e3918fa0bd8b402d822",
+  "WilsonColumnWing": "52a7085771be3565f8ed3cfd2e5040dd2a0a60321e542228f7ebafdad54e55bc",
+  "WilsonColumnChain": "0e385e15cdc38c3aac1cb909e4693d01a0651006af4f56796ae8831e292ead54",
+  "WilsonColumnBridge": "58c573d753878ae22cba0117a9fa6f776d31bd5a03203b83f9bba42363d0de79",
+  "WilsonColumnMarginal": "9950554f725f3f4d7c3b53f915edfcec054bcb9d35b8dc2a1ec6882594810f7e",
+  "WilsonColumnStationary": "e8c12cdc0498515a38ec602d662691d5a7ca9ade01172d80b134bb5aaac87c0b",
+  "CommonColumns": "664ce38f6fb753e3d201005de68e8d9bd16bf92ae84453d7a2058a1904549fb6",
+  "ContinuousMode": "193bff271a59f745c79e4e6c85c42efafd2cd17b3ffa15e77eb155bf0ede0301",
+  "Coercivity": "0cc64c5820d2dc970a951b1daa503bc46f5dfbb8bbddfa5f5aff967c0e16d3d5",
+  "JumpLocalization": "ee162d3b79104bc343eba80890c90e8151c43ec43281080e05e1a0d6a6046348",
+  "CheegerCuts": "b3a93f51b3b84ee919f33ce0988f3fdeeb2adf7797b4e79e6c41e6347ddceb8b",
+  "CheegerUpper": "5a6c4074d24cf7b8a5310a81da236ce9e76749475530c6d8909c3abe39950b57",
+  "CheegerExtended": "cfc4e8789bba4ea6a814bd64cc4439bec11fb4e06b6f47630f47d2136d7a8e8c",
+  "LayerCoarea": "29460544dc88613a8c454afb5491ee72b007f792f4d14227005ec8f08fb7b7a0",
+  "CheegerMedian": "b1f79f46741a297f31179f709643e61a9950e134aa1526691678bf494274ab4d",
+  "CheegerPositive": "f1937037ec88ad9b777770043549e99cf84be929f5a8cab80d6411e6c7fc890e",
+  "CheegerLower": "66a23e6377a630ba700d64081589f64503c3b5991a71efed27421b6b02678001",
+  "LocalIMS": "ea15391c076e5748a0df6f40f97be78f6a066a03bec6c0e92b13b246d231db19",
+  "MarkovIMS": "bd60365a15b91bff0afc79b5a79c6f58e6f11cc1cd6a21ba7edb0849cd1136af",
+  "ComplexIMS": "aa3ce0e80973be546b9255444085b21dfddf24a7fef6dab1e04c6686f72b8a55",
+  "ComplexCheeger": "1693ed8552d47c39cf1a789a42989aab0c430395b6805660eaca067125618430",
+  "VarianceGluing": "d387dc06d80d50f37a8fd4171d790db068953c1dece82019f3a918d6eb7795ea",
+  "ReversibleOperator": "efd93901cce7507abd3d2f49e61bc0d7e322667fc4a4b4a916bbde493478e9a2",
+  "ModePrediction": "891fa59061343490ada44217e693e9495b199fc839eabf5d41b69dfcfb6ad9c4",
+  "EdgeSignal": "e77392ac31fa275add6881806441932e475e0d6ac3f976bc65976bb7f0f82b5f",
+  "WilsonColumnSplit": "16498dcd9ca55bc6cf9822f3e6a58c868ab63b0c7c591421a6162876402b5aca",
+  "WilsonColumnAverage": "92dff126e9aa2ad840768dbd27c80e6bd55190d0e81f0f578eaf48d4d3db5d0f",
+  "WilsonColumnTower": "1328c3aa430e4951d46c05f56d695904ed2a2a21f5939fbc420792fb9f28f1dd",
+  "EdgeSpread": "0b4a0197e3bcb30562b8b284d807756a00cf1f946b7dca72dbe92c55a4344f7d",
+  "MoveForm": "898865c5e0973ac0218c420abc4cd2ddb3910c060d2ae80ecbac9b3538991f62",
+  "RowDomination": "0f2b7b2809480f40728c211a10a41a1abbc228a611af345ccd3d624d075f6d3f",
+  "OverlapPrediction": "45995cd6968b2c7ca1b371ecb479c32eda8752966b4a74530c9450ac764c1411",
+  "MoveSignal": "77af5279ee7f87fc0c2f5df37cea02fe3681e22448582d4dad7e7ca6db1531df",
+  "ColumnRows": "257689c74549e8c31c971ec9619256a98a80e777b7bd23588992f834ad419c4e",
+  "IntegratedRows": "871772be783786f9cf515064c0ab6a338d91717db6f178ddf5fc96bcccc59109",
+  "NonconstantMode": "22169197eabb348ebb50603a29da61452a69bb9e5f728cf253508d8975bf02f4",
+  "MoveRows": "2e7f5382d0296418c177896689a9e3fac5e93c90864760bb2df9a0be583384cf",
+  "OneLinkRows": "67d533b7a2b6c0e0e50099811ef75ddbedf8a18a2f40119258bc5bb064aacf34",
+  "FluxEnergy": "be10a98f354a788eae018f5e1094ee160a4e5bee77418dfb3437bcf6a302bd5a",
+  "LinkFlux": "c909c2a7793a6482a1c554428296e1f4acc80b559fff847631b65d8974d4701a",
+  "FluxDual": "5eb3e351a4a16ad98fbf62718d51175cabc6b2e5c7594ff00c54517261dda30b",
+  "FluxGround": "d23bf780f17e45c54a5ee65c4f23542c7adf70567a0a82fd232e6d15606fcf7c",
+  "FluxTorus": "9083de766e078e55b8aed025fd24662d3dc4fb7455da4a9caf6f73a7786436a9",
+  "PressureYMTest": "6e1fba1826e17d0937554d88a4346636d9ede59b1e3fb0eb9160710a35afba46",
+  "AnimalCount": "d2f7ec7a87de43fed505f066893c29dfe5bf62610c18983e2e36e7d03dbee02b",
+  "PolymerActivity": "8d3bde20459b566b7228cb8a7e570cd232f26619f3c2d2322f06c87d946b3880",
+  "PlaquetteKP": "326526f22cd4fd2cfac3e37fe904228a5136163157df608ed02e1b7b9d261353",
+  "PolymerFamilies": "fd693cd59f14d58924d6a22731d19483624fd9ecdcbcdd20cd1a3b9bae8e58df",
+  "LocalAnimal": "05312a1cc0b58ee9f447e5e2a1f2810097628991eb5ae2b42a695c6d9590e358",
+  "WilsonSiteSplit": "603a8d6216e3b85d02f14ccdd35a55d16fdb131a96fefbb419f6341fbe96dd7f",
+  "WilsonSiteRP": "ade63114869b79ce7f96158df6eb76723a1326654c9843f6050f1f5579442892",
+  "PolymerGas": "db9d3ed670501866b044888813731d264af4d438c57f72ab818db2d93e09a98e",
+  "PolymerSeries": "f455552166269d931cba1629a17ae03d454f64d1d9d868c17798e305cfab3008",
+  "StrongCoupling": "7b8659286912ec48f2bf883d993556ff23fcc635467edbd14fe8de9ab93253e5",
+  "ThetaAgreement": "8389f5967eb086697057fd6695c85d9fa53479815ec8cca1b7241d052304395e",
+  "ExactPolymer": "5cc9419483fa4c9b3b79b22fdaa9355af9c947cffa4cf1a8632062ae05cd02fb",
+  "LocalAnimalProduct": "d2f604ce98b305490ac7ce821975426816e269cce1b5ba09ff751b68985396d2",
+  "LocalAnimalGas": "b74ec1d1c079ee20cebca08a23454be297ab25306a559125e82c5f1d18284664",
+  "MayerOrders": "a154f167705af81bd07f6cc2cdd97ec6f9db9771764b99defa5c435f98011d9f",
+  "MayerBond": "8e8a98a99a7f38e59ab8e4e91a470310fa40f44d40506719b6dec95f15f4b005",
+  "MayerTuple": "2ec605b241d34cba6343ad7fa4a10570b5f16cfc3a09b339ab3ec990e646c8d0",
+  "MayerUrsell": "3ce7dc273d3c49cf2d2cff46a4bc7e1bcb9b911316b7c1152e24cd03a7e51753",
+  "MayerConnectedTerm": "bad468b97474ca7688dbbe14f02c4afaf47aac86d29dd002b0fd3f9b8149aeac",
+  "KPRoot": "1b2781f4fe699c08169b53f9f1aece5ac5e3a64be827ba13e033dc5aff882688",
+  "KPAvoid": "94e01c649cd8c822d6fab0cc6d6defb948af43ff2864f7343cf23db9f38e107a",
+  "MayerCut": "0056062ffc055d02bdc538bb54c56c3fbaf06195d167c9bfe6a9e2bcc3a473ea",
+  "MayerFactor": "3b2039d82f009c8d9fce3da4a411096ea454d9fc3ec614d94c54da6cd448ed04",
+  "MayerReindex": "ac4ca172a483c472eac49af0884666095d6a2b8a728cfca417e0178c1cb36595",
+  "MayerLabels": "cf809d8080f47c577e0758144598281be9df4d2175d1e220491f0a95f56bb0c3",
+  "MayerSubsets": "192bdc1b470bd43c819dc67565a213603222c67453d6cda0d72b77470896c03c",
+  "MayerRecurrence": "14946c55dfdb5db7f48d2726fe2f0f8113f8f44b6f3374ede3f99ccc17f47799",
+  "KPMarked": "b38aab0fe40492ce7a14677213042b79c0083f6af56c81b4dce2ec59c51ee6b9",
+  "KPConvolution": "77ea0e18eaaea9102254b4c9fc54c70d9582233478446acdd73ad0fca0bc9b3f",
+  "TreeGraphInterval": "04aeec6ab90b57ffb78711557697eba79caf7d9e64ba118fc3dca26e8d86f61d",
+  "TreeGraphBound": "f6a87903105be5371490fd9ec660ba868f446f3b4a26fdd0d4554c2e7b9f755f",
+  "TreeGraphBond": "5c9986b570d66520eba922a07c5c36dfa56035646f8bdb433e0bb5352bbe74d8",
+  "TreeGraphSigns": "dd668851ddd72d6722fe23cdba62b591effde317bc38968325a475ddf234c30b",
+  "Penrose": "f56b3df2cb8e0bec8da94d875b7747d69150c12ef3d9c3b5ebbe5b8b01239ccf",
+  "TreeGraph": "877a5e2b812ac630612fe6b54baa3607defdae6e053512b24d6ce2b37b2a8882",
+  "KPUnion": "49171277e0bfa0cf4b1734c068e53a36b3a204c10efe6844975de75ef3431504",
+  "KPSign": "0f62a90f55059d83d5a1b8da17d5332a25f9a2911d374f8a34833465dcc59037",
+  "MayerFormal": "e1f9b3b599b5cf3e3fbbe974052f3bddd0d70d19baceed0559c3a659866555b6",
+  "KPSeries": "453d7f4b541975ef9e562c1911418642e7b3ebf858daff358330ea56f95c546c",
+  "KPMajorant": "841aff7afcdd24ba0880d7fc62d6a34e5350e76f68260dfeef39c69c886618b3",
+  "KPFinite": "15585afc769747a259051d4d353816e5685d0c09c4f3a1e9af2a1408cc0751e0",
+  "KPLimit": "97aef2bc24f0d6d50f6156653512a9e5b852937311d8e3ff18807712a92bc7c1",
+  "KPCondition": "f03f8aa16d90e293f3ce07994735011044c54b484f7b8e1d114acc96a4eb0a64",
+  "MayerActivities": "b7cc9894b9d4c7882f15df7d9c093672b97a16b18f2354acde86ab6f81e358ab",
+  "MayerRadial": "725d93691effeb3ad7d93a1b3c358327b152ab79b428be2b44fcd4f7f99278ef",
+  "MayerIdentity": "422de5e02d0a4f1ea1eb5a85005894767180dbd7dce9361e564fd433ca7d2012",
+  "KPTotal": "7e6aa7c0d8c07e3c158badae52b5fa9d3b3ede81031caf4ac6500a2db7b95d8c",
+  "KPTail": "ed97f9a345a5e08a5a8109680a5cd87a025f3329024fea03756673ecacb7d189",
+  "KoteckyPreiss": "2dd8ef778589fbe43c2cdd5bb68930c13b971ad1053797e719cacd4460d9b4fe",
+  "PlaquetteTail": "b551cea002a0f0c13f1ae1e0660ca822f522e4d6f3d33da65ab6f05738e4f376",
+  "WilsonPolymer": "2d67909176f000e9ffb485a9ff5de2916bc205f698c2115df090aff21544e298",
+  "PlaquettePartition": "7283031f1abfc93fe9d04251f3d5b667dd3fd01e7a9a72fb1306f00eb85a333e",
+  "ConditionalProduct": "feee189be8d32c077448019a39a24b7b3ad9b01794e4cb27e338ce9705f8da44",
+  "ConditionalSupport": "30f74b4c987da70c6fbaca6af25fbc0f7f8a140798c64a4aa501ac2238dd94e4",
+  "DensitySymmetry": "5d7d0c1e6d57a53e748861b35e35e1cd70273479a17298be80c6541102a2ff2a",
+  "EffectiveAction": "af376f21d08ba57a306e3b110a1ec7c3560b746810d69734737726f631fb9935",
+  "CompactDensity": "e54ec0754775d1587384418045dccbf060ccb8c6e2fdd76347cd7a1c9bde992f",
+  "FiberDensity": "4276fe51815b409df00841520f6f713cf6c536284783b8e14b58db9c0d39396c",
+  "HaarPath": "8648423723d16519e8e966ebf8c79406b8f008a390e490b95388caca80ecd0e0",
+  "PathAction": "8553fda3254b7f07509cfa6dac2e1ffa2a6afb9ca761e2f9d3c906df492d43ba",
+  "PathGas": "49192f2d62940c726d42925377e858511ebeaee90ade2fc79fda3edafcb3102c",
+  "FiberCovariance": "be67fc450e4ff64244ef20fb7b086c437cac602cda22f6202f946724704a11e5",
+  "PathGasGauge": "298a4fdb83ff3847966e404866fc081d9637b6893ef6cea12e9771c6432470ad",
+  "HaarSymmetry": "c864f955be8e7185c0a18f750c2509fe6b417f5a4cdcf5a442135f19f2605348",
+  "PathGasReflection": "9ce5b2049e48c0b4e28a0634684e6ecb2ebbaa6aca2e2b97cc89a39ec2831e5e",
+  "WilsonSchur": "f148629130955bf15c49b52cccb0795fc6875bb050d54e30a9eb3fe3c9fef9f7",
+  "CompactPositive": "a47f9bf3fc82558ba4ecba7592cdb71e2aa9ea84e663a400cf147a73f246f822",
+  "CharacterSum": "e2e5e48302c7b02da21e24800e194011d3197a7e4002672d603848e90250b40c",
+  "WilsonAverage": "6b917b992d2a8b51cdd4282fabff16bf8b4a90e6807390d5cb8f986f2c7ba803",
+  "CharacterOrthogonality": "984c15072695ea90ff83b54b080507d0024499b9496c638aa9ad1f59540895bd",
+  "LinkMultiplier": "14dab60e822fd1c4b914f9ff008b264ce7b56839031f48d94808fdf348731840",
+  "WilsonOrthogonal": "70fc32ab6ae563a13633651e3752c8a24e6d851d882adc1620273abbb053ed0d",
+  "UnitaryTensor": "8105da70c7cad762a216ac4a0de1013c06fa47c925d8ed302a29ba36c59f0bbb",
+  "WilsonStar": "75f044bdad98eded82abf60bca0d0e1f93f79a9269fc232c7a41b2ac4d4a31f3",
+  "HaarTensor": "52600336e50b3f34ce8f0bed367ae2cc4f74eecc3e3bf55d31055662547a3db8",
+  "HaarTensorFlux": "4cd03ce11ad6871dd4f1b501e26ed3d5f291cbe2b0ca24407dd46e6d26eea5a2",
+  "FluxChain": "55bd54dcab336b21d2f0784cb7472ed6ec2832496accd94108279f49df981a96",
+  "CenterSelection": "a56c30cb86fe90ff942e15e6685d957675fce1e64c8da936d4622dbfbc912572",
+  "SpecialCenter": "e88bcdd511bc5c6255a0a2f13def42ae9d9cb76589281077df53f2c296954175",
+  "SpinTrace130": "28345b37f0f03b0d9d0280d5b16cdfb304468b873f086e15ea179f874bb9d1aa",
+  "PressureYMLaw": "22a30e8076e4beee53b9a8a8b8f37497093ddcb38be6b1df0845602837a29ca3",
+  "PressureYMTrial": "6d2dd0735c090853c445d556c2f968a3bdd93cdfdec5827739e39fa85484fe97",
+  "FinitePWNorm": "ae5d10f48c8d0672918017a8d925d610e24d32a54aa87c3bd472c7d719176582",
+  "FourierTensor": "3dfa32eee87398c6c2829283f889933587806ad10ee7a70924049c4dab66865b",
+  "PWEntryProduct": "0d71054d096aa9b0da862c2adbf58593ee7ac64fad3a490c9be8c159c95ef513",
+  "FinitePWMul": "ff34f09d6c7c8e8ff4daa1127bd8a04529325eda97d9def9d42cced415d5aa60",
+  "PWExponential": "b6145ec41779d1ae91bcb53b3c79e707af325122d0a5a0c7365432bbed4e66f2",
+  "UnitaryReduction": "e9771a78c00ff5e1d55ab9a2ccbee8f4b01156319d57ad93df27f232d207b75f",
+  "WilsonSpan": "bde31b33fb0ac481e0e380fd3a72b6e0cf2d2d7d4d8e68f27149ea4e06aedb25",
+  "TranslateRegular": "b418689959f81ff99ce0382d43250f530555688b05e703d403f743e1d78ff6e4",
+  "ConvolutionSeparator": "42392d28bda6c7d5823bbf2d21b7bb976f717f55decc9a88cb63ad1251ea2972",
+  "SeparatingRepresentation": "dfdd498d662fadf8572de0741ebb9adcc3717d8b75bcd466532a6d4eda3a590f",
+  "PeterWeyl": "edbe91273b02d39200bcb073e56de1aa8f58405f548006ab8e39fe44b9de4d1f",
+  "FinitePWDense": "56ef7ad54c61eafcfcb462a72aca9f404f674579b458ef7eb356b37dc9e706fb",
+  "PWTranslate": "d693d9cdd782a062252db5bb86325c2daff1a96012a8cb8f4ad954c14faa67b7",
+  "GaugeAverage": "0faa6cfa08a7bd11355dd184f094cf4ebab0a1109c5e14f7732f0bc8a1da7615",
+  "GaugeAverageL2": "4052f7f0db91b44dc92f41056cfc6ec0ef6e817d306f27ae0afed8efd3e40f76",
+  "TraceUnitary": "95556a9fa8fb0c01e75e2599c817aaab17e832064888c98aa639f5cc41d9f315",
+  "TraceDuality": "f04a4b928babb33679b278ce43521906dde77a2cc2d288e7e94d53e7dcff8a8c",
+  "FourierPlancherel": "018c06da361ba30b7b580c9ca96a9d57b9f66659c3a91abaf188152676b6ef4b",
+  "FourierBanach": "0032af711c3b42378036fc55adb645529f686473bcca3bae15621ffe22d039d2",
+  "FourierTranslation": "d5795817f34baaecb339fbd6f6897d03553f959e95cd3ace4ced87eb70aaa756",
+  "GaugeAverageFourier": "acb7953db98c8838158457306d9c5ab15e2e30f8bf1d56e6b6d04c1cca6523ea",
+  "FinitePWGauge": "80c26a464c1843fbfddb6af9db9d93f96828bf7b8c43a76c9de49efd57b740a7",
+  "WilsonProjectedKernel": "caabbc1547954bf189f83e45271bcc941405678416f121ebbe953ce4c61d30f7",
+  "PressureYMTrialTorus": "88700d9878c0083b253e0628e012637dc07b17ca3135333104b95eb487f54c91",
+  "WindingAction": "7ceadae4ef1f7ffeb6af55481e01cd1d22d3eaaf50b6e8cecc0bd4f9b4a218fd",
+  "WindingVolume": "dd0d23db6c0c52041842bfedbae02823e98983f86cb81c14194da8e11b674e21",
+  "WindingSU": "6afff1704b6a5847ff4c07d9b8aaa40141299b594de9ec79efe5779b29bd0309",
+  "WindingTrace": "9ca890bdd8c3a06bf29419516d5a5a676fcbe345552a7c3b79657105fa6a220b",
+  "WindingPick": "592b68e8f87cfed1c4cf9edac3144eb8abb0bccae42cfec6658d6bcfbbe17cd9",
+  "WindingEdge": "7679be34088143860be28d6fb6d864147a602d8a1dadf810963af0d4c0ec6278",
+  "WindingBudget": "6594b71ccb557f8b7a2559d61dcc223250a2d533e26944cd84ef2d4b37570f73",
+  "WindingFast": "0d61b374f79698b39dff1ee0bfd91532ff403b21f4e3440b75a2d963da9610da",
+  "WilsonPressureSecant": "acf079aca3ba077588cfff23574bac31f4e2b47d4a9931bd0c9045c462e439a8",
+  "WilsonPressureHaar": "338ad9f807c10b0bcb31be4b125666ff1440388f0da0439f2457770d29185d4d",
+  "WilsonPressureSeries": "67243d22b050b1233190aa79f527620ea65326d55a150ad4a20c3d5edef87295",
+  "WindingDoubling": "6b05763374740450b4541988eff2f2df47eb300001f50aaa98c11a7078aa6e47",
+  "WilsonPressureBound": "00138ceba9004e34840fa715cc0b61e40a5425fbb954844949281ae302745b82",
+  "CenterFourier": "941609bb4e3a1f860c80f614934179d5d217188d6e4e1dd2deba0f08295448b9",
+  "PathDependency": "ba3ae5a3fdec7b1d87568ea6d73d8c70016cc575aa8e50396275b363d8b29321",
+  "PathSupport": "32bf0d163ed32007d24ee6e0c1235f4cec1bdcb8cdb0a7a89598057ca11478fc",
+  "HistoryGraph": "28ca9c56ffe789f2e9ed693ae27b806f346daf12ae71a4687bde4361f96960b4",
+  "HistorySum": "34436f045132dee6e95e5ded224f83087311b7c8104064dc69fd645118a37f47",
+  "KPNormal": "252157604758514c01342946fb2f3743db30c11839410fa963eca889bcb6b4a5",
+  "KPSensitive": "8ecb61af8de34cc4051e23944bf6dc39309e9a184cd2a5f8852638bdf9621f12",
+  "KPShadow": "aff233f3760816a5b6ead53a4e7e286b345411f2dedf50c975a92d83f396a66a",
+  "ShadowPotential": "bc079faee334e618c33ce2c1a6f2081d90c29816f1b2284d34219061baae48c9",
+  "CoordinateExtraction": "f39928ba2ea24ca65b143a41099711e43b72c5b5478597fa81bbe9a62411f0db",
+  "RGProjection": "03b007c2a55443e818c5b06c1d042b82a30adc5402e15c6fe129504dc73e7a7c",
+  "RGGauge": "141019561ea63f7f19d30b10baa6f15800eab08e4ed5ae49694a9165636ec5a4",
+  "RGWeight": "47929346d7d3c36c68c008fc17680cdb9258b7b72675ebebbedba176df7b9f0c",
+  "RGActivity": "51ab579f85996c344902555fb66c7fddd1d73b072bf2338461bf8e71d95c665e",
+  "RGInteraction": "f71004b5a0409eda931a36a6e985db8540c279647fee4ad42f9f01ef55221948",
+  "ShadowConnected": "90d8e432cee3f4ba891414cf7eb99ce82d738ba4c9a33d92e7b5c9a3047d3289",
+  "ShadowSymmetry": "c9eae38b1c4e688acf156aa64eaccbe5b6dd9860d85160a49331c2aad57e20bb",
+  "ShadowAction": "604fd95132fe3b3227f0f6173db16be512ca9093925d3cb675748a3abd38ed82",
+  "ShadowDomain": "655a3461bfcc39c587d1df9a229372783a704107a98f241bb38be335cd1dad21",
+  "PathGasDomain": "b3864712d5d8f93a4eaee1fe2a428b34edfb5356058b272bdfee04312940a1f2",
+  "WilsonPathDomain": "ac75acc352137b765f8a4906cc8905b12e37085399b8e51acee01bc361fe42dd",
+  "SquareLoop": "61635562221b7e0ec1c5494c884007c8fc2865263e710009ac36f9eddb03f669",
+  "NormalDerivative": "60461b9ddc1b415d61670f9af9d57e32e596af2f7e912919f497be35b5e768be",
+  "MixedLinear": "3e5d04547b5499d5e9c299f83c17b4911529f1c646ffd978d36443fdd233de64",
+  "InsertionCumulant": "84484d5f91597ad05c7c92c2a993aaed40d94e1daf355df567e0d13e40173d2e",
+  "CharacterExpansion": "bdb1b24581fdbc9458bc4cfc10dbd40c84d5da8f6cd517ec89af9e60f872a0c6",
+  "WilsonExpansion": "5608b7c78a2731dede9c9d621458687c479d5f214cb2e590f3c87658e2dcd2ca",
+  "CharacterCriterion": "bda1a2be252c9cdaa98f7bb2d856b728d388f2bf11785fb26a1b76d57d84ffa4",
+  "WilsonStrict": "8ab6fafa1bbfc9075d4eae71646df512c1181b0d778d159a34c08c15b9e80062",
+  "LocalAnimalWilson": "404ead1c6b447c5a3c05ddece766531a05272e1d35696e1254efd8572f675a75",
+  "LocalAnimalPlaquette": "4acf7521ff5313c1fc3d13cba94766e988650b309e97a8b5d3d753d9b06162de",
+  "WilsonTail": "541e8d0d9cef67ae48cede505eb48175aaeada07c163b963b9efb5c732c8b5fb",
+  "MarkedWilson": "0cc00347ddf87e2a149d1ebf8edda030bc18ae9ea8cfb3a21da34253b59afc63",
+  "PlaquetteCollar": "9b3b091a0bc39f349e2e32aa4b8fa1febd0afd85045b0fd7c3dbcc9584741b01",
+  "AttachedFamilies": "782c610fe9a671ac5b8d8189e04534a916f292d7ed45a69e283688723e3595ee",
+  "MarkedSeparation": "b781942e522604b4ff96f49cd08c43daff0aca600bd098e07524980f0041939a",
+  "WilsonCumulant": "dac029ee21d26e9eeeb81cd924f31d283ada1f192b159565bf3920e1c68538fe",
+  "IncidenceMobius": "bd16765b6f11bb8a78d62d914f8d507f85302c46c849536e69cd52d1f94fea35",
+  "IncidenceExpansion": "6188dc366649a4fde4aa5c8d11d381bc746c578cd3a01a985c1184eeb8192e2a",
+  "ExternalRoot": "a51e095e06a21bc697a22babfb464d6d12861e8498d6f7225938c40d3955ae7e",
+  "IncidenceSum": "e496f5427e15282e3844c28948b4475cc22fe4ec8c80b5e51a59742993b195a5",
+  "IncidenceLabelled": "ab48efa3ebd5ffb8d1e9cddb40798d6393ffbeae6e564f7db5060a59963cf06d",
+  "IncidenceLog": "c0b1a139da0124577cdc108b227464df9cbe65dd10ff1af719a6ed55fcece31a",
+  "AbsoluteExponential": "9c00fb5d6d0a61d7e022d2a4b7670db470841c315a96bd339b7db70db095f217",
+  "InsertionTerms": "40cff4be653a00dda5e3a6b6c526ddd2d24099973eaa545907113dc4e9e50264",
+  "NormalizedInsertion": "b3b66805b474f797d97bb8262bdd3297eda141058a296a2299de132aa3dbaa80",
+  "IncidenceLabels": "9acd46933f5e43f91d034f605fde1462d4f778fb729f34f8e08e165573f0e28b",
+  "GradedMarked": "e49b30d18698156696d3a4a9210ca064324469db84d9a1ad3bdf4d76d300a36b",
+  "AbsoluteCumulant": "7016c0f6487aef9eed2cf479eb982745cba818cea69642da90d8f54492d0baab",
+  "AssignedMass": "f97641daca2c9bc09e346650a27f5ac46e51a39b57833a5a01d1b3952f9da38f",
+  "TwoSourceSeries": "d19e20518fd4fe34071c725887b5d7ab6c3a4a98f2c509a17f7fa9148a1761d3",
+  "GradedPair": "d49bed49e972ee5daf6fe7f1de68cec163df46b4c2fa772cb3595a18ff8e4aa8",
+  "IncidencePairing": "b01ee61226e59c2ffb22c49cd5cb4238cafb0d23037f30dc82bec24ca28bb903",
+  "PairedEstimate": "07d9ee3552ae49fe2c115e730b0e9f749a118fbf91bd19ffc501737693a17d71",
+  "RatioBridge": "740a771426a9bc48e8ac2dffe2ce2c4c2df345a420be332a74b6f9fc1d4fcac5",
+  "IncidenceScale": "62345373885c38418795f26f2086a3327d19ae4539fdf9f227ce0eb5392455a0",
+  "RatioScale": "1f2a310dae1d67aad7410e2108e1ae8089269d40be5f45789615b1006f937693",
+  "BridgeEstimate": "b7475965171714ae949e09db02704a5ec80ff138536a1eb0f896bf10215fb338",
+  "IncidenceEnvelope": "e1793a6a3e88847b66ea061523876deaf3a1b06cf77eb7db0c05cc1ae1ec712c",
+  "UnpairedBound": "018cf7b69bf032b0409655e3d5361ccf87cb9d72df167e0ccf9176dbd02a8df7",
+  "PairedContribution": "5d2a61d39565edc891f8aede0e553ce1f873e07989b202207beeb216faf7d30c",
+  "ExternalTail": "b48f69f723a2b57dfbeac9fdb10acef175c79461cb5fe18a7d5bcb806d1389f1",
+  "GradedUntilting": "f58b257ab123c9202eae25c7ac01e6ec9f59c36a4605690a854dcf25588d7453",
+  "LoopWords": "640551403c2768b746332018e34e735c4492900f5bdba28f6c47791218878d70",
+  "LoopTail": "e4ad456d4886949372786ef5bfd37f21a4b11326b3bef3de014dee397d8cb297",
+  "LoopLaw": "a9eb96ca5dbf43c9f61faac9de5f78ea0410453de929a362e414a70147e97c26",
+  "SULoop": "9d73cc8007ebf41e2fad0e92de9e44dae6f45c7383cef385f7c1b15e4bfd3847",
+  "WindingUniform": "3dc74e49fb0c481bf48e5adc47a9865e2fa57e02fc6b30016e5ab33d5bdb1625",
+  "WindingPacking": "da6a4ba6334a84491c9391420c49bd464b77e48e3d7548d4d28a47bd21e838fa",
+  "WilsonPressureLower": "601402eebe45abbed148d01b2ef9fa165b94977d9d18ea65033e99c92ca376b2",
+  "Tuning95Vacuum": "8503834301784e916f2d41d8048ac019176bfc7b58aeb1b1e2ccbba8a3dcafa8",
+  "Tuning95Stationary": "cb0ad0a03c9cb13a4481502b9f10d14542bc8fefc869b81f17832bca8ceeae3d",
+  "Tuning95Action": "7b85c08c400d0c3ffcfbbab12c19d36152a1aa30204101d1aa1c4d934dbd919e",
+  "BareSlab": "7f556f354912657ba4ca8673080751adb1f78bfef0f3a5ebd2df864a6a93a20d",
+  "WilsonPressureStrict": "29bcfdcb71c153d2a1699a715ce9e34bd06331d0ae5f0ef35579e360af9a560d",
+  "Tuning95Inverse": "2987e33e809a6b0b321e779fd4c1706d3e83c1a94769c629f728dcda5cbc076b",
+  "SpinInverse130": "9d5317778128062363d7a41c90b8a40831c1d449b7ab8ebf1c2a96df12bc4084",
+  "DobrushinVariation": "30933c5c5ce98f5b89faaedcd6585e2b69d81f995a267534743b6b506281ee64",
+  "DobrushinSweep": "393651bbdbcdda500d266b29b09788ce01cbff5607ff1ca6a61c52c916023c49",
+  "DobrushinBorel": "f9d029038704222c639bc0a0572c9b1c6311d70fc44dedb09d99d37a99ec8457",
+  "DobrushinDensity": "ef4fbc555ec0f4bffdf41cac2dd53d4e3f33c74913d855c2a9425c4f4da4b592",
+  "DobrushinUpdate": "c6eff7db2300f86740b0d56257af86ca8199a7e89a26c3e2216cf29f8f134f24",
+  "DobrushinCompare": "7bdcf7a2352f1ed5b04e8bc9c3a87acf5ceea0e458d6b60349459786b3afcfda",
+  "GibbsIncident": "49f917dca0df39f3f4833966b0da9cfd6186ee77aace1fb837661c067540cb50",
+  "GibbsRatio": "14ec33877fd4f710ac638a3f6f5a65508d643e63250a5cba300c3a96f8d2230b",
+  "GibbsNumeric": "4053b1318087146a69717ee36fe6a347d7889afc30323faa2bc56199fce4e885",
+  "GibbsUniqueness": "42110a2f75e669ad30347c591893b27689eb8f0845f429585f12532a980c743f",
+  "GibbsState": "a25c6d1beedbea2571a75b293b7a8cdf341ad1fe40697e4e5518a04ed1e6b21f",
+  "BridgeGeometry": "6eced3c0f9cf173e5a7b2bf200474942327de11590f1ef438b4b7c2b8ed0ed65",
+  "ExternalGeometry": "e78cff1e52b8bb4a338d058a8191f394c6c02b9da6f76bc3ab77769c6e840a88",
+  "GradedFactor": "4bfdfd6f55ce01ad3847dbc71629554b9944208d2459673bfd8911d455abfbd7",
+  "CollarGeometry": "45b56e6c797fa215b88d8e83d844a3fa506636bfbe2a62d29f7621aecfd78df2",
+  "WilsonDecay": "4c0f2e43ab806ef07a9c0dcfcfe385521169cab5c3d171508fa98dc87f89e08f",
+  "CollarOverlap": "c09d78cb114f4d8898c74f8c75f03b0a08e879927f8619697516e03b0a7b8eb1",
+  "WilsonClustering": "92d2e12296313a3f852e6fe8e3daf5785a8a8802ad4c5ee182dcb8e83c63c4bd",
+  "VolumeState": "c6ce91cafbd14414b3766a1f5b835f150f82114eb64588582546ba0837398e01",
+  "PeriodSite": "96f178a8f766f476301383e4bf1a6fda3e43f23137175a61e8718c9aac0b8dec",
+  "TorusField": "8407f9a057697eaaf7ba962862affab61c8be400ca0db8af61e73939a7292b54",
+  "PathTwist130": "1c89a84ab7497fe94db69b9dabd83b007878a0969e235c91a23a180f4be49fbf",
+  "TorusCost130": "dca901b7220a1085a601d2d5390c021f74d603939ea4f6ba02943b689b1feb52",
+  "PeriodStraight": "121eb54f27d0f0af2c374925fa01fca70c8d22b630b4bbde11d9b16936624ba6",
+  "Straight130": "1ea4558a1b7d39a9fb239fe5c772733188cf5175aa87cee05e1a4828dee830b3",
+  "FlipMean130": "346bfbc7783f7efbdb691e26fdcf5d09eb34ac5168f325233422e399ae551d53",
+  "ThinLoop130": "fe872c077b9a662d0be3d990d7caad23736fa952dd641b625e99b5574a43f221",
+  "RawBlock130": "0b64329efa7c5a34531ea6dd0c3c3e735ad5f8d40ebe82642acbefe13811a26d",
+  "Wilson100Local": "ee90afca6f4c3a0d92bbae911de71b89f470170f952d6cf33d5d6a12f36beea1",
+  "Wilson100Fit": "7a60ec11271da43244e054c9d58c7b1b5e57ceebd1fda3ed4d4fdd018c67789f",
+  "Wilson100Slab": "59e395f307641355b71a1e564a4ae93e893d96ae25c24538b7656899e2c6a577",
+  "Wilson100Counterterms": "63b7bc2444054748c45ac87271013f77f51a73f6aac13231bf213b19b6bfa6ca",
+  "Wilson100Response": "496b05a0d74e68d8ab5c08155eef7393992d4412afdae4adf51f2dbb2002bfa3",
+  "Wilson100Torus": "63d10bbd3e6e3ddf61583b8fdc00cb0d35e02d3e69f3d27a1c56b27e2926d5b5",
+  "Wilson100Step": "99d2dc720fc989541a9e6924a7a0a5135833822cd6637045bfeca8d25623c445",
+  "Wilson100Plaquettes": "8236733441e6ce0d6f252c01381b0fed3219dfd71783aeb7d5bf59c32c541754",
+  "Wilson100Matched": "62d5ca1600e8141a72d358bdd58effb57a9dbdefa3e8ddd4fab5238c7271a816",
+  "BareResidual": "d48fdb800422b6b9fc14215d02e5c8e130d85325b56cbad076617b68c57b8649",
+  "BareOperator": "49d9d754a85ed2784098e7bfab370714066adbbac93b014428261c07df51549b",
+  "Wilson100Stationary": "457dbf3065254d00bce6c2c0cdf218ef1d972064d7923cd79e6922ccf6e0f022",
+  "Variational135": "b654a3332e9d4fe1515d8de1987a9aa59d1db9fdfd0d01d3db8be9a7d82b1b46",
+  "I34Wilson": "1f1b06b913b635eb2d7a5b16cbad4da4a6a07fcf2f5bcc0ca13aa3de01f8437f",
+  "WilsonPressureSchedule": "b2c8ed0f18d6583c466107faa4e1acac16ddba2583fe427f6c652f8be02d1427",
+  "MatchedLowMass": "d3cc25dba87c195c99a2ad15c9f0ecf1e46dd269528658958edfcdcb5935c70c",
+  "MatchedHeatPair": "8bef9db7365196de30f5a08e00c0fc725caea9a2cff4867d46673909c8c78c55",
+  "MatchedSector": "33c44f0149972ffad238107de59655445781e3e380147f7d1cccc0f74a2145a6",
+  "JointFilter": "fd449413b3d36a9b2b26d10797b6662b7cdc2fb66667f948eef42ee31d257ac3",
+  "JointAction": "d67a218c444b6a94c05a71351a9f7dd0e0b86f262a14b04b786c574a9445d0ba",
+  "FieldSupport": "4324c67864c60f9a1b500aca4fefac09c306045ef2eb546c0bc97c8cf125e685",
+  "WindowSpectrum": "bffc1d415bd1c2a14df33815b986e825ffe5a24972374215466f36395d5e670e",
+  "LaplaceSpectrum": "e89272f4f81ed9b8ad0de73c7ea5b3ba41dd783aedd9c782a712c24752b3d715",
+  "JointDistribution": "d59ccbb76b052ea3b96abec305631e4c87004b070473504062ec396d8c0d8704",
+  "JointCone": "f98e996f9ce9fccff7ff568b1cb8976b011e66f3a324a100e5306aa7d6f343b2",
+  "JointLorentz": "c577f781ee12b3bf50513d76ca435da9b815a32b92d90b0ddbcc3473b049a128",
+  "JointTranslations": "44de7c4577bbdccaa22421b63748407ae899e7256d691f93982d5c9b8dd06ceb",
+  "JointCovariance": "b60443b08ac5e00f0faf49686d53fb02b480c9e6421174b38db77f18bfd3b15e"
+ },
+ "manifest": "f333ae2cb9268ae5fbaf19d22894e7ee999a9c082846e9b31c89f1d09850852a",
+ "mathlib": [
+  "Mathlib.Algebra.Algebra.NonUnitalSubalgebra",
+  "Mathlib.Algebra.BigOperators.Fin",
+  "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+  "Mathlib.Algebra.BigOperators.Group.Finset.Powerset",
+  "Mathlib.Algebra.BigOperators.Intervals",
+  "Mathlib.Algebra.BigOperators.Ring.Finset",
+  "Mathlib.Algebra.FreeMonoid.Basic",
+  "Mathlib.Algebra.Module.Rat",
+  "Mathlib.Algebra.MonoidAlgebra.Basic",
+  "Mathlib.Algebra.MvPolynomial.Degrees",
+  "Mathlib.Algebra.MvPolynomial.Funext",
+  "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+  "Mathlib.Algebra.Star.Subalgebra",
+  "Mathlib.Analysis.Analytic.IsolatedZeros",
+  "Mathlib.Analysis.Analytic.Uniqueness",
+  "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic",
+  "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute",
+  "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Integral",
+  "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric",
+  "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order",
+  "Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap",
+  "Mathlib.Analysis.CStarAlgebra.ContinuousMap",
+  "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+  "Mathlib.Analysis.Calculus.ContDiff.Operations",
+  "Mathlib.Analysis.Calculus.Deriv.Add",
+  "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+  "Mathlib.Analysis.Calculus.Deriv.Pow",
+  "Mathlib.Analysis.Calculus.Deriv.Shift",
+  "Mathlib.Analysis.Calculus.FDeriv.Symmetric",
+  "Mathlib.Analysis.Calculus.IteratedDeriv.Defs",
+  "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+  "Mathlib.Analysis.Calculus.MeanValue",
+  "Mathlib.Analysis.Calculus.ParametricIntegral",
+  "Mathlib.Analysis.Calculus.SmoothSeries",
+  "Mathlib.Analysis.Calculus.UniformLimitsDeriv",
+  "Mathlib.Analysis.Complex.Basic",
+  "Mathlib.Analysis.Complex.CauchyIntegral",
+  "Mathlib.Analysis.Complex.Exponential",
+  "Mathlib.Analysis.Complex.ExponentialBounds",
+  "Mathlib.Analysis.Complex.Liouville",
+  "Mathlib.Analysis.Complex.LocallyUniformLimit",
+  "Mathlib.Analysis.Complex.Order",
+  "Mathlib.Analysis.Complex.Polynomial.Basic",
+  "Mathlib.Analysis.Complex.RealDeriv",
+  "Mathlib.Analysis.Convex.Integral",
+  "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+  "Mathlib.Analysis.Distribution.SchwartzSpace.CompactSupport",
+  "Mathlib.Analysis.Distribution.SchwartzSpace.Deriv",
+  "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier",
+  "Mathlib.Analysis.Distribution.Support",
+  "Mathlib.Analysis.InnerProductSpace.Adjoint",
+  "Mathlib.Analysis.InnerProductSpace.Basic",
+  "Mathlib.Analysis.InnerProductSpace.Calculus",
+  "Mathlib.Analysis.InnerProductSpace.Completion",
+  "Mathlib.Analysis.InnerProductSpace.Continuous",
+  "Mathlib.Analysis.InnerProductSpace.Dual",
+  "Mathlib.Analysis.InnerProductSpace.LinearMap",
+  "Mathlib.Analysis.InnerProductSpace.LinearPMap",
+  "Mathlib.Analysis.InnerProductSpace.PiL2",
+  "Mathlib.Analysis.InnerProductSpace.Positive",
+  "Mathlib.Analysis.InnerProductSpace.ProdL2",
+  "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+  "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+  "Mathlib.Analysis.InnerProductSpace.Rayleigh",
+  "Mathlib.Analysis.InnerProductSpace.Spectrum",
+  "Mathlib.Analysis.InnerProductSpace.StarOrder",
+  "Mathlib.Analysis.InnerProductSpace.Subspace",
+  "Mathlib.Analysis.InnerProductSpace.TensorProduct",
+  "Mathlib.Analysis.InnerProductSpace.l2Space",
+  "Mathlib.Analysis.Matrix.Order",
+  "Mathlib.Analysis.Normed.Group.InfiniteSum",
+  "Mathlib.Analysis.Normed.Group.Tannery",
+  "Mathlib.Analysis.Normed.Module.Connected",
+  "Mathlib.Analysis.Normed.Module.HahnBanach",
+  "Mathlib.Analysis.Normed.Operator.Banach",
+  "Mathlib.Analysis.Normed.Operator.Basic",
+  "Mathlib.Analysis.Normed.Operator.Bilinear",
+  "Mathlib.Analysis.Normed.Operator.Compact.Basic",
+  "Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension",
+  "Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative",
+  "Mathlib.Analysis.Normed.Operator.Extend",
+  "Mathlib.Analysis.PSeries",
+  "Mathlib.Analysis.Real.Sqrt",
+  "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+  "Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar",
+  "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic",
+  "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic",
+  "Mathlib.Analysis.SpecialFunctions.Exp",
+  "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+  "Mathlib.Analysis.SpecialFunctions.Exponential",
+  "Mathlib.Analysis.SpecialFunctions.Gamma.Basic",
+  "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform",
+  "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+  "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+  "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+  "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+  "Mathlib.Analysis.SpecificLimits.Basic",
+  "Mathlib.Analysis.VonNeumannAlgebra.Basic",
+  "Mathlib.Combinatorics.SimpleGraph.Acyclic",
+  "Mathlib.Combinatorics.SimpleGraph.Basic",
+  "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+  "Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph",
+  "Mathlib.Combinatorics.SimpleGraph.Finite",
+  "Mathlib.Combinatorics.SimpleGraph.Metric",
+  "Mathlib.Data.ENat.Basic",
+  "Mathlib.Data.Finset.Max",
+  "Mathlib.Data.Finset.Powerset",
+  "Mathlib.Data.Finset.Sort",
+  "Mathlib.Data.Finsupp.Basic",
+  "Mathlib.Data.Fintype.Card",
+  "Mathlib.Data.Fintype.EquivFin",
+  "Mathlib.Data.Fintype.Perm",
+  "Mathlib.Data.Fintype.Powerset",
+  "Mathlib.Data.Fintype.Sort",
+  "Mathlib.Data.List.OfFn",
+  "Mathlib.Data.Nat.Find",
+  "Mathlib.Data.ZMod.Basic",
+  "Mathlib.LinearAlgebra.Eigenspace.Triangularizable",
+  "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+  "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+  "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+  "Mathlib.LinearAlgebra.Trace",
+  "Mathlib.LinearAlgebra.UnitaryGroup",
+  "Mathlib.Logic.Equiv.Fin.Basic",
+  "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic",
+  "Mathlib.MeasureTheory.Constructions.BorelSpace.Complex",
+  "Mathlib.MeasureTheory.Constructions.BorelSpace.Real",
+  "Mathlib.MeasureTheory.Constructions.Pi",
+  "Mathlib.MeasureTheory.Constructions.Polish.Basic",
+  "Mathlib.MeasureTheory.Constructions.Projective",
+  "Mathlib.MeasureTheory.Function.AEEqOfLIntegral",
+  "Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic",
+  "Mathlib.MeasureTheory.Function.ContinuousMapDense",
+  "Mathlib.MeasureTheory.Function.Holder",
+  "Mathlib.MeasureTheory.Function.L2Space",
+  "Mathlib.MeasureTheory.Function.LpSeminorm.Basic",
+  "Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp",
+  "Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving",
+  "Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions",
+  "Mathlib.MeasureTheory.Function.LpSpace.Indicator",
+  "Mathlib.MeasureTheory.Function.SimpleFuncDenseLp",
+  "Mathlib.MeasureTheory.Function.SpecialFunctions.Basic",
+  "Mathlib.MeasureTheory.Group.Integral",
+  "Mathlib.MeasureTheory.Group.Measure",
+  "Mathlib.MeasureTheory.Group.Prod",
+  "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+  "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+  "Mathlib.MeasureTheory.Integral.Bochner.Set",
+  "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+  "Mathlib.MeasureTheory.Integral.IntegrableOn",
+  "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+  "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+  "Mathlib.MeasureTheory.Integral.Pi",
+  "Mathlib.MeasureTheory.Integral.Prod",
+  "Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real",
+  "Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic",
+  "Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym",
+  "Mathlib.MeasureTheory.Measure.Haar.Unique",
+  "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+  "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+  "Mathlib.MeasureTheory.Measure.LevyProkhorovMetric",
+  "Mathlib.MeasureTheory.Measure.OpenPos",
+  "Mathlib.MeasureTheory.Measure.ProbabilityMeasure",
+  "Mathlib.MeasureTheory.Measure.Prokhorov",
+  "Mathlib.MeasureTheory.Measure.Support",
+  "Mathlib.MeasureTheory.Measure.WithDensity",
+  "Mathlib.Order.Filter.ENNReal",
+  "Mathlib.Probability.Kernel.Composition.CompNotation",
+  "Mathlib.Probability.Kernel.Composition.IntegralCompProd",
+  "Mathlib.Probability.Kernel.Composition.MeasureComp",
+  "Mathlib.Probability.Kernel.Composition.MeasureCompProd",
+  "Mathlib.Probability.Kernel.Composition.Prod",
+  "Mathlib.Probability.Kernel.IonescuTulcea.Traj",
+  "Mathlib.RingTheory.MvPolynomial.Homogeneous",
+  "Mathlib.RingTheory.PowerSeries.Log",
+  "Mathlib.Tactic.Abel",
+  "Mathlib.Tactic.FieldSimp",
+  "Mathlib.Tactic.FunProp",
+  "Mathlib.Tactic.Group",
+  "Mathlib.Tactic.Linarith",
+  "Mathlib.Tactic.LinearCombination",
+  "Mathlib.Tactic.NormNum",
+  "Mathlib.Tactic.Positivity",
+  "Mathlib.Tactic.Ring",
+  "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
+  "Mathlib.Topology.Algebra.InfiniteSum.Real",
+  "Mathlib.Topology.Algebra.Monoid",
+  "Mathlib.Topology.Algebra.Support",
+  "Mathlib.Topology.ContinuousMap.Compact",
+  "Mathlib.Topology.ContinuousMap.StoneWeierstrass",
+  "Mathlib.Topology.ContinuousMap.Weierstrass",
+  "Mathlib.Topology.Instances.ENNReal.Lemmas",
+  "Mathlib.Topology.Instances.Matrix",
+  "Mathlib.Topology.LocallyConstant.Basic",
+  "Mathlib.Topology.MetricSpace.Bounded",
+  "Mathlib.Topology.MetricSpace.HausdorffDistance",
+  "Mathlib.Topology.Metrizable.Urysohn",
+  "Mathlib.Topology.Order.Bornology",
+  "Mathlib.Topology.Order.LiminfLimsup",
+  "Mathlib.Topology.UniformSpace.UniformApproximation",
+  "Mathlib.Topology.UrysohnsLemma"
+ ]
+}

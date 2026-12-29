@@ -13,6 +13,10 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## The Second Voice
+
+29 December 2026 · Chris Pang with Hearthline. [Play](https://grativy6.github.io/peer-review/yang-mills/the-second-voice/explore.html) · [Area law](the-second-voice/AreaLaw.lean#L121) · [Clocks](the-second-voice/CLOCKS.md) · [Map](the-second-voice/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-second-voice.zip). The study gives the conditional rate and keeps the required uniform estimate open.
+
 ## Standing Room Only
 
 29 December 2026 · Chris Pang with Hearthline. [Play](https://grativy6.github.io/peer-review/yang-mills/standing-room/explore.html) · [One combination](standing-room/AnyRound.lean#L99) · [Vacuum subtraction](standing-room/Subtract.lean#L43) · [Map](standing-room/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/standing-room.zip). The proof locates the common-rate question and explains what a failure would force.

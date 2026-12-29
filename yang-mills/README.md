@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## The Second Voice · A Wilson Pair Bound and Three Clocks in Lean
+
+**[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 29 December 2026** · [Study](the-second-voice/README.md) · [Lean area law](the-second-voice/AreaLaw.lean#L121) · [Play](https://grativy6.github.io/peer-review/yang-mills/the-second-voice/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-second-voice.zip)
+
+[Four readings](the-second-voice/MEASURE.md) recover the Gram area of a pair. Its loss on separated late rounds would certify a common rate. Under the additional time and boost hypotheses, the [three-clock proof](the-second-voice/CLOCKS.md) removes an obstruction to transferring the numerical rate. The physical area loss remains open. [Replay 112 theorem reports](the-second-voice/VERIFY.md).
+
 ## Standing Room Only · What Failure of a Common Wilson Rate Would Require in Lean
 
 **[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 29 December 2026** · [Study](standing-room/README.md) · [Lean theorem](standing-room/AnyRound.lean#L99) · [Step into round 17](https://grativy6.github.io/peer-review/yang-mills/standing-room/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/standing-room.zip)

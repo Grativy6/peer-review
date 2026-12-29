@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 39 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 40 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -69,6 +69,12 @@ Turn the same link in opposite directions. The linear cost cancels. The resultin
 Chris Pang with Hearthline · [One moving combination](yang-mills/standing-room/AnyRound.lean#L99) · [Try all three controls](https://grativy6.github.io/peer-review/yang-mills/standing-room/explore.html) · [Two orders of limits](yang-mills/standing-room/SPECK.md) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/standing-room.zip)
 
 Could one slow signal defeat a common rate? Under the matching and vacuum assumptions, failure would force entire groups of slow directions. Try a vacuum speck that waits until round 17, two signals that nearly cancel and a full house invisible to 15 sensors.
+
+**[The Second Voice · A Wilson Pair Bound and Three Clocks in Lean](yang-mills/the-second-voice/README.md)**
+
+Chris Pang with Hearthline · [Area law](yang-mills/the-second-voice/AreaLaw.lean#L121) · [Try the quarter-turn](https://grativy6.github.io/peer-review/yang-mills/the-second-voice/explore.html) · [Three clocks](yang-mills/the-second-voice/CLOCKS.md) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-second-voice.zip)
+
+Two pairs agree at every integer reading for every real mixture. A quarter-turn of phase exposes a fast direction in just one pair. The area test connects that missing observation to a conditional energy bound on the Wilson family.
 
 ## 20 · Off with which row?
 

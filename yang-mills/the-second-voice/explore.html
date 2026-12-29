@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Second Voice · Chris Pang · A Wilson area law in Lean</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#152e30;--blue:#184b48;--red:#a43726;--paper:#fffdf7;--gold:#ffca79;--aqua:#7aebce;--line:#cdcaba}
+body{margin:0;color:var(--ink);background:#efeee4;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1010px;margin:auto;padding:22px 28px}
+header,footer,.row,.tools,.controls,.meter{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:11px}
+header,footer{border-bottom:1px solid #bbbda9;padding:8px 0 14px}
+header,footer,.label,.stamp,.tag{font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+header svg{vertical-align:middle;margin-right:10px}
+h1,h2,p,figure{margin:0}
+h1{font:normal clamp(46px,8.6vw,84px)/1.02 Georgia,serif;letter-spacing:-.055em;margin:22px 0 11px}
+h2{font:normal 26px/1.1 Georgia,serif;letter-spacing:-.03em}
+.intro{font:20px/1.42 Georgia,serif;max-width:760px;margin-bottom:19px}
+nav{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px}
+button,select{font:600 14px/1.2 system-ui;min-height:41px;padding:10px 14px;background:var(--paper);color:var(--ink);border:1px solid #b5b8a8;border-radius:7px;cursor:pointer}
+button:hover,select:hover{background:#e1e9da}
+button[aria-pressed=true],button.main{color:white;background:var(--blue);border-color:var(--blue)}
+nav button{border-radius:8px 8px 0 0;border-bottom:none;background:transparent}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c45c29;outline-offset:3px}
+[hidden]{display:none!important}
+section{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.top,.controls,.note{padding:17px 22px}
+.top p{margin-top:7px}
+.stage{background:radial-gradient(ellipse at top left,#204848,#0c242d 90%);padding:20px 22px;color:var(--paper);font-variant-numeric:tabular-nums}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.meter{align-items:flex-start}
+.meter+.meter{border-left:1px solid #6c887c;padding-left:22px}
+.big{font:normal clamp(28px,4.35vw,44px)/1.2 ui-monospace,monospace;letter-spacing:-.06em}
+.aqua{color:var(--aqua)}
+.gold{color:var(--gold)}
+.stamp{border-radius:4px;background:#435356;color:white;padding:5px 8px;letter-spacing:.03em;align-self:center}
+.stamp.pass{background:#9aeacc;color:#163832}
+#plot{display:block;width:100%;height:200px;margin-top:10px;overflow:visible}
+.hint{color:#c8d8d2;font-size:13px}
+label{font-weight:600;font-size:15px}
+.range{display:flex;align-items:center;gap:14px;flex:1}
+input{width:100%;min-width:85px;cursor:pointer;accent-color:var(--red)}
+output{font:600 17px ui-monospace,monospace;color:var(--red)}
+.range output{min-width:47px}
+.note{background:#e9ddbc;font:18px/1.42 Georgia,serif}
+.tools{gap:6px}
+.tiny{font:14px/1.42 system-ui}
+#facts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#facts table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+td,th{padding:5px 0;border-bottom:1px solid #456058;font-weight:400;text-align:right}
+th:first-child,td:first-child{text-align:left}
+tfoot td{border:none;padding-top:11px;font-weight:600}
+.glyph{display:block;width:100%;height:140px}
+#timeplot{display:block;width:100%;height:265px}
+.clockgrid{display:grid;grid-template-columns:52% 1fr;align-items:center;gap:18px}
+.clockrow{border-bottom:1px solid #486869;padding:6px 0}
+#net{margin:12px 0}
+#phaseMark{background:#ffca79;color:#192f2e;border-radius:50%;display:grid;place-items:center;font:normal 32px Georgia;width:58px;height:58px}
+.after{margin:19px 0 23px}
+.after a,a{color:#16504a}
+.after h2{margin:0 0 7px}
+details{padding:15px 22px;border-top:1px dashed #c8bfa6}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:8px;max-width:780px}
+footer{border-top:1px solid var(--line);border-bottom:none;font-size:11px}
+@media(max-width:680px){
+main{padding:10px 13px 24px}
+header,footer,.label,.stamp{font-size:10px;letter-spacing:.04em}
+header svg{width:28px;margin-right:6px}
+h1{margin-top:15px}
+h2{font-size:23px}
+.intro{font-size:17px;margin-bottom:12px}
+nav button{font-size:13px;padding:8px 6px;flex:1}
+.top,.stage,.controls,.note,details{padding:13px}
+.meter+.meter{padding-left:10px}
+.meter{display:block}
+.stamp{display:inline-block;margin-top:3px;padding:3px 5px}
+.big{font-size:clamp(20px,6.2vw,30px)}
+#plot{height:163px}
+.columns{gap:11px}
+.controls .range{flex:1 1 100%}
+.controls .tools{width:100%}
+.tools button{padding:8px 9px;flex:1}
+.note{font-size:17px}
+#facts,.clockgrid,.after{grid-template-columns:1fr;gap:16px}
+#timeplot{height:204px}
+.glyph{height:98px}
+}
+</style>
+<main>
+<header><span><svg width="39" height="22" viewBox="0 0 40 24" fill="none" stroke-width="2"><path d="M1 12Q11 -8 20 12T39 12" stroke="#15534f"/><path d="M1 12Q11 32 20 12T39 12" stroke="#a43726"/></svg><a href="https://grativy6.github.io/peer-review/#the-second-voice">← Gallery</a> · Review 21</span><span>Chris Pang · Hearthline</span></header>
+<h1>The Second Voice</h1>
+<p class="intro">Two pairs sound identical to every real mixture test, however long you listen. Can one quarter-turn expose a fast direction hiding in just one pair?</p>
+<nav aria-label="Experiments"><button data-page="phase">Hidden phase</button><button data-page="area">Area test</button><button data-page="clocks">Three clocks</button></nav>
+<section id="phase">
+<div class="top row"><h2>Mix the two signals</h2><label>Keep at most <select id="limit"><option value="0.125">12.5%</option><option value="0.25" selected>25%</option><option value="0.375">37.5%</option><option value="0.5">50%</option></select></label></div>
+<div class="stage">
+<div class="columns">
+<div class="meter"><div><div class="aqua label">Pair A · retained</div><div class="big" id="av"></div></div><span id="as" class="stamp"></span></div>
+<div class="meter"><div><div class="gold label">Pair B · retained</div><div class="big" id="bv"></div></div><span id="bs" class="stamp"></span></div>
+</div>
+<svg id="plot" role="img" aria-label="Retention as a function of phase"></svg>
+<p class="hint">Fraction of squared norm after one block. Lower values mean more movement.</p>
+</div>
+<div class="controls">
+<div class="range"><label for="angle">Phase</label><input type="range" id="angle" min="-180" max="180" step="1" value="0"><output for="angle" id="deg"></output></div>
+<div class="tools"><button id="sum">Add</button><button id="quarter" class="main">Quarter-turn</button><button id="diff">Subtract</button></div>
+</div>
+<p class="note" id="reading" aria-live="polite"></p>
+<details><summary>How can every real mixture agree?</summary>
+<p>Both pairs use the same diagonal transfer with factors 7/8, 1/8, 7/8, 1/8. The first signal is x = (1,1,0,0). Its partner in A is (i,−i,0,0). In B the partner is (0,0,1,1).</p>
+<p>A real mixture with coefficients a and b gives the same total weight a²+b² on each speed in both pairs. The quarter-turn multiplies the partner by i. In A it cancels the slow component. In B the slow components occupy separate coordinates.</p>
+<p>The slider uses equal coefficient magnitudes. The Lean statement about real coefficients holds for every size and sign and every nonnegative integer power.</p>
+</details>
+</section>
+<section id="area" hidden>
+<div class="top"><div class="row"><h2>How much area survives?</h2><label>Fast factor <select id="fast"></select></label></div>
+<p>The same two pairs start with perpendicular signals. Change the fast transfer factor. The outlines show the original area, the fill the surviving part.</p></div>
+<div class="stage">
+<div id="facts"></div>
+<p class="hint" style="margin-top:13px">The panels show real drawings with the same Gram areas as the complex signals. Each table entry above the total is a squared norm.</p>
+</div>
+<p id="areaNote" class="note" aria-live="polite"></p>
+<details><summary>Why four readings?</summary><p>Write a and b for the two squared norms. Let s be the squared norm of the sum, and q that of the sum after a quarter-turn of the second signal. Four times the squared area is 4ab − (s−a−b)² − (q−a−b)².</p>
+<p>If the starting area is positive and a fraction c survives, some combination keeps at most c of its squared norm. The area test can miss a better combination. At zero starting area, test the remaining direction directly.</p></details>
+</section>
+<section id="clocks" hidden>
+<div class="top"><h2>Three clocks, one closed path</h2><p>Three signed spacetime translations return to the start. What happens to a phase that ticks at the same nonzero frequency in each frame?</p></div>
+<div class="stage">
+<div class="clockgrid"><svg id="timeplot" role="img" viewBox="0 0 340 265" aria-label="Closed triangle of signed spacetime translations"></svg>
+<div>
+<div class="row tiny"><span>Signed time</span><span>Cycles</span></div>
+<div class="row clockrow aqua"><b>Direction A</b><span id="ca"></span></div>
+<div class="row clockrow gold"><b>Direction B</b><span id="cb"></span></div>
+<div class="row clockrow" style="color:#ffa28d"><b>Direction C</b><span id="cc"></span></div>
+<div class="row" id="net"><div><div class="label">Total phase</div><div class="big">½ cycle</div></div><span id="phaseMark">−1</span></div>
+<p class="hint">Signed translations may go backward in coordinate time. The arrows represent operations in the translation group.</p></div></div>
+</div>
+<div class="controls"><div class="range"><label for="rap">Spread</label><input type="range" id="rap" min="125" max="400" step="5" value="200"><output for="rap" id="rvalue"></output></div><button id="reset">Reset</button></div>
+<p class="note">The translations give the identity. The phases multiply to −1. Three sufficiently close copies of the same positive-energy eigenstate could not obey both rules.</p>
+<details><summary>Where does this enter the proof?</summary><p>The parameters of these directions are 1/s, 1 and s. Their signed clock times are −s/(s−1)², 1+2s/(s−1)² and −s/(s−1)². The total is one. The frequency is half a cycle per unit.</p>
+<p>Lean allows arbitrary distinct positive parameters and a rescaling for any positive frequency. Under the stated boost conjugacies and time identification, separability forces three close copies. This rules out a normalizable positive-energy eigenvector. A continuous energy threshold remains possible.</p></details>
+</section>
+<div class="columns after"><div><h2>What the proof buys</h2><p>With the stated vacuum and matching assumptions, repeated area loss on separated late pairs would give a common rate for all rounds. With boost covariance and the correct time evolution it also gives the numerical energy bound.</p></div><div><h2>What remains open</h2><p>The physical Wilson measurements must still satisfy a uniform loss bound. The examples above illustrate the test and its assumptions. They supply no measurements from the physical family.</p></div></div>
+<footer><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-second-voice/README.md">Read the review ↗</a><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-second-voice/AreaLaw.lean#L121">Lean theorem ↗</a><a href="https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-second-voice.zip">Proof ZIP</a><a href="https://grativy6.github.io/peer-review/yang-mills/standing-room/explore.html">Visit Standing Room Only ↗</a></footer>
+</main>
+<script>
+const el=k=>document.getElementById(k),aqua="#7aebce",gold="#ffca79";
+const pct=q=>(100*q).toFixed(4).replace(/\.?0+$/,"")+"%";
+const slow=7/8;
+function line(x,y,z,w,color,extra=""){return '<line x1="'+x+'" y1="'+y+'" x2="'+z+'" y2="'+w+'" stroke="'+color+'" '+extra+'/>'}
+function label(x,y,text,anchor="middle"){return '<text x="'+x+'" y="'+y+'" fill="#e7ece6" text-anchor="'+anchor+'" font-family="system-ui" font-size="11">'+text+"</text>"}
+function phase(){
+ let t=+el("angle").value,limit=+el("limit").value;
+ let f=deg=>(25-24*Math.sin(Math.PI*deg/180))/64;
+ let a=f(t),b=25/64;
+ for(const [key,value] of [["a",a],["b",b]]){
+  el(key+"v").textContent=pct(value);
+  el(key+"s").textContent=value<=limit?"Pass":"Miss";el(key+"s").classList.toggle("pass",value<=limit)
+ }
+ el("deg").textContent=t+"°";
+ el("reading").textContent=t%180===0?"Both pairs keep exactly 25/64. Try the quarter-turn.":t===90?"Pair A keeps 1/64. Pair B still keeps 25/64. The slow component in A has canceled.":t===-90?"The opposite quarter-turn keeps only the slow component in A. Pair B stays unchanged.":"The direction of the turn matters in A. In B the two signals occupy separate coordinates.";
+ const graph=el("plot"),w=graph.clientWidth,h=graph.clientHeight;
+ if(!w)return;
+ const X=k=>37+(w-56)*(k+180)/360,Y=z=>h-26-(h-39)*z/.8;
+ let s="";
+ for(const y of [0,.25,.5,.75])s+=line(37,Y(y),w-18,Y(y),"#456269")+label(0,Y(y)+4,100*y+"%","start");
+ for(const x of [-180,-90,0,90,180])s+=label(X(x),h-5,x+"°");
+ const pts=Array.from({length:181},(_,j)=>X(j*2-180)+","+Y(f(j*2-180))).join(" ");
+ s+=line(37,Y(limit),w-18,Y(limit),"#ff9787",'stroke-dasharray="3 4" stroke-width="2"');
+ s+=line(37,Y(b),w-18,Y(b),gold,'stroke-dasharray="6 4" stroke-width="3"');
+ s+='<polyline points="'+pts+'" fill="none" stroke="'+aqua+'" stroke-width="3"/>'+line(X(t),5,X(t),h-22,"white");
+ s+='<circle cx="'+X(t)+'" cy="'+Y(b)+'" r="7" fill="'+gold+'"/><circle cx="'+X(t)+'" cy="'+Y(a)+'" r="4.5" stroke="#14383c" fill="'+aqua+'"/>';
+ graph.innerHTML=s;
+}
+for(let n=1;n<=6;n++)el("fast").add(new Option(n+"/8",n,false,n===1));
+function area(){
+ const fast=+el("fast").value/8,q=slow*slow+fast*fast;
+ el("facts").innerHTML=["A","B"].map((name,j)=>{
+ const c=j? q/2:slow*fast;
+ const t=j?Math.sqrt(c):slow,b=j?Math.sqrt(c):fast;
+ const points=[[1,-1],[1,1],[-1,1],[-1,-1]].map(([x,y])=>(146+69*t*x)+","+(62+47*b*y)).join(" ");
+ const color=j?gold:aqua;
+ let head='<div><div class="label" style="color:'+color+'">Pair '+name+'</div><svg class="glyph" viewBox="0 0 292 124"><rect x="77" y="15" width="138" height="94" stroke="#eaf6e7" fill="none" stroke-dasharray="3 4"/><polygon fill="'+color+'" opacity=".82" points="'+points+'"/></svg>';
+ let table='<table><thead><tr><th>Reading</th><th>Start</th><th>Later</th></tr></thead><tbody>';
+ for(const [key,start,next] of [["First",2,q],["Second",2,q],["Sum",4,2*q],["Quarter-turn",4,j?2*q:4*fast*fast]])table+='<tr><td>'+key+'</td><td>'+start+'</td><td>'+next+'</td></tr>';
+ return head+table+'</tbody><tfoot><tr><td colspan="2">Area retained</td><td id="area'+name+'" style="color:'+color+'">'+pct(c)+'</td></tr></tfoot></table></div>';
+ }).join("");
+ el("areaNote").textContent="The fourth reading separates the pairs. A keeps "+pct(slow*fast)+" of its area. B keeps "+pct(q/2)+". The difference is exactly half the square of the distance between the two transfer factors.";
+}
+function clocks(){
+ const s=+el("rap").value/100,u=s/(s-1)**2,t=[-u,1+2*u,-u];
+ el("rvalue").textContent=s.toFixed(2);
+ ["ca","cb","cc"].forEach((id,j)=>el(id).textContent=(t[j]/2).toFixed(4));
+ const x=88*(s*s-1)/(s*s+1);
+ let a=170+x,b=170-x;
+ let g=line(8,130,330,130,"#557477",'stroke-dasharray="3 4"')+line(170,8,170,253,"#557477",'stroke-dasharray="3 4"');
+ g+=label(325,149,"space","end")+label(182,18,"time","start");
+ const pts=[[a,130],[b,242],[b,18],[a,130]];
+ for(let i=0;i<3;i++){
+  let [j,k]=pts[i],[m,n]=pts[i+1],c=[aqua,gold,"#ffa28d"][i],X=(j+m)/2,Y=(k+n)/2,rot=180*Math.atan2(n-k,m-j)/Math.PI;
+  g+=line(j,k,m,n,c,'stroke-width="3"');
+  g+='<path d="M-8 -5L6 0L-8 5Z" fill="'+c+'" transform="translate('+X+' '+Y+') rotate('+rot+')"/>';
+  g+=label(X+(i===1?-16:17),Y+3,"ABC"[i]);
+ }
+ g+='<circle cx="'+a+'" cy="130" r="6" fill="white"/>'+label(a+9,112,"start");
+ el("timeplot").innerHTML=g;
+}
+const tabs={phase,area,clocks};
+function show(id){for(let b of document.querySelectorAll("nav button")){const key=b.dataset.page;b.setAttribute("aria-pressed",key===id);el(key).hidden=key!==id}tabs[id]()}
+for(let b of document.querySelectorAll("nav button"))b.onclick=()=>show(b.dataset.page);
+el("angle").oninput=el("limit").onchange=phase;
+for(let [key,n] of [["quarter",90],["sum",0],["diff",180]])el(key).onclick=()=>{el("angle").value=n;phase()};
+el("fast").onchange=area;el("rap").oninput=clocks;
+el("reset").onclick=()=>{el("rap").value=200;clocks()};
+window.addEventListener("resize",phase);show("phase");
+</script>
+</html>
