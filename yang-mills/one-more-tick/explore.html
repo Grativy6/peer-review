@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One More Tick · The Yang–Mills probe desk</title>
+<style>
+:root{--ink:#152d3e;--sub:#455c66;--blue:#055e72;--soft:#dae9e7;--rust:#a33b22;--paper:#fffdf7;--edge:#c6cec7;--grid:#e7e6d9;--warm:#f6e5d7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#e6e5d9;font:17px/1.52 Georgia,serif}
+main{max-width:1050px;margin:28px auto;padding:30px clamp(16px,4vw,54px);background:var(--paper);box-shadow:0 9px 44px #13304014}
+header,.row,footer,.head{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+header{padding-bottom:13px;border-bottom:3px double var(--ink)}
+header,footer,button,.tag,label,small,.num,output,table,.axis{font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.tag{font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:725}
+header .sig{display:inline-flex;align-items:center;gap:10px}
+header svg{width:34px;stroke:var(--rust);fill:none;stroke-width:1.8}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(43px,6vw,76px);letter-spacing:-.052em;line-height:1.03;font-weight:500;margin:30px 0 12px}
+h2{font-size:clamp(26px,3.3vw,37px);font-weight:500;line-height:1.1;letter-spacing:-.028em;margin:8px 0 12px}h3{font-weight:500;font-size:23px;line-height:1.25}
+p{max-width:82ch}p+p{margin-top:12px}.lead{font-size:clamp(19px,2vw,22px);max-width:71ch}
+section{margin-top:29px;padding-top:21px;border-top:1px solid var(--ink)}.tag{color:var(--rust)}
+.control{padding:14px 18px;background:#f3f1e6;margin:18px 0 12px}label{font-size:15px;font-weight:600}
+output{color:var(--blue);font-size:18px;font-weight:650}
+input{width:100%;accent-color:var(--blue);margin:6px 0;min-height:30px}
+button{padding:9px 14px;font-size:14px;font-weight:550;min-height:43px;border:1px solid var(--ink);border-radius:5px;background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{background:var(--soft)}button[aria-pressed=true],button.go{background:var(--ink);color:var(--paper)}
+button.go:hover{background:var(--blue)}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c7622b;outline-offset:3px}
+.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:3px 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}.pair{border:1px solid var(--edge);padding:17px;min-width:0;border-top:3px solid var(--blue)}
+.pair .tag{color:var(--blue)}.pair h3{margin-top:3px}
+.pair svg{display:block;width:100%;max-width:360px;margin:6px auto 0;overflow:visible;font:15px system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+table{font-size:15px;width:100%;border-collapse:collapse}
+td,th{font-weight:450;text-align:left;padding:8px 0;border-bottom:1px solid var(--grid)}
+td:last-child{font-weight:625;text-align:right}
+small{display:block;font-size:14px;color:var(--sub);line-height:1.42}
+.gap{margin-top:12px}
+#outcome,.call{border-left:4px solid var(--rust);padding:12px 18px;margin:18px 0;background:#f7efe4}
+.rail{position:relative;margin:26px 0 5px;height:14px;background:linear-gradient(to right,var(--soft) 0 var(--at),var(--warm) var(--at) 100%)}
+.rail i{position:absolute;top:-4px;height:22px;width:2px;background:var(--sub)}
+.rail i.mark{width:11px;top:-7px;bottom:auto;height:28px;background:var(--ink);border:2px solid var(--paper);margin-left:-5px;border-radius:6px}
+.axis{font-size:12px;display:flex;justify-content:space-between;color:var(--sub)}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0}
+.rate{padding:15px;border:1px solid var(--edge);min-width:0}.rate .num{display:block;font-size:26px;font-weight:625;margin:1px 0}
+.good{color:var(--blue)}.miss{color:var(--rust)}
+details{border-top:1px solid var(--edge);padding:12px 0;margin-top:14px}summary{cursor:pointer;color:var(--blue);font-weight:bold}details p{margin-top:12px}
+.math{font-style:italic;overflow-wrap:anywhere}
+.big{font-size:clamp(32px,4vw,51px);line-height:1.2;letter-spacing:-.035em;margin:4px 0 11px;overflow-wrap:anywhere}
+.chart{width:100%;display:block;background:#f7f7ef;margin:17px 0 8px}
+svg text{font-variant-numeric:tabular-nums}strong{font-weight:650}
+footer{border-top:3px double var(--ink);margin-top:30px;padding-top:14px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:720px){main{margin:0}.rates{gap:8px}.rate{padding:10px}.rate .num{font-size:21px}.pair{padding:11px}.duo{gap:10px}.pair svg{font-size:16px}header{letter-spacing:.09em}}
+@media(max-width:610px){.duo,.rates{grid-template-columns:1fr}.rate{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px}.rate small:last-child{grid-column:1/-1}.pair{padding:15px}.control{padding:13px}.pair svg{max-width:320px}header{font-size:11px}.buttons button{flex:auto}body{font-size:16px}.head .tag{flex:0 0 auto}}
+@media print{main{box-shadow:none;margin:0}section,.pair{break-inside:avoid}button{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="sig"><svg viewBox="0 0 36 31" aria-hidden="true"><path d="M3 28h30M6 28V13C6-2 30-2 30 13v15M10 25h16M10 18h16M13 21v4M23 21v4M14 14l4-7 4 7z"/></svg>Hearthline workshop · APCI</span><a href="https://grativy6.github.io/peer-review/#one-more-tick">← Gallery</a><span>Yang–Mills · Review 21</span></header>
+<h1>One More Tick</h1>
+<p class="lead">If every instrument goes quiet, what have we learned about the room? A mass gap would put a lower bound on how fast <em>every</em> excitation fades. First we need to know which ones the instruments can hear.</p>
+<section>
+<div class="tag">01 &nbsp; The blind spot</div>
+<h2>Two machines give the same answer.</h2>
+<p>Start a motion at the blue dot. After one tick, measure how much returns. You also know that a unit motion starting in the hidden direction produces an output of length ⅛. Does either machine retain more than <strong>¾</strong> of a motion per tick?</p>
+<div class="control">
+<div class="row"><label for="b">Measured one-tick return</label><output id="bOut" for="b">0.740</output></div>
+<input id="b" type="range" min="300" max="749" value="740" step="1">
+<div class="buttons"><button type="button" data-b="740">The puzzle</button><button type="button" data-b="700">The improved test</button><button type="button" data-b="724">Near the limit</button></div>
+</div>
+<div id="pair" class="duo"></div>
+<div class="row"><button class="go" type="button" id="reveal" aria-pressed="false">Read tick 2</button><small>Two-mode block · One hidden direction</small></div>
+<div id="outcome" aria-live="polite"></div>
+<small>These small machines are reversible four-state examples. Their geometry lets us inspect the proof. They are outside the Wilson lattice model.</small>
+<details><summary>Where the extra return comes from</summary>
+<p>Use a symmetric block with visible entry <em>b</em>, cross entry <em>c</em> and hidden entry <em>d</em>. In machine A the hidden motion stays on its own. In machine B it exchanges 0.1 with the visible motion. The second return is <span class="math">b² + c²</span>. The extra 0.01 is one trip out and back.</p>
+<p>The two machines have <span class="math">(c,d) = (0, ⅛)</span> and <span class="math">(⅒, 3/40)</span>. Both satisfy <span class="math">c² + d² = 1/64</span>. At target ¾ the entire block passes exactly when <span class="math">c² ≤ (¾ − b)(¾ − d)</span>. The larger eigenvalue is the largest centered one-step return for a unit starting direction. In the four-state realization a third centered mode has return 0.025, below both maxima.</p>
+</details>
+</section>
+<section>
+<div class="tag">02 &nbsp; A tighter safety margin</div>
+<h2>How much can the first reading certify?</h2>
+<p>Assume a positive semidefinite transfer. A sufficient test gives a guarantee below its cutoff. Above that cutoff, the test alone is silent. The marker is your one-tick reading.</p>
+<div class="rail" id="rail" role="img" aria-label="One-step thresholds and current reading"><i id="oldMark"></i><i id="newMark"></i><i id="capMark"></i><i class="mark" id="handle"></i></div>
+<div class="axis"><span>0.300</span><span>0.749</span></div>
+<div class="rates">
+<div class="rate"><small>Earlier 2m test</small><span id="old" class="num"></span><small id="oldSay"></small></div>
+<div class="rate"><small>One-rate test</small><span id="new" class="num"></span><small id="newSay"></small></div>
+<div class="rate"><small>Full column bound</small><span id="cap" class="num"></span><small id="capSay"></small></div>
+</div>
+<p>Here a tick lasts one unit and the target energy is <span class="math">m = −log(¾)</span>. The first two tests allow a discarded-column norm up to <span class="math">m/2</span>. The last uses the measured ⅛. It is sharp for the abstract one-step information.</p>
+<details><summary>Why the number 2 disappears</summary>
+<p>The earlier argument budgets the cross term separately. Positivity forces the retained and cross terms to fit together. For target transfer <span class="math">τ</span> and hidden-column norm bound <span class="math">ε</span>, the retained return may be as large as <span class="math">τ − ε²/τ</span>. Putting <span class="math">τ = exp(−am)</span> and <span class="math">ε = am/2</span> permits <span class="math">1 − am</span> when <span class="math">0 &lt; am ≤ ½</span>.</p>
+</details>
+</section>
+<section>
+<div class="tag">03 &nbsp; The actual probe family</div>
+<h2>Pay for resolution at each new scale.</h2>
+<p>Use the finite span of gauge-invariant rows of a truncated Wilson transfer kernel. Separate the vacuum direction. Here we illustrate the proved bounds for target rate 1 and every unit signal in the energy band up through 3. The example sets the box width to 1/a in physical units and β to log N.</p>
+<div class="control">
+<div class="row"><label for="level">Ticks per physical time unit</label><output id="levelOut" for="level">16</output></div>
+<input type="range" min="2" max="8" step="1" value="4" id="level">
+<div class="row"><small id="sizes"></small><small id="cost"></small></div>
+</div>
+<div class="duo" aria-live="polite">
+<div class="pair"><small>Minimum fraction of squared norm retained</small><div class="big num good" id="signal"></div><p>Applies to every state in the band, if present. The bound does not assert that the band contains an excitation.</p></div>
+<div class="pair"><small>Tighter cutoff · first omitted degree</small><div class="big num" id="degree"></div><small class="gap" id="previous"></small><p class="gap">The price grows with the number of links. This is a truncation threshold. Enumerating the resulting basis can cost vastly more.</p></div>
+</div>
+<svg id="curve" class="chart" height="206" role="img" aria-label="Guaranteed retained squared norm at seven lattice resolutions"></svg>
+<small>Analytic guarantees for a chosen scaling example. No field configuration was simulated. The row bound also holds away from this example.</small>
+<div class="call"><strong>What about a single probe?</strong> Suppose a centered unit signal exists with one-step loss per physical time at most 1. The best retained probe then has <strong id="single"></strong> of its squared norm through energy 3 at this spacing. This lower bound approaches two thirds. It uses a slow signal as a hypothesis.</div>
+<details><summary>Read the two numbers</summary><p>With <span class="math">N = 1/a²</span> sites per side and <span class="math">M = 3N³</span> links on a time slice, choose a Taylor degree cutoff <span class="math">n ≥ (2βM + log(2/a))/log 2</span>. All terms below n are kept. In this example the norm missed by the projection is at most <span class="math">exp(3a) a/2</span>. Square that error and subtract it from one. This is the earlier degree budget. The tighter sufficient cutoff is the ceiling of <span class="math">(√(2βM) + √log(2/a))²</span>. The necessary minimum shown above is a lower bound for the same uniform pointwise Taylor criterion. It does not apply to other constructions. The reported integer cutoffs are enclosed by exact rational checks.</p></details>
+</section>
+<section>
+<div class="tag">04 &nbsp; The remaining question</div>
+<h2>Do the surviving motions actually fade?</h2>
+<p>The finite family can see the slow directions. The proof still needs a common decay rate across every required lattice. To reach the continuum result we also need the correct limiting field measurements and a surviving signal. A large family of well-calibrated sensors could faithfully report a gap of zero.</p>
+<div class="call">At time zero, record how much squared norm the projection discarded. At positive times, propagate only the retained matrix. The Lean proof accounts for the difference over every fixed physical time interval.</div>
+</section>
+<footer><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/one-more-tick/README.md">Reading guide</a><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/one-more-tick/BRIDGE.md">Proof</a><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/one-more-tick/VERIFY.md">Replay</a><a href="https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/one-more-tick.zip">Offline ZIP</a><span>Chris Pang · Hearthline · APCI</span></footer>
+</main>
+<script>
+(()=>{
+const el=id=>document.getElementById(id);
+const fixed=(v,n=4)=>v.toFixed(n);
+const tau=.75, m=-Math.log(tau);
+const limits={old:1-2*m,new:1-m,cap:tau-(1/8)**2/tau};
+const pct=x=>100*(x-.3)/.449+'%';
+for(const [id,x] of Object.entries(limits)){
+ el(id).textContent=fixed(x);el(id+'Mark').style.left=pct(x);
+}
+el('rail').style.setProperty('--at',pct(limits.cap));
+let revealed=false;
+function room(b,name,c,d){
+ const edge=(b+d+Math.hypot(b-d,2*c))/2;
+ const shown=revealed;
+ const yes=edge<=tau+1e-12;
+ const r2=b*b+c*c;
+ const cross=shown?(c?'0.100 each way':'No exchange'):'Unknown';
+ const stroke=shown?(c?'#a33b22':'#b0bcba'):'#808f94';
+ const dash=shown&&c?'':'stroke-dasharray="5 4"';
+ const tip=shown&&c?'<path fill="'+stroke+'" d="M206 59l11 5-11 5z M114 59l-11 5 11 5z"/>':'';
+ return '<div class="pair"><div class="tag">Machine '+name+'</div><h3>'+(!shown?'One tick recorded':yes?'Within the target':'A slower motion survives')+'</h3>'+
+ '<svg viewBox="0 0 320 111" role="img" aria-label="Visible and hidden motions. '+cross+'">'+
+ '<text x="56" y="18" text-anchor="middle">Visible</text><text x="264" y="18" text-anchor="middle">Hidden</text>'+
+ '<circle cx="56" cy="64" r="31" fill="#dae9e7" stroke="#055e72"/><circle cx="264" cy="64" r="31" fill="#f6e5d7" stroke="#a33b22"/>'+
+ '<text x="56" y="69" text-anchor="middle">'+fixed(b,3)+'</text><text x="264" y="69" text-anchor="middle">'+(shown?fixed(d,3):'?')+'</text>'+
+ '<path d="M104 64H216" stroke="'+stroke+'" stroke-width="2" '+dash+'/>'+tip+'<text x="160" y="49" text-anchor="middle" style="font-size:13px">'+cross+'</text></svg>'+
+ '<table><tbody><tr><td>Tick 1</td><td>'+fixed(b)+'</td></tr><tr><td>Tick 2</td><td>'+(shown?fixed(r2):'Hidden')+'</td></tr><tr><td>Slowest return</td><td class="'+(shown?(yes?'good':'miss'):'')+'">'+(shown?fixed(edge):'Unknown')+'</td></tr></tbody></table></div>';
+}
+function refresh(){
+ const b=Number(el('b').value)/1000;
+ el('bOut').textContent=fixed(b,3);el('handle').style.left=pct(b);
+ el('pair').innerHTML=room(b,'A',0,.125)+room(b,'B',.1,.075);
+ el('reveal').setAttribute('aria-pressed',String(revealed));
+ el('reveal').textContent=revealed?'Hide tick 2':'Read tick 2';
+ el('outcome').textContent=revealed?
+  ('Machine B returns an extra 0.01. '+(0.01>(.75-b)*(.75-.075)+1e-14?'That exchange puts B above ¾. A stays below.':'Both machines satisfy the target for this setting.')):
+  b<=limits.cap?'The one-tick guarantee already covers both machines.':'This reading leaves room for a hidden motion to change the answer.';
+ for(const [id,x] of Object.entries(limits)){
+  const ok=b<=x;el(id+'Say').textContent=ok?'Certifies both':'Inconclusive';el(id+'Say').className=ok?'good':'miss';
+ }
+ document.querySelectorAll('[data-b]').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.b)===Number(el('b').value))));
+}
+el('b').addEventListener('input',refresh);
+el('reveal').addEventListener('click',()=>{revealed=!revealed;refresh()});
+document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{el('b').value=b.dataset.b;refresh()}));
+const degrees=[
+[4n,98307n,68895n,67949n],
+[8n,9437188n,6549878n,6540059n],
+[16n,805306373n,558283810n,558187419n],
+[32n,64424509446n,44656528981n,44655614040n],
+[64n,4947802324999n,3429563390048n,3429554903521n],
+[128n,369435906932744n,256073532653090n,256073455285788n],
+[256n,27021597764222985n,18729944988143575n,18729944292393567n]];
+function retention(k){const a=1/(2**k);return 100*(1-(Math.exp(3*a)*a/2)**2)}
+function scale(){
+ const n=Number(el('level').value),q=2**n,N=q*q,beta=Math.log(N);
+ const [,old,degree,lower]=degrees[n-2];
+ el('levelOut').textContent=q;el('sizes').textContent=N.toLocaleString('en-US')+' sites per side · a = 1/'+q;
+ el('cost').textContent='β ≈ '+fixed(beta,3);
+ el('degree').textContent=degree<1000000000n?degree.toLocaleString('en-US'):'≈ '+Number(degree).toExponential(3);
+ el('degree').setAttribute('aria-label',degree.toLocaleString('en-US'));
+ el('previous').textContent='Earlier cutoff '+old.toLocaleString('en-US')+' · Necessary minimum '+lower.toLocaleString('en-US')+' · '+(100*(1-Number(degree)/Number(old))).toFixed(1)+'% below earlier cutoff';
+ el('signal').textContent='≥ '+(Math.floor(retention(n)*10000)/10000).toFixed(4)+'%';
+ const share=1-(1+1/(2*q))/(-q*Math.expm1(-3/q));
+ el('single').textContent='at least '+(Math.floor(share*10000)/100).toFixed(2)+'%';
+ const chart=el('curve'), w=chart.clientWidth,h=206, X=i=>51+(w-81)*(i-2)/6,Y=p=>25+(100-p)*17;
+ const txt=(x,y,s,anchor='middle')=>'<text font-family="system-ui" font-size="12" fill="#294854" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+ const points=[2,3,4,5,6,7,8];
+ let html=[100,96,92].map(p=>txt(41,Y(p)+4,p+'%','end')+'<path stroke="#c9d6d2" d="M49 '+Y(p)+'H'+(w-17)+'"/>').join('');
+ html+='<polyline fill="none" stroke="#055e72" stroke-width="2.2" points="'+points.map(i=>[X(i),Y(retention(i))].join(',')).join(' ')+'"/>';
+ for(const i of points)html+='<circle cx="'+X(i)+'" cy="'+Y(retention(i))+'" r="'+(i===n?6:3.5)+'" fill="'+(i===n?'#a33b22':'#055e72')+'"/>'+txt(X(i),181,2**i);
+ chart.innerHTML=html+txt((w+25)/2,201,'Ticks per physical time unit');
+}
+el('level').addEventListener('input',scale);new ResizeObserver(scale).observe(el('curve'));refresh();scale();
+})();
+</script>
+</body>
+</html>
+

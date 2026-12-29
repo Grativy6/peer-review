@@ -13,6 +13,10 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## One More Tick
+
+29 December 2026 · Chris Pang with Hearthline. [Play](https://grativy6.github.io/peer-review/yang-mills/one-more-tick/explore.html) · [Study map](one-more-tick/MAP.md) · [New packet](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/one-more-tick.zip). Run the Lean 4.36.0 clients separately from the original Lean 4.32.1 studies.
+
 ## Unresolved
 
 Prove a uniform Wilson estimate at the intended physical scale. For the window route, control every starting layer and cover any orthogonal complement. For the transfer route, supply the hidden cap and bound the observed residual as a form. Continuum identification, global coverage and priority remain open.

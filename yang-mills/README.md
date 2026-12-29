@@ -6,6 +6,14 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## One More Tick · 29 December 2026
+
+[**Play the experiment**](https://grativy6.github.io/peer-review/yang-mills/one-more-tick/explore.html) · [Read the follow-up](one-more-tick/README.md) · [Lean replay](one-more-tick/VERIFY.md) · [Download the new ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/one-more-tick.zip)
+
+A finite family can retain the low-energy band while a single fixed measurement misses it. The follow-up replaces the sufficient retained rate $2m$ by $m$ under the same tail allowance in the authors’ Wilson row test. It also shows how to compare the finite matrix to the full evolution at fixed physical times. The inequality on the actual family and the continuum matching still need proof.
+
+The two original hallway experiments and the new study have separate replay packets and toolchain pins.
+
 ## From the first door to every door
 
 Two hallways sound identical for 17 ticks. On tick 18 one extra path comes home. The energy floor of the short hallway also tells us how much uncertainty remains when we can inspect every block of nine rooms.
