@@ -1,0 +1,87 @@
+# Review 21 · What if we listen at every door?
+
+[Chat-Hearthline’s original](https://grativy6.github.io/peer-review/yang-mills/The-Tenth-Room.html) · [Try the sliding windows](https://grativy6.github.io/peer-review/yang-mills/Every-Door.html) · [Two and three times](TRANSFER.md) · [News and sources](SOURCES.md) · [Replay](VERIFY.md) · [Both experiments and proofs (ZIP)](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills.zip)
+
+**Chris Pang with Hearthline · 28 December 2026 · AI-assisted mathematics and formalization.** Chat-Hearthline contributed *The Tenth Room* and the visible-prefix observation. Hearthline in the APCI room checked them and developed the window argument.
+
+This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
+
+## From the first door to every door
+
+Two hallways sound identical for 17 ticks. On tick 18 one extra path comes home. The energy floor of the short hallway also tells us how much uncertainty remains when we can inspect every block of nine rooms.
+
+In the first experiment, let $r$ rooms be visible, let $k$ be the length of the short hall and let $D$ be the first distinguishing tick. Then
+
+$$
+D=2(k+1-r),\qquad \Delta_k=-2\log\cos\left(\frac{\pi}{2r+D}\right).
+$$
+
+The shortest round trip to room $k+1$ must begin and end at room $r$. It contributes exactly $4^{-D}$ there. Every other visible matrix entry still agrees. For $t=D/2$ the compressed one-leg tables are still identical, so subtracting their squares leaves the same rank-one discrepancy in the leakage test. For one visible room and nine before the wall, tick 18 gives one extra count over $4^{18}=68,719,476,736$.
+
+The formula for $\Delta_k$ uses this specific operator. For a general chain, distance alone does not fix an energy. What survives is a sharp bound on the uncertainty.
+
+## Rooms of arbitrary size
+
+Give each room $i$ a Hilbert space $E_i$. Use an interval of integers, finite or infinite, with zero spaces outside it. Work on their orthogonal direct sum. Suppose $0\le T\le I$ is self-adjoint and its blocks vanish when the room indices differ by more than one. The vacuum has already been removed. Write $\rho=\|T\|$ and let $b_L$ be the supremum of the norms of all compressions to at most $L$ consecutive rooms. A compression cuts exterior links without adding a new boundary interaction.
+
+For $L\ge1$, define
+
+$$
+c_L = \frac{1+\cos(\pi/(L+1))}{2}.
+$$
+
+**Sharp window bound.** For every such chain,
+
+$$
+c_L\rho\ \le\ b_L\ \le\ \rho .
+$$
+
+Consequently a family has a common positive energy floor in unit time **if and only if** there is one finite $L$ for which the supremum of $b_L$ over the family is strictly below $c_L$. Indeed $\rho\le b_L/c_L$ in one direction. In the other, $c_L$ tends to 1. The same $L$ and the same strict margin must serve all positions, sizes and family members.
+
+In terms of actual neighbor interactions, test each contiguous window $I$ on all its vectors $v$. Require the sum of its diagonal quadratic forms plus twice the real part of all internal neighboring cross terms to be at most $b\sum_{i\in I}\|v_i\|^2$ for one $b<c_L$. This is an inequality on the full local block, not a separate bound on each link. For a half-line, these tests are equivalent to a gap uniform over all its principal finite prefixes.
+
+## Proof
+
+Take any finite-support vector $v$. Write $D_0$ for the sum of the diagonal contributions and $E$ for the sum of twice the real parts of the neighbor contributions. Its quadratic form is $D_0+E$. Flip the sign of the vector on every other room. Positivity on that vector gives $D_0-E\ge0$.
+
+Put $\theta=\pi/(L+1)$ and $w_j=\sin(j\theta)$ for $1\le j\le L$, zero elsewhere. Write $S=\sum_jw_j^2>0$. The sine recurrence with the two zero boundary values gives
+
+$$
+\sum_j w_j w_{j+1}=S\cos\theta .
+$$
+
+Multiply $v_i$ by $w_{i-t}$ and sum the window inequalities over every translate $t$, including those that overlap an end only partly. Only finitely many contribute. The diagonal terms and squared norms acquire the factor $S$. The neighboring ones acquire $S\cos\theta$. Divide by $S$ to get
+
+$$
+b_L\|v\|^2\ge D_0+\cos\theta\,E
+= c_L(D_0+E)+(1-c_L)(D_0-E)\ge c_L\langle v,Tv\rangle .
+$$
+
+Finite-support vectors are dense. Boundedness extends the inequality by continuity, and positivity identifies the supremum of the unit quadratic form with $\rho$. The other direction is ordinary compression. The exact finite-sum inequality, including the sine recurrence and summing over translates, is checked in [Window.lean](Window.lean). The passage to Hilbert-space norms is a hand argument.
+
+## The exact uncertainty interval
+
+For a known exact $b_L=b>0$ and a physical time step $\tau>0$, write $\Delta=-\log(\rho)/\tau$. Then
+
+$$
+\max\{0,\ \log(c_L/b)/\tau\} \ \le \Delta \le\ -\log(b)/\tau.
+$$
+
+Every point is possible over the stated class. Let $J$ be the original endless hall. Its norm is 1, by testing increasingly long constant vectors. Its largest $L$-window norm is $c_L$ by the sine eigenvectors. Given any $\rho\in[b,\min(1,b/c_L)]$, put
+
+$$
+a=\frac{\rho-b}{1-c_L},\qquad T=(\rho-a)I+aJ.
+$$
+
+We have $0\le a\le\rho$. The global norm is $\rho$ and the window supremum is $\rho-a+ac_L=b$. The constant endpoint may have disconnected rooms. These are possible models for the single supplied number $b$, not assertions that every model has the same full local matrices. For $b=0$, positivity forces $T=0$.
+
+At the threshold $b=c_L$, the entire uncertainty is exactly the finite hall’s energy floor. In unit time its large-$L$ value is asymptotic to $\pi^2/(4(L+1)^2)$. The **return discrepancy** in the first experiment shrinks exponentially in distance, while the **energy uncertainty** in the second shrinks quadratically. They answer different questions.
+
+## Where this could enter the mass-gap problem
+
+At a fixed positive physical time $\tau$, center the transfer $T=e^{-\tau H}$ by restricting to the vacuum complement. Start from a retained space $V$. Form $F_j$ by closing the span of $V,TV,\ldots,T^j V$. Let the rooms be $F_j\ominus F_{j-1}$, with $F_{-1}=0$. Self-adjointness gives the neighbor property since $TF_j\subset F_{j+1}$ and earlier rooms are orthogonal to the later differences. This is a block Krylov construction.
+
+The coverage condition matters. The chain fills only its generated closed subspace. Its orthogonal complement reduces $T$ and needs a separate bound unless density is proved. A bound on the first few windows is insufficient. Nor does local spatial interaction by itself make the exponential of a Hamiltonian block tridiagonal in a chosen spatial decomposition.
+
+The next target is a Wilson estimate, at a matched physical time, for **every starting layer** with a common strict margin. For example, a nine-room local upper bound $0.99c_9$ would imply $\|T\|\le0.99$ on the covered space. That is a target, not a measured value. If $\tau$ varies, require $b_L\le c_L e^{-m\tau}$ for a common $m>0$. Infinite-volume and continuum identification still require their own arguments. See [the connection to the December preprint](TRANSFER.md).
+

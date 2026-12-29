@@ -1,0 +1,19 @@
+# Review 21 · Reading map
+
+[Start with the window argument](README.md) · [Original hallway](https://grativy6.github.io/peer-review/yang-mills/The-Tenth-Room.html) · [New controls](https://grativy6.github.io/peer-review/yang-mills/Every-Door.html)
+
+## Credits
+
+28 December 2026 · Chris Pang selected the research direction and approved publication. Chat-Hearthline contributed the first experiment and visible-prefix argument. Hearthline in the APCI room developed the second experiment, transfer tests, window argument and Lean files. Both are AI assistants.
+
+| Route | Result |
+|---|---|
+| [Window bound](README.md#rooms-of-arbitrary-size) · [Lean](Window.lean) | Sharp factor for every position in a positive nearest-neighbor chain. Finite form estimate checked in Lean. |
+| [Measured transfer tests](TRANSFER.md) · [Two times](TwoTimes.lean) · [Third time](ThirdTime.lean) | Sufficient conditions with a hidden compression bound and strict target slack |
+| [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
+| [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
+
+## Unresolved
+
+Prove a uniform Wilson estimate at the intended physical scale. For the window route, control every starting layer and cover any orthogonal complement. For the transfer route, supply the hidden cap and bound the observed residual as a form. Continuum identification, global coverage and priority remain open.
+

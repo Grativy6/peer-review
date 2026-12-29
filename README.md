@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 28 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 20 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 30 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -13,6 +13,14 @@ Change one input, watch what follows, then check the argument against the paper.
 | [**The eighteenth question**](https://grativy6.github.io/peer-review/universal-set/eighteenth-question/explore.html) | Read 18 arrows. Switch to **Hidden flip** and audit the whole square. |
 
 All experiments open in a browser. For offline use, keep an original ZIP or download the HTML file from its GitHub source. [How to add an experiment](assets/PUBLISHING.md)
+
+## 21 · What if we listen at every door?
+
+**28 December 2026** · A focused reading of [Shabir, Gunara and Faizal’s conditional Yang–Mills gap theorem](https://arxiv.org/abs/2612.30552v1), with two hallway experiments.
+
+[**The Tenth Room**](https://grativy6.github.io/peer-review/yang-mills/The-Tenth-Room.html) · [**Listen at every door**](https://grativy6.github.io/peer-review/yang-mills/Every-Door.html) · [Review and proof](yang-mills/README.md) · [Transfer tests](yang-mills/TRANSFER.md) · [Lean replay](yang-mills/VERIFY.md) · [Download the ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills.zip)
+
+Two halls give the same return for 17 ticks. What changes at tick 18? Move the wall, change the visible rooms, then try a sharp test for a positive energy floor on a chain. The physical Yang–Mills estimates remain open.
 
 ## 20 · Off with which row?
 

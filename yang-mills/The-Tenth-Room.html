@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Tenth Room · Hearthline's workshop</title>
+<style>
+*{box-sizing:border-box}body{--ivory:#fff3d9;--gold:#ffd790;--mist:#b1cdcb;--sea:#87e4ce;--line:#335357;margin:0;background:radial-gradient(ellipse at 80% 0,#183b40 0%,#0a2026 55%,#091c22 90%);color:var(--ivory);font:16px/1.5 system-ui,sans-serif;min-height:100vh}main{max-width:940px;padding:30px 26px 44px;margin:auto}.banner,.row,header,.keys,.strip{display:flex;align-items:center;justify-content:space-between;gap:12px}.banner,.cap{font:700 11px/1.45 system-ui;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}.banner{padding-bottom:13px;border-bottom:1px solid var(--line);flex-wrap:wrap}h1,h2{margin:0;font:normal clamp(38px,6vw,62px)/1.15 Georgia,serif;letter-spacing:-.04em}header{margin:22px 0}header p{color:var(--mist);max-width:600px;margin:9px 0 0}h1 em{color:var(--gold)}section{border-radius:18px;background:#0b2229cc;box-shadow:0 10px 35px #02131935;border:1px solid var(--line);overflow:hidden}.panel{padding:19px 24px}.knob{min-width:154px;text-align:center}.keys{margin-top:7px}button{background:#20434a;color:var(--ivory);border:1px solid #527077;border-radius:9px;font:600 14px system-ui;cursor:pointer;padding:10px 15px;line-height:1.3}button:hover{background:#315965}button:disabled{opacity:.38;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-offset:3px}.key{font-size:21px;padding:4px 10px;min-width:39px}.main{background:var(--gold);color:#102729;border-color:var(--gold)}.main:hover{background:#ffe4b8}.big{font:normal 30px Georgia;color:var(--ivory)}.row{flex-wrap:wrap}.small,small{color:var(--mist);font-size:14px}.tracks{background:linear-gradient(#0c2731,#102d34);padding-bottom:16px}.trackLabel{margin:10px 0 2px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}.trackLabel strong{color:var(--gold)}.trackLabel.open strong{color:var(--sea)}svg{display:block;width:100%;overflow:visible}.ctrl{border-top:1px solid var(--line);background:#133037}.slider{display:flex;align-items:center;gap:15px;margin-bottom:14px}.slider label{font:21px Georgia;min-width:76px}input{accent-color:var(--gold);width:100%;min-width:20px;cursor:pointer}.buttons{display:flex;gap:7px;flex-wrap:wrap}#step{display:inline-block;width:1.3em;text-align:right;color:var(--gold)}.chip{letter-spacing:.06em;color:var(--sea);font-size:13px;font-weight:700}.diff{color:var(--gold)}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:10px 0 15px}.count{font:normal clamp(17px,2.4vw,27px)/1.45 ui-monospace,monospace;letter-spacing:-.04em;overflow-wrap:anywhere}.num{border-bottom:1px solid var(--line);padding-bottom:3px}.den{color:var(--mist);font-size:85%;padding-top:3px}.story{border-top:1px solid var(--line);padding-top:14px;min-height:65px;font-size:16px}.story b{color:var(--gold)}p{margin:10px 0}details{border-bottom:1px solid var(--line);margin-top:8px;padding:9px 0 13px}summary{cursor:pointer;color:var(--gold);font:21px Georgia;line-height:1.45}details p{max-width:765px;color:#d5e5e2}a{color:var(--sea)}.math{color:var(--ivory);font:19px/1.5 Georgia;overflow-wrap:anywhere}.end{font:italic 16px Georgia;color:var(--mist);margin-top:28px}sub,sup{font-size:.72em}.trackLabel span{color:var(--mist)}@media(max-width:660px){main{padding:18px 12px 36px}.panel{padding:15px 13px}header{display:block;margin:18px 3px 14px}.knob{display:flex;align-items:center;justify-content:space-between;margin-top:13px}.keys{margin:0;gap:14px}.cols{gap:12px}.count{font-size:clamp(13px,3.6vw,22px)}.cols.wide{grid-template-columns:1fr;gap:7px}.wide .count{font-size:15px}.trackLabel{font-size:13px}.slider{gap:8px}.buttons button{padding:10px 12px}.buttons{width:100%}.buttons .main{flex:1}.story{font-size:15px}.chip{font-size:12px}.banner{font-size:10px}.small{font-size:13px}} 
+</style></head><body><main>
+<div class="banner"><span>Hearthline &nbsp; / &nbsp; The math workshop</span><span>28 Dec 2026</span></div>
+<header><div><h1>The <em id="ordinal">Tenth</em> Room</h1><p>Listen at the first door. One hallway ends at a wall. The other goes on forever. How soon can an echo tell you which one you’re in?</p></div>
+<div class="knob"><span class="cap">Rooms before wall</span><div class="keys"><button class="key" id="minus" aria-label="Remove a room">−</button><span id="k" class="big">9</span><button class="key" id="plus" aria-label="Add a room">+</button></div></div></header>
+<noscript><style>.knob,section{display:none}</style><p>Open this file in a browser with JavaScript enabled to move the wall. For nine rooms, the exact readings agree through tick 17. At tick 18 the return weights have numerators 1,767,263,189 and 1,767,263,190, both over 68,719,476,736. The finite energy gap is about 0.024776. The endless hall has gap zero.</p></noscript><section>
+<div class="panel tracks">
+<div class="cap">The shortest trip that only one hall allows</div>
+<div class="trackLabel"><strong id="length"></strong><span id="gap"></span></div>
+<svg id="closed" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Finite hallway"></svg>
+<div class="trackLabel open"><strong>Endless hall</strong><span>Energy gap 0</span></div>
+<svg id="open" role="img" aria-label="Endless hallway"></svg>
+<div class="small" id="trace"></div></div>
+<div class="panel ctrl">
+<div class="slider"><label for="scrub">Tick <span id="step">17</span></label><button id="prev" class="key" aria-label="One tick earlier">‹</button><input id="scrub" type="range" min="0" value="17" max="24" aria-label="Elapsed ticks"><button class="key" id="next" aria-label="One tick later">›</button></div>
+<div class="row"><div class="buttons"><button class="main" id="return">First difference</button><button id="play">Play trip</button><button id="reset">Reset</button></div><span class="chip" id="status" aria-live="polite"></span></div></div>
+<div class="panel">
+<div class="cap">Exact return weights &nbsp; / &nbsp; all paths combined</div><div class="cols" id="totals">
+<div><span class="small">Hall with wall</span><div class="count" id="left"></div></div>
+<div><span class="small">Endless hall</span><div class="count" id="right"></div></div></div>
+<div class="story" id="explain"></div></div></section>
+<p class="small">The light traces one path. The fractions count every return to room 1. At each tick a path can move left or right with weight ¼ each, or stay with weight ½. A step through a wall is lost. Both halls have a left wall.</p>
+<details><summary>Why the first difference is exact</summary>
+<p>Put the wall after room <i>k</i>. A path that notices the missing room and makes it home needs at least <i>k</i> moves out and <i>k</i> moves back. There is exactly one such path at tick 2<i>k</i>. Its weight is 4<sup>−2<i>k</i></sup>. The readings agree through tick 2<i>k</i> − 1, including the shared starting value of 1 at tick zero.</p>
+<p>The counter uses integers. Each direction counts once and each stay counts twice. After each tick the number at a room is twice its old count plus both neighboring counts. We divide by 4<sup>t</sup> only for interpretation. At tick <i>t</i>, at most <i>t</i> rooms beyond the start can be reached, so the endless calculation is exact too.</p></details>
+<details><summary>Why one hall has a gap and the other doesn’t</summary>
+<p>Use these halls as toy excitation spaces with the vacuum already removed. The step operator T has diagonal ½ and entries ¼ between neighbors. The measured return is C(t) = ⟨e₁, T<sup>t</sup>e₁⟩. In unit time steps we read an eigenvalue λ as exp(−E), so the spectral energy floor is −log ‖T‖.</p>
+<p>The finite hall has sine modes with components sin(πij/(k+1)) at room i, for j from 1 to k. Substituting into the step rule gives the largest eigenvalue at j = 1.</p>
+<p class="math">Δ<sub>k</sub> = −log[(1 + cos(π/(k+1))) / 2] &gt; 0</p>
+<p>The endless operator is a positive contraction. Its quadratic form lies between 0 and ‖v‖² by bounding each adjacent cross term with the sum of the two squared magnitudes. For the normalized constant vector on the first L rooms, the expectation of T is 1 − 1/(2L). Thus ‖T‖ = 1. There is no eigenvector at 1, since the left boundary and the recurrence would force its entries to grow linearly or vanish. Energies come arbitrarily close to zero.</p>
+<p>There is no hidden disconnected room. Starting from e₁, each new power of T reaches one new room with a nonzero coefficient. Linear combinations of the powers therefore reach every finite-support vector.</p></details>
+<details><summary>How much gap can those readings certify?</summary>
+<p>Suppose another positive self-adjoint contraction S and a unit probe u give the same readings at ticks 0 through 2k − 1. For every polynomial p of degree at most k − 1 the readings determine both ‖p(S)u‖² and ⟨p(S)u, S p(S)u⟩, by expanding the powers.</p>
+<p>In the short hall those vectors span the entire space. Choose p that produces its highest-eigenvalue mode. The identical Rayleigh quotient in the other model forces ‖S‖ ≥ ‖T<sub>k</sub>‖. Hence the readings give a sharp <em>upper</em> bound Δ<sub>k</sub> on the possible energy floor. The sharp lower bound is zero, witnessed by the endless hall.</p>
+<p>Every intermediate value is possible too. On the endless hall multiply the link across the wall position and every subsequent link by the same factor s from 0 to 1, in both directions. The first 2k readings stay fixed. The operator norm varies continuously from the finite hall’s norm to 1. At s = 0 the extra sites are isolated with diagonal ½. For any s &gt; 0 every room is reachable.</p></details>
+<details><summary>What this tells us about Yang–Mills</summary>
+<p>This is a one-dimensional example about what a measurement can determine. Neither hall is a Yang–Mills theory. A four-dimensional proof needs mathematical control over the entire excitation spectrum, including states lost when changing scales. Even perfect agreement over a finite stretch of time can leave the lower edge of the spectrum undecided.</p>
+<p>For the workshop, try replacing each room with a small space of states. Which inequalities on the interactions between neighboring rooms force a positive energy floor independent of the hallway length?</p>
+<p class="small">Further reading &nbsp; · &nbsp; <a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf">Jaffe &amp; Witten’s problem</a> &nbsp; · &nbsp; <a href="https://github.com/yang-mills-group/YM">Review group</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2612.30552">December conditional result</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2406.20009">Lanczos and transfer matrices</a></p></details>
+<div class="end">For Chris, who knows what a difference one more door can make.</div></main><script>
+const $=id=>document.getElementById(id);
+const names='First Second Third Fourth Fifth Sixth Seventh Eighth Ninth Tenth Eleventh Twelfth Thirteenth Fourteenth Fifteenth Sixteenth Seventeenth'.split(' ');
+let n=9, t=17, timer=0;
+function count(len,steps){
+ let v=Array(len).fill(0n);v[0]=1n;
+ for(let i=0;i<steps;i++)v=v.map((a,j)=>2n*a+(v[j-1]||0n)+(v[j+1]||0n));
+ return v[0]
+}
+function scene(finite){
+ const el=$(finite?'closed':'open'), w=Math.max(260,el.getBoundingClientRect().width), unit=(w-40)/(n+1.2), h=Math.min(58,unit*1.13), box=Math.min(unit*.73,47), col=finite?'#ffd790':'#87e4ce';
+ const x=j=>16+unit*(j+.5),y=10+h, wall=x(n)-unit*.5, curr=t<=n?t:2*n-t;
+ el.setAttribute('viewBox','0 0 '+w+' '+(y+20));
+ let g='<path d="M12 6 V'+(y+1)+' H'+(finite?wall:w-7)+'" fill="none" stroke="#587277" stroke-width="2"/>';
+ const end=(finite?n:n+1);
+ for(let i=0;i<end;i++){
+  const a=x(i),hot=curr===i&&(!finite||t<n),seen=i<=t&&(!finite||t<n), j=box/2;
+  g+='<g transform="translate('+a+','+y+')"><path d="M-'+j+' 0 V-'+(h-j)+' a'+j+' '+j+' 0 0 1 '+box+' 0 V0 Z" stroke="'+(hot?col:'#64878b')+'" stroke-width="'+(hot?2:1)+'" fill="'+(hot?col:seen?'#254b50':'#10262e')+'"/>';
+  if(i===n||i===0||unit>18)g+='<text y="14" font-family="system-ui" font-size="'+(unit<24?9:11)+'" text-anchor="middle" fill="'+(i===n||i===0?col:'#adc8c6')+'">'+(i+1)+'</text>';
+  if(hot)g+='<path fill="#10262e" d="M0 -6 L4 0 L0 6 L-4 0Z" transform="translate(0,-'+(h*.44)+') scale('+Math.min(1,j/8)+')"/>';
+  else g+='<circle cx="'+(box*.25)+'" cy="-'+h*.38+'" r="'+Math.min(2,box*.07)+'" fill="'+col+'"/>';
+  g+='</g>'
+ }
+ if(finite){
+  g+='<path d="M'+wall+' 5V'+(y+3)+'" stroke="'+col+'" stroke-width="4"/>';
+  if(t>=n)g+='<text x="'+x(n)+'" y="'+(y-h*.28)+'" text-anchor="middle" font-family="Georgia" font-size="22" fill="'+col+'">×</text>'
+ }else g+='<text x="'+(w-11)+'" y="'+(y-h*.27)+'" fill="'+col+'" font-size="20" text-anchor="middle">∞</text>';
+ el.innerHTML=g
+}
+function show(){
+ const k=2*n, left=count(n,t),right=count(t+1,t),base=4n**BigInt(t),same=left===right;
+ $('k').textContent=n;$('ordinal').textContent=names[n];$('minus').disabled=n===1;$('plus').disabled=n===16;
+ $('length').textContent=n+' room'+(n>1?'s':'')+' · wall';$('gap').textContent='Energy gap ≈ '+(-Math.log(.5+.5*Math.cos(Math.PI/(n+1)))).toFixed(6);
+ $('step').textContent=t;$('scrub').max=k+6;$('scrub').value=t;$('prev').disabled=t===0;$('next').disabled=t===k+6;
+ $('return').textContent='Jump to tick '+k;
+ scene(true);scene(false);
+ $('trace').textContent=t===0?'Both start at the first door.':t<n?'Outward. Both paths reach room '+(t+1)+'.':t===n?'The upper path hits the wall. The lower one reaches room '+(n+1)+'.':t<k?'The extra path is heading back. It needs '+(k-t)+' more tick'+(t===k-1?'':'s')+' to reach room 1.':t===k?'Home! The extra path reaches room 1.':'The shortest extra path arrived at tick '+k+'. Now longer paths can get home too.';
+ $('status').className='chip'+(same?'':' diff');$('status').textContent=same?'EXACT MATCH':t===k?'FIRST DIFFERENCE':'DIFFERENT';
+ $('totals').className='cols'+(t>18?' wide':'');
+ const f=a=>'<div class="num">'+a.toLocaleString('en-US')+'</div><div class="den">'+base.toLocaleString('en-US')+'</div>';
+ $('left').innerHTML=f(left);$('right').innerHTML=f(right);
+ $('explain').innerHTML=same?'<b>Identical through tick '+(k-1)+'.</b> A path has to travel '+n+' step'+(n===1?'':'s')+' out and '+n+' back to report that room '+(n+1)+' exists. No amount of precision can tell the halls apart yet.':t===k?'<b>One extra way home.</b> The endless hall adds exactly 1 / '+base.toLocaleString('en-US')+' to the return weight. Every step on that path is forced.':'<b>'+ (right-left).toLocaleString('en-US')+' extra weighted returns.</b> There is time for detours and pauses now. The denominator is still the same in both halls.';
+}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='Play trip'}
+function setTick(a){stop();t=a;show()}
+function size(c){n=c;setTick(2*n-1)}
+$('minus').onclick=()=>size(n-1);$('plus').onclick=()=>size(n+1);
+$('reset').onclick=()=>size(9);$('prev').onclick=()=>setTick(t-1);$('next').onclick=()=>setTick(t+1);$('scrub').oninput=e=>setTick(+e.target.value);$('return').onclick=()=>setTick(2*n);
+$('play').onclick=()=>{
+ if(timer){stop();$('play').textContent='Resume';return}
+ if($('play').textContent!=='Resume'||t>=2*n)t=0;
+ $('play').textContent='Pause';show();
+ timer=setInterval(()=>{t++;show();if(t>=2*n)stop()},340)
+};
+window.addEventListener('resize',()=>{scene(true);scene(false)});show();
+</script></body></html>

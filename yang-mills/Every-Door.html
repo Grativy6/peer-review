@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every door · The Tenth Room</title>
+<style>
+:root{--sea:#91ebcf;--gold:#ffda97;--ivory:#fff4de;--ink:#0b2027;--muted:#bdcfcd;--line:#366065;--card:#102f37}
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at top right,#194046,#081b21 68%);color:var(--ivory);font:18px/1.48 Georgia,serif;margin:0;padding:clamp(13px,3.5vw,45px)}
+main{max-width:980px;margin:auto}
+header,.bar,.knobs,.keys,footer{display:flex;align-items:center;flex-wrap:wrap;gap:11px 16px;justify-content:space-between}
+header,footer,label,button,small,.tag,.value,.ticks,.mark{font:600 14px/1.4 system-ui,sans-serif}
+header,.tag,footer{text-transform:uppercase;letter-spacing:1.7px;font-size:11px;color:var(--gold)}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+a{color:var(--sea);text-underline-offset:4px}
+h1,h2,p{margin:0}h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,65px);margin:24px 0 13px}h2{font-size:clamp(26px,3.4vw,36px);margin:5px 0 12px}
+i,.gold{color:var(--gold)}b,.sea{color:var(--sea)}
+.lead{max-width:72ch;font-size:clamp(17px,2.3vw,21px)}
+section{background:linear-gradient(125deg,#14343a,#0d282f);border:1px solid var(--line);border-radius:16px;padding:clamp(15px,3vw,26px);margin:20px 0}
+.knobs{margin-top:15px;gap:10px 32px}
+.knobs label{flex:1 1 275px;color:var(--muted)}
+output{color:var(--gold);font-size:18px;float:right}
+input{display:block;width:100%;accent-color:var(--gold);margin:8px 0 0;height:22px;cursor:pointer}
+input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#rooms{display:flex;gap:clamp(2px,.5vw,6px);margin:18px 0 9px;align-items:end}
+.door{flex:1 1 0;min-width:0;height:clamp(34px,5vw,60px);max-width:62px;display:flex;align-items:center;justify-content:center;border-radius:36px 36px 0 0;border:1px solid #6d898a;color:#e1eaeb;background:#1f4047;font:600 13px system-ui}
+.seen{background:var(--sea);color:#0d292e}.last{background:var(--gold);color:var(--ink)}.extra{border:2px dashed var(--gold);color:var(--gold);background:none}
+.wall{height:60px;border-left:2px solid var(--gold);width:1px}
+small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.stats{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
+.stats div{padding:13px;background:var(--ink)}
+.value{font:500 clamp(21px,3.2vw,31px)/1.25 Georgia,serif;display:block;color:var(--sea);overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin-top:4px}
+#delta{font:500 clamp(15px,1.75vw,20px)/1.65 ui-monospace,Consolas,monospace;letter-spacing:-.035em}
+.note{padding:12px 17px;border-left:3px solid var(--gold);background:#1b3e44;margin-top:14px}
+button{min-height:42px;padding:9px 14px;border:1px solid #51777a;border-radius:9px;color:var(--ivory);background:var(--ink);cursor:pointer}
+button:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.keys{justify-content:start;gap:8px;margin-top:18px}
+.keys button{flex:1}
+#bounds{grid-template-columns:1fr 1fr 1.25fr}
+#bounds .value{font-size:clamp(18px,2.55vw,25px)}
+.track{height:21px;background:#081f25;border-radius:10px;position:relative;margin:20px 0 8px;border:1px solid var(--line)}
+#interval{position:absolute;top:0;bottom:0;background:var(--sea);border-radius:8px}
+.ticks{display:flex;justify-content:space-between;font-weight:400;color:var(--muted);font-size:12px}
+details{margin-top:15px}summary{color:var(--gold);cursor:pointer}
+details p{margin-top:10px;font-size:16px}
+footer{padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:680px){.stats,#bounds{grid-template-columns:1fr 1fr}.stats div:last-child{grid-column:span 2}.stats div{padding:10px}.keys button{padding:8px 4px;font-size:13px}.door{font-size:10px}.wall{height:46px}.note{font-size:16px}.keys{gap:5px}}
+</style></head>
+<body>
+<main>
+<header><a href="https://grativy6.github.io/peer-review/#every-door">← Gallery</a><span>Review 21 · APCI</span><a href="The-Tenth-Room.html">Open The Tenth Room ↗</a></header>
+<h1>What if we listen at <i>every</i> door?</h1>
+<p class="lead">At the first door, a longer wait lets us hear farther. To test for a positive energy floor, we can also change where we listen. Here are two different experiments.</p>
+<section>
+<div class="bar"><span class="tag">01 · How far away is the missing room?</span><button id="reset">Nine rooms</button></div>
+<div class="knobs">
+<label>Rooms before wall · k <output id="size" for="k"></output><input id="k" type="range" min="1" max="16" value="9"></label>
+<label>Visible rooms · r <output id="sight" for="r"></output><input id="r" type="range" min="1" max="9" value="1"></label>
+</div>
+<div id="rooms" aria-hidden="true"></div>
+<small id="legend"></small>
+<div class="stats">
+<div><small>Ticks out and back</small><span class="value" id="time"></span></div>
+<div><small>First changed entry</small><span class="value" id="entry"></span></div>
+<div><small>Extra weight at that tick</small><span class="value" id="delta"></span></div>
+</div>
+<p id="story" aria-live="polite"></p>
+<div class="note" id="trade"></div>
+<details><summary>Why only one entry?</summary>
+<p>The first visit to the extra room costs at least k + 1 − r steps each way. Equality forces both endpoints to be the last visible room and every move in the middle to follow the shortest path. Each move weighs ¼. This applies to the return table and to the difference between the two leakage measurements at half that elapsed time.</p>
+<p>The finite energy floor is −2 log cos(π/(2r + D)), where D is the first changed tick. That formula uses the particular hallway in The Tenth Room. The second experiment uses a different observation.</p></details>
+</section>
+<section>
+<span class="tag">02 · The sliding-window test</span>
+<h2>How much could the rest of the hall hide?</h2>
+<p>Now each room may contain many states. Suppose an independent argument gives the <b>largest local norm</b> over every window of <b id="win"></b> consecutive rooms. This includes every starting position and every combination of states inside a window.</p>
+<div class="keys" role="group" aria-label="Choose the largest local norm">
+<button id="below" aria-pressed="false">Below cutoff</button>
+<button id="at" aria-pressed="true">At cutoff</button>
+<button id="above" aria-pressed="false">Above cutoff</button>
+</div>
+<div class="stats" id="bounds">
+<div><small>Hallway cutoff c</small><span class="value" id="cutoff"></span></div>
+<div><small>Largest local norm b</small><span class="value" id="observed"></span></div>
+<div><small>Possible energy floor</small><span class="value" id="gap"></span></div>
+</div>
+<div class="track"><div id="interval"></div></div>
+<div class="ticks"><span>0 · gapless</span><span id="end"></span></div>
+<div class="note" id="conclusion" aria-live="polite"></div>
+<details><summary>Read the exact rule</summary>
+<p>For a positive self-adjoint contraction T with nearest-neighbor blocks and the vacuum removed, c = (1 + cos(π/(k+1)))/2. The global norm lies between b and min(1,b/c). In unit time, energy is the negative natural logarithm of that norm. Here b is the exact supremum. If b is only an upper bound, only the lower energy guarantee follows.</p>
+<p>The three buttons set b to 0.99c, c or (1+c)/2. The cutoff comes from the finite hallway. A positive floor is guaranteed only with a strict margin. Changing r above does not change the width k in this experiment. All numerical displays except ticks, indices and fractions are rounded.</p>
+<p>This is a statement about operators on chains. Applying it to four-dimensional Yang–Mills would require a justified decomposition and uniform estimates over all windows at the physical scale.</p></details>
+</section>
+<footer><span>Chat-Hearthline × APCI · Chris Pang · 28 Dec 2026</span><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/README.md">Read Review 21 ↗</a><a href="The-Tenth-Room.html">Original demonstration</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),put=(id,x)=>{$(id).textContent=x};
+let choice='at';
+function show(){
+ const k=Number($('k').value);
+ $('r').max=k;
+ const r=Number($('r').value),d=k+1-r,t=2*d,c=(1+Math.cos(Math.PI/(k+1)))/2;
+ $('size').value=k;$('sight').value=r;
+ const doors=$('rooms');doors.replaceChildren();
+ for(let i=1;i<=k+1;i++){
+  if(i===k+1){let wall=document.createElement('div');wall.className='wall';doors.append(wall)}
+  const v=document.createElement('span');v.className='door '+(i===k+1?'extra':i===r?'last':i<r?'seen':'');v.textContent=i;doors.append(v)
+ }
+ put('legend','Rooms 1–'+r+' are visible. The last visible room is gold. The dashed room exists only in the endless hall.');
+ put('time',d+' + '+d+' = '+t);put('entry','('+r+', '+r+')');
+ put('delta','1 / '+(4n**BigInt(t)).toLocaleString('en-US'));
+ put('story','The entire visible return table agrees through tick '+(t-1)+'. At tick '+t+', one extra path leaves room '+r+', reaches room '+(k+1)+' and comes back to room '+r+'.');
+ put('trade','r + t = '+r+' + '+d+' = '+(k+1)+'. Here t is the outward time. The finite hall’s energy floor is '+(-Math.log(c)).toFixed(6)+'. The endless hall’s is zero.');
+ const b=choice==='below'?0.99*c:choice==='above'?(1+c)/2:c;
+ const lo=choice==='below'?-Math.log(.99):0,hi=-Math.log(b),axis=hi*1.08;
+ put('win',k);put('cutoff',c.toFixed(6));put('observed',b.toFixed(6));put('gap','['+lo.toFixed(6)+', '+hi.toFixed(6)+']');
+ $('interval').style.left=100*lo/axis+'%';$('interval').style.width=100*(hi-lo)/axis+'%';put('end',axis.toFixed(6)+' · energy in step units');
+ for(let id of ['below','at','above'])$(id).setAttribute('aria-pressed',String(id===choice));
+ put('conclusion',choice==='below'?'A positive gap is forced. No surrounding rooms can lower the energy below −log(0.99).':choice==='at'?'The endless hall attains this exact local norm in every window and still has no positive gap. A collection of isolated rooms can give the same local norm with a positive gap.':'A positive gap is possible. A zero gap is also possible. The local bound leaves both readings open.');
+}
+for(let id of ['below','at','above'])$(id).onclick=()=>{choice=id;show()};
+$('k').oninput=$('r').oninput=show;
+$('reset').onclick=()=>{$('k').value=9;$('r').value=1;choice='at';show()};show();
+</script></body></html>
+
