@@ -13,6 +13,10 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## Six Routes Around a Box
+
+29 December 2026 · Chris Pang with Hearthline. [Experiment](https://grativy6.github.io/peer-review/yang-mills/six-routes/explore.html) · [Lean result](six-routes/SixConclusion.lean#L80) · [Study map](six-routes/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/six-routes.zip). An untuned winding obstruction, a separate sufficient movement test and a Gaussian timing control.
+
 ## The Other Triangle
 
 29 December 2026 · Chris Pang with Hearthline. [Experiment](https://grativy6.github.io/peer-review/yang-mills/the-other-triangle/explore.html) · [Lean result](the-other-triangle/PairTorus.lean#L33) · [Map](the-other-triangle/MAP.md) · [Earlier papers](the-other-triangle/EARLY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-other-triangle.zip). Strong-coupling example and conditional continuum criterion. See the proof boundary before applying the theorem.

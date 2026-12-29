@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six Routes Around a Box · Chris Pang · Wilson lattice in Lean</title>
+<style>
+:root{--txt:#152f39;--paper:#fffaf0;--green:#126251;--line:#cec7b5;--mono:'Cascadia Mono',Consolas,monospace;--orange:#a44b22}*{box-sizing:border-box}body{font:18px/1.45 Georgia,serif;color:var(--txt);background:#eceadd;margin:0}main{max-width:1024px;margin:22px auto;background:var(--paper);padding:25px 32px;box-shadow:0 8px 40px #132b321c}a{color:var(--green);text-underline-offset:3px}nav,.row,footer,.controls,.panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}nav,footer,.tiny,.controls,.lab,.row{font:600 13px/1.4 var(--mono)}nav,footer{text-transform:uppercase;letter-spacing:.05em;border-bottom:3px double var(--txt);padding:7px 0}footer{border-top:3px double var(--txt);border-bottom:0;margin-top:20px}h1,h2,p{margin:0}h1{font:normal clamp(38px,5.6vw,66px)/1.1 Georgia;letter-spacing:-.045em;margin:21px 0 8px}h2{font-size:27px;font-weight:400;letter-spacing:-.03em;line-height:1.17;margin:0 0 10px}p{max-width:76ch;margin-bottom:12px}.lab{display:block;color:#8b471d;margin-bottom:7px;letter-spacing:.05em;text-transform:uppercase;font-size:12px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin:20px 0 27px}.board,article{background:#f4efdf;border:1px solid var(--line);border-radius:6px;padding:15px}.table{display:grid;grid-template-columns:0.65fr repeat(6,1fr);gap:4px;font:600 14px var(--mono);margin-bottom:10px}.table span{display:flex;align-items:center;justify-content:center;min-height:28px}.cell{aspect-ratio:1;display:block;border:none;border-radius:4px;cursor:pointer;font:600 15px var(--mono);padding:0;color:#152f39}.cell.zero{background:#fffdf7;box-shadow:inset 0 0 0 1px #d8d4c6}.cell.self{background:#dbd9ce;color:#63635f;cursor:default}.cell.pos{background:#196951;color:white}.cell.neg{background:#ad4c2a;color:white}.cell.old{outline:2px dotted #182c36;outline-offset:-5px}.cell.chosen{outline:3px solid #dda018;outline-offset:-3px}.legend{font:13px/1.4 var(--mono)}button:not(.cell),select{font:600 13px/1.3 var(--mono);padding:8px 9px;color:inherit;border:1px solid var(--txt);border-radius:4px;background:#fffdf7;cursor:pointer}button:hover{filter:brightness(.91)}select{min-width:57px}.controls{margin:8px 0 15px}.controls label{display:flex;align-items:center;gap:5px}.right{background:var(--txt);color:#fffaf0;border-radius:6px;padding:15px 18px;margin:11px 0}.right p{font-size:16px;margin-top:8px;margin-bottom:0}.data{font:normal 32px/1.2 var(--mono);letter-spacing:-.04em;color:#ffcb71}output{font-variant-numeric:tabular-nums}.small{font-size:16px}.note{color:#3f5559}.stripe{background:#f2e6d4;padding:12px 15px;border-left:4px solid var(--orange);margin:13px 0;font-size:16px}.panel{border-top:2px solid var(--txt);padding-top:20px}.panel>p{margin-bottom:0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 12px}article strong{display:block;font:normal 33px/1.3 Georgia;letter-spacing:-.02em;color:var(--green);margin-top:5px}.slider{display:block;margin:13px 0 10px;width:100%;accent-color:var(--green);cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #df741a;outline-offset:2px}.rule{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}.bar{background:#dfdccd;height:10px;margin:6px 0 15px;border-radius:3px}.bar i{height:100%;display:block;background:#19705b;border-radius:3px}.bar i#fixedBar{background:#b9542e}.small.last{margin:0}
+@media(max-width:800px){main{padding:18px 16px;margin:0}.cols{grid-template-columns:1fr;gap:15px}.board{max-width:460px;width:100%;margin:auto}.controls{justify-content:flex-start}.table{gap:3px}nav,footer,.lab,.tiny,.legend,.row{font-size:12px}.cell{font-size:13px}.data{font-size:27px}.stats{gap:6px}article{padding:10px}article strong{font-size:27px}}@media(max-width:430px){.board{padding:10px}.controls{gap:8px}.table,.cell{font-size:12px}.controls button{font-size:12px}body{font-size:17px}h2{font-size:25px}.stats strong{font-size:25px}.cell.old{outline-offset:-3px}}
+</style>
+<main>
+<nav><a href="https://grativy6.github.io/peer-review/#six-routes">← Gallery</a><span>REVIEW 21 · CHRIS PANG</span><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/six-routes/README.md">Read the result</a></nav>
+<h1>Six Routes Around a Box</h1>
+<p class="tiny"><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/six-routes/SixConclusion.lean#L80">Wilson lattice obstruction in Lean ↗</a> &nbsp;·&nbsp; <a href="https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/six-routes.zip">Proof ZIP</a></p>
+<p>Start at a corner of a periodic box. Walk around it in the <i>A</i>, <i>B</i> or <i>C</i> direction. You come back to the same place, carrying a rotation. What can stay hidden from three readings?</p>
+<div class="cols">
+<div class="board"><div class="table" id="matrix" aria-label="Pair comparisons"></div>
+<div class="legend">Green · positive &nbsp; Rust · negative<br>Dotted · original three &nbsp; Gold · selected</div></div>
+<div>
+<span class="lab">01 / Change the rotations</span>
+<div class="controls" id="rotations"></div>
+<div class="controls"><button id="start">Three zeros</button><button id="half">Half entries</button><button id="flat">All identity</button></div>
+<p class="small" id="triplet"></p>
+<div class="right" aria-live="polite"><div class="data" id="reading"></div><p id="interpret"></p></div>
+<div class="row"><span>Flip one seam</span><div><button class="flip" data-i="0">A</button> <button class="flip" data-i="1">B</button> <button class="flip" data-i="2">C</button></div></div>
+<div class="stripe" id="total"></div>
+<p class="small last">Each cell is the real overlap of two unit quaternions. A seam flip changes selected signs, leaving every square unchanged. Choose any off-diagonal cell to see which flips matter.</p>
+</div></div>
+<p class="small note">This is an exact finite selection of SU(2) rotations. It illustrates the geometry, without sampling a Wilson law. The proof covers all rotations. It selects one fixed pair after averaging over the law.</p>
+<div class="panel"><div><span class="lab">02 / A deliberately untuned sequence</span><h2>How big must the bill get?</h2></div>
+<div class="tiny">Index n = <output id="index"></output></div></div>
+<input id="n" aria-label="Index n, logarithmic scale" type="range" class="slider" min="0" max="30" value="10">
+<p class="small">Set a = 1/n, N = n² links per side, β = n⁶. The physical side is n. The two bounds below are consequences of the theorem on the same transfer.</p>
+<div class="stats">
+<article><span class="tiny">Scaled cost aβC</span><strong id="bill"></strong><span class="small">for the selected winding signal</span></article>
+<article><span class="tiny">Lowest positive energy</span><strong id="edge"></strong><span class="small">for the whole centered sector</span></article>
+</div>
+<p class="small note">Directed bounds rounded outwards. This family does not determine the behavior of local signals along a physically tuned limit. In fact these winding signals are invisible to the ordinary plaquette words.</p>
+<div class="cols rule">
+<div>
+<span class="lab">03 / Test the update clock</span><h2>One full turn looks like no motion</h2>
+<p class="small">Now switch to a Gaussian oscillator pair with known rate 1 in the fine-spacing limit. Watch the squared motion of the first coordinate. Randomizing the flight time can expose a signal that an unlucky fixed duration misses.</p>
+<div class="row"><label for="t">RMS time in periods</label><output id="period"></output></div>
+<input type="range" class="slider" id="t" min="1" max="200" value="100" aria-label="Flight time in hundredths of a period">
+</div><div>
+<div class="row"><span>Fixed time</span><output id="fixed"></output></div><div class="bar"><i id="fixedBar"></i></div>
+<div class="row"><span>Random time · same RMS</span><output id="random"></output></div><div class="bar"><i id="randomBar"></i></div>
+<p class="small last">The random duration is uniform from zero to √3 times the fixed duration. Both have the same root mean square (RMS) duration. This is a calibration of the proposed test.</p></div></div>
+<footer><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/six-routes/WINDING.md">The obstruction</a><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/six-routes/UPDATE.md">The positive test</a><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/six-routes/VERIFY.md">Lean replay</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const g=[[2,0,0,0],[0,2,0,0],[0,0,2,0],[0,0,0,2]],labels=["1","i","j","k"];
+for(let i=0;i<4;i++){g.push(g[i].map(x=>-x));labels.push("−"+labels[i])}
+for(let i=0;i<16;i++){let x=[0,1,2,3].map(k=>((i>>k)&1)?1:-1);g.push(x);labels.push(x.map(a=>a===1?"+":"−").join("")+"/2")}
+const names=["1","A","B","C","AB","AC"],bits=[0,1,2,4,3,5];
+function mul([a,b,c,d],[e,f,h,k]){return [a*e-b*f-c*h-d*k,a*f+b*e+c*k-d*h,a*h-b*k+c*e+d*f,a*k+b*h-c*f+d*e].map(x=>x/2)}
+function dot(x,y){return x.reduce((s,u,i)=>s+u*y[i],0)/4}
+for(const id of ["A","B","C"]){const l=document.createElement("label"),s=document.createElement("select");l.textContent=id;s.id=id;labels.forEach((name,i)=>s.add(new Option(name,i)));l.append(s);el("rotations").append(l);s.onchange=draw}
+let pair=[3,4];
+function set(x,y,z){[el("A").value,el("B").value,el("C").value]=[x,y,z];pair=[3,4];draw()}
+function val(a){return a===0?"0":a===1?"+1":a===-1?"−1":a===.5?"+½":"−½"}
+function draw(){
+ const [a,b,c]=["A","B","C"].map(k=>g[+el(k).value]),v=[g[0],a,b,c,mul(a,b),mul(a,c)];
+ const grid=el("matrix");grid.replaceChildren();let total=0;
+ for(const s of ["",...names]){const q=document.createElement("span");q.textContent=s;grid.append(q)}
+ v.forEach((x,i)=>{
+  const h=document.createElement("span");h.textContent=names[i];grid.append(h);
+  v.forEach((y,j)=>{
+   const t=dot(x,y),btn=document.createElement("button"),same=i===j;
+   if(i<j)total+=t*t;
+   const match=(i===pair[0]&&j===pair[1])||(j===pair[0]&&i===pair[1]);
+   const old=[1,2,4].includes(i+j)&&i*j===0;
+   btn.textContent=same?"·":val(t);btn.disabled=same;
+   btn.className="cell "+(same?"self":t===0?"zero":t>0?"pos":"neg")+(match?" chosen":old?" old":"");
+   btn.setAttribute("aria-label",names[i]+" and "+names[j]+" overlap "+t);
+   btn.onclick=()=>{pair=[i,j];draw();el("matrix").querySelectorAll("button")[6*i+j].focus({preventScroll:true})};
+   grid.append(btn)
+  })
+ });
+ let [i,j]=pair,t=dot(v[i],v[j]);
+ let flips=["A","B","C"].filter((_,k)=>(bits[i]^bits[j])&(1<<k));
+ el("reading").textContent=names[i]+" vs "+names[j]+"  →  "+val(t);
+ el("triplet").textContent="First readings · A = "+val(dot(a,g[0]))+", B = "+val(dot(b,g[0]))+", AB = "+val(dot(v[4],g[0]))+".";
+ el("interpret").textContent="Squared signal "+t*t+". Sign reversed by "+flips.join(" or ")+"."+(!t?" Zero stays zero.":"");
+ el("total").textContent="Sum of 15 squares · "+total+"  (guaranteed ≥ 1.5)";
+}
+document.querySelectorAll(".flip").forEach(btn=>btn.onclick=()=>{const s=el(btn.textContent),x=g[+s.value];s.value=g.findIndex(y=>dot(x,y)===-1);draw()});
+el("start").onclick=()=>set(1,2,3);el("half").onclick=()=>set(9,13,14);el("flat").onclick=()=>set(0,0,0);
+function scale(){
+ const n=Math.round(120000*10**(+el("n").value/10));
+ el("index").textContent=n.toLocaleString("en-US");
+ const N=BigInt(n);
+ const down=(N*N-60000n)*10000n/(60000n*N);
+ const up=(120000n*10000n+N-1n)/N;
+ el("bill").textContent="≥ "+(Number(down)/1e4).toFixed(4);
+ el("edge").textContent="≤ "+(Number(up)/1e4).toFixed(4)
+}
+function clock(){
+ const periods=el("t").value/100,w=2*Math.PI*periods;
+ el("period").textContent=periods.toFixed(2);
+ for(let [key,z] of [["fixed",2*(1-Math.cos(w))],["random",2*(1-Math.sin(Math.sqrt(3)*w)/(Math.sqrt(3)*w))]]){
+ el(key).textContent=z.toFixed(5);el(key+"Bar").style.width=(25*z)+"%"
+ }
+}
+el("n").oninput=scale;el("t").oninput=clock;set(1,2,3);scale();clock()
+</script>
+</html>

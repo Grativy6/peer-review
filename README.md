@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 34 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 35 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -39,6 +39,12 @@ Two signals agree at nine scheduled readings. Speed up the clock to catch what h
 Chris Pang with Hearthline · [Lean theorem](yang-mills/the-other-triangle/PairTorus.lean#L33) · [Play the experiment](https://grativy6.github.io/peer-review/yang-mills/the-other-triangle/explore.html) · [Early papers](yang-mills/the-other-triangle/EARLY.md) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-other-triangle.zip)
 
 Keeping both orders improves a bound on the return of a signal. The comparison is sharp on a Gaussian example. The continuum conclusion requires matching and a uniform estimate on the relevant Wilson probes.
+
+**[Six Routes Around a Box · A Wilson Lattice Obstruction in Lean](yang-mills/six-routes/README.md)**
+
+Chris Pang with Hearthline · [Lean theorem](yang-mills/six-routes/SixConclusion.lean#L80) · [Compare the six routes](https://grativy6.github.io/peer-review/yang-mills/six-routes/explore.html) · [Positive test](yang-mills/six-routes/UPDATE.md) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/six-routes.zip)
+
+Three readings vanish while a fourth sees a full signal. A six-route construction rules out a universal measurement budget on untuned Wilson lattices. The bound for matched local signals is still open.
 
 ## 20 · Off with which row?
 

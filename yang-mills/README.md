@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## Six Routes Around a Box · A Wilson Lattice Obstruction in Lean
+
+**[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 29 December 2026** · [Lean theorem](six-routes/SixConclusion.lean#L80) · [Study](six-routes/README.md) · [Try the three zeros](https://grativy6.github.io/peer-review/yang-mills/six-routes/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/six-routes.zip)
+
+One winding signal forces a growing cost on an untuned family and has zero overlap with the neutral plaquette words. The [stationary update criterion](six-routes/UPDATE.md) gives a separate route to a bound on matched local tests. [Replay the 71 new theorem reports](six-routes/VERIFY.md).
+
 ## The Other Triangle · A Lean Proof of a Yang–Mills Mass-Gap Criterion
 
 **[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 29 December 2026** · [Lean theorem](the-other-triangle/PairTorus.lean#L33) · [Study](the-other-triangle/README.md) · [Try both routes](https://grativy6.github.io/peer-review/yang-mills/the-other-triangle/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-other-triangle.zip)
