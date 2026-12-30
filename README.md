@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 44 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 45 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -97,6 +97,10 @@ Fix the lattice before naming the competitors. One positive bound works for ever
 **[After Any Step](yang-mills/after-any-step/README.md)** · [Try the moving window](https://grativy6.github.io/peer-review/yang-mills/after-any-step/explore.html) · [Lean and Rocq](yang-mills/after-any-step/PAIR.md) · [Wilson volume test](yang-mills/after-any-step/Growing.lean#L40) · [Study ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/after-any-step.zip)
 
 Can a shrinking signal keep a larger fraction of what remains? Move the starting tick and grow the box. Twelve paired scalar proofs accompany a Lean study of the Wilson winners. The signed response at growing volume remains open.
+
+**[Who Changed the Answer?](yang-mills/who-changed-the-answer/README.md)** · [Try the crowd](https://grativy6.github.io/peer-review/yang-mills/who-changed-the-answer/explore.html) · [Lean and Rocq](yang-mills/who-changed-the-answer/PAIR.md) · [Wilson result](yang-mills/who-changed-the-answer/Always.lean) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/who-changed-the-answer.zip)
+
+A growing crowd can reveal a hidden sign while each report matters less. A separate Wilson proof protects a positive reading at every finite volume and delay. A uniform positive fraction remains open.
 
 ## 20 · Off with which row?
 

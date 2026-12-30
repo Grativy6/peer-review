@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Who Changed the Answer? · Chris Pang · Review 21</title><style>
+*{box-sizing:border-box}
+:root{--ink:#183c37;--paper:#fffdf4;--rule:#c8d0bd;--green:#0d6654;--clay:#a04323;--gold:#f3b875}
+body{margin:0;background:#ece9d9;color:var(--ink);font:17px/1.5 Georgia,serif}
+main{background:var(--paper);max-width:910px;margin:clamp(0px,3vw,34px) auto;padding:clamp(16px,4vw,44px);box-shadow:0 12px 44px #24381518}
+header,footer,.row,.choice{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header,footer,small,button,.tag,output{font:600 14px/1.4 ui-monospace,Consolas,monospace}
+header{border-bottom:4px double var(--ink);padding-bottom:10px}
+h1,h2,p{margin:0}h1{font:normal clamp(40px,7vw,70px)/1.08 Georgia;letter-spacing:-.045em;margin:20px 0 10px}
+h2{font-size:25px;font-weight:normal;line-height:1.16}.tag,header{letter-spacing:.04em;text-transform:uppercase}
+section{margin:24px 0;border-top:1px solid var(--rule);padding-top:21px}
+.tag{color:var(--clay);display:block;margin-bottom:6px}
+.track{height:17px;background:#e5e6d5;border-radius:2px;overflow:hidden;margin-top:5px}
+.track i{display:block;background:var(--green);height:100%}
+.track i.alt{background:var(--clay)}
+.control{margin:13px 0}input{accent-color:var(--green);width:100%;margin-inline:0}
+button{cursor:pointer;border:1px solid var(--green);color:var(--green);background:transparent;padding:9px 12px;border-radius:5px}
+button[aria-pressed=true],button:hover{background:var(--green);color:white}
+.choice{justify-content:flex-start;margin:15px 0 10px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.read{margin:15px 0;padding:18px;background:#f1f0e3;border:1px solid var(--rule)}
+.read p{margin:12px 0 0}.meter+.meter{margin-top:14px}.rust{color:var(--clay)}
+#lights{display:grid;grid-template-columns:repeat(32,1fr);gap:3px;margin:13px 0}
+#lights i{aspect-ratio:1;background:var(--green);border-radius:50%}
+#lights i.dim{background:var(--clay)}
+details{font-size:16px}summary{cursor:pointer;font-weight:bold}
+details p{margin-top:10px}footer{border-top:4px double;padding-top:18px;margin-top:22px}
+a{color:var(--green)}.parts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:570px){.parts{grid-template-columns:1fr;gap:0}#lights{grid-template-columns:repeat(16,1fr)}}
+
+#lights {grid-template-columns:repeat(16,1fr)}
+#lights i{background:#ca7239}#lights i.dim{background:#0d6654}
+.tag{margin-top:2px}output{color:var(--green)}
+h1{font-size:clamp(32px,6vw,55px)}
+</style></head>
+<body><main>
+<header><a href="https://grativy6.github.io/peer-review/#who-changed-the-answer">← Gallery</a><span>Review 21 · Chris Pang with Hearthline</span><span>Lean × Rocq</span></header>
+<h1>Who changed the answer?</h1>
+<p>One hidden sign. Each witness reports it correctly four times out of five, independently given the sign. Will a single changed report matter more or less as the crowd grows?</p>
+<section><span class="tag">01 / One history</span>
+<div class="row"><label for="n">Witnesses</label><output id="N"></output></div>
+<input id="n" type="range" min="1" max="128" value="16">
+<div class="row"><label for="k">Green reports</label><output id="K"></output></div>
+<input id="k" type="range" min="0" max="16" value="13">
+<div id="lights" aria-hidden="true"></div>
+<div class="choice"><button id="tie">Closest split</button><button id="usual">Typical majority</button><button id="flip">Flip one report</button></div>
+<div class="read" aria-live="polite">
+<div class="row">Chance the sign is green <output id="post"></output></div>
+<div class="row">If one report flips <output id="other"></output></div>
+<p id="message"></p>
+</div></section>
+<section><span class="tag">02 / All histories</span><h2>Can waiting bring back the missing response?</h2>
+<p>These bounds average over every possible report history. They depend on the size of the crowd. Changing the votes above selects just one history.</p>
+<label class="control"><span class="row">Wait this many ticks <output id="T"></output></span><input id="t" type="range" min="0" max="100" value="10"></label>
+<div class="read">
+<div class="row">One-step length retained, at least <output id="survival"></output></div>
+<div class="row">Normalized reading, at most <output id="price"></output></div>
+<div class="row">Raw energy left, at least <output id="energy"></output></div></div>
+<p>The signal and every flip difference are multiplied by the same factor each tick. The normalized ceiling stays put. A loose upper bound can exceed one.</p>
+<details><summary>What the display measures</summary>
+<p>Each step either keeps the reports or samples the hidden sign from its posterior and draws a new crowd, with equal chances. For b = (4/5)ⁿ, the length retention is at least 1 − b/2, the normalized response is at most 64nb/(1 − b), and the energy remaining relative to tick zero is at least (1 − b/2)²ᵗ. The upper bound is rounded up. Percentages in the bounds are rounded down. Posterior values are approximate.</p>
+<p>This is a finite model. The Wilson argument has a different transition rule.</p></details></section>
+<footer><a href="README.md">Read the argument</a><a href="PAIR.md">The matched claims</a><a href="https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/who-changed-the-answer.zip">Proof ZIP</a><button id="reset">Reset</button></footer>
+<script>
+const $=id=>document.getElementById(id);
+function percent(num,den){const x=100000000000000n*num/den;
+ return (x/1000000000000n).toString()+'.'+(x%1000000000000n).toString().padStart(12,'0').replace(/0+$/,'').padEnd(2,'0')+'%';}
+function upper(num,den){const x=(1000000000000n*num+den-1n)/den;
+ return (x/1000000000000n).toString()+'.'+(x%1000000000000n).toString().padStart(12,'0').replace(/0+$/,'').padEnd(2,'0');}
+function show(){
+ const n=+$('n').value,k=+$('k').value,t=+$('t').value;
+ $('N').textContent=n;$('K').textContent=k;$('T').textContent=t;
+ const next=k>0?k-1:k+1;
+ const chance=k=>100/(1+4**(n-2*k));
+ $('post').textContent='≈ '+chance(k).toFixed(5)+'%';$('other').textContent='≈ '+chance(next).toFixed(5)+'%';
+ $('message').textContent=(k>0?'Change one green to orange. ':'Change one orange to green. ')+(Math.abs(2*k-n)<=2?'Close splits are sensitive. They become rare as the crowd grows.':'Try a close split, then compare a typical majority.');
+ $('lights').replaceChildren(...Array.from({length:n},(_,i)=>{const dot=document.createElement('i');if(i<k)dot.className='dim';return dot}));
+ const a=4n**BigInt(n),b=5n**BigInt(n),q=2n*BigInt(t);
+ $('price').textContent=upper(64n*BigInt(n)*a,b-a);
+ $('survival').textContent=percent(2n*b-a,2n*b);
+ $('energy').textContent=percent((2n*b-a)**q,(2n*b)**q);
+}
+function refresh(){$('k').max=$('n').value;$('k').value=Math.round(0.8*$('n').value);show();}
+$('k').oninput=$('t').oninput=show;$('n').oninput=refresh;
+$('usual').onclick=refresh;$('tie').onclick=()=>{$('k').value=Math.ceil($('n').value/2);show()};
+$('flip').onclick=()=>{const k=+$('k').value;$('k').value=k>0?k-1:1;show()};
+$('reset').onclick=()=>{$('n').value=16;$('t').value=10;refresh()};
+refresh();
+</script>
+<script>
+if (location.protocol === 'https:' && location.hostname === 'grativy6.github.io') {
+  for (const link of document.querySelectorAll('footer a')) {
+    const f = link.getAttribute('href');
+    if (f === 'README.md' || f === 'PAIR.md') link.href = 'https://github.com/Grativy6/peer-review/blob/main/yang-mills/who-changed-the-answer/' + f;
+  }
+}
+</script></main></body></html>

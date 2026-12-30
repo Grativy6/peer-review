@@ -1,0 +1,36 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+PASS Rows 59890bed64d1e348387f873899f5b9fe4c88b21bacc125eb0a2e16d1eb570b25 5 reports and kernel replay
+'Separate.row_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separate.row_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separate.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separate.surviving_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separate.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Shares 80bcdd79cbcd7873ca7b7c16a978a1262327ca5f61d861a48ed3895c6dd52928 2 reports and kernel replay
+'Separate.local_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separate.vanishing_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Listening 1fcf65b8d10fcc4b931739f6036faf1f5c6c23df51fb93e489a84846e3193b40 4 reports and kernel replay
+'Listening.local_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Listening.good_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Listening.good_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Listening.within_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ActualCost a38b6f440ea54e5f58af273f86f19a710c5c20a7d3e49ff72ce566f8e30668f9 4 reports and kernel replay
+'Listening.toll_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Listening.toll_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Listening.toll_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Listening.no_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BoxPrice bfa08632d3fc4fb944419b0ad747ebd8b87d8f0d9bd3e4e91cc6435afbf377a7 4 reports and kernel replay
+'Listening.cost_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Listening.component_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Listening.all_boxes_separately' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Listening.audible_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Thresholds 2e6d3aa561ace0f9da7cde1c9e03be42d6371b09c16d3cc072d4c46e37f59dba 2 reports and kernel replay
+'Listening.separate_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Listening.every_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS First 9cb08a15222bbd4bd19bb41a387050cb6db804850e84779566a10849139e4400 1 reports and kernel replay
+'Listening.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Clear 6e987ff8a88cb7bdcb92feace741b7acf18490beef0e9345c96e2dc2593477f3 2 reports and kernel replay
+'Listening.clear_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Listening.clear_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Always 2fd77966045254304411393081aef9cec06940ad4f66b154aae7b49f7f00adda 1 reports and kernel replay
+'Listening.always_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Wilson-only reports 18

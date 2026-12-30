@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## Who Changed the Answer?
+
+[Chris Pang with Hearthline](who-changed-the-answer/README.md) · 30 December 2026 · [Try the crowd](https://grativy6.github.io/peer-review/yang-mills/who-changed-the-answer/explore.html) · [Lean and Rocq](who-changed-the-answer/PAIR.md) · [Wilson proof](who-changed-the-answer/Always.lean) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/who-changed-the-answer.zip)
+
+One report can swing a close vote. How often does that matter across all histories? A paired proof studies a crowd of noisy witnesses. The separate Wilson theorem protects a positive reading at every finite delay. A fixed positive share as volume grows remains open.
+
 ## After Any Step
 
 [Chris Pang with Hearthline](after-any-step/README.md) · 30 December 2026 · [Play the two controls](https://grativy6.github.io/peer-review/yang-mills/after-any-step/explore.html) · [Lean and Rocq](after-any-step/PAIR.md) · [Wilson proof](after-any-step/Growing.lean#L40) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/after-any-step.zip)
