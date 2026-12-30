@@ -1,0 +1,64 @@
+{
+  "id": "eight-trials-v1",
+  "horizon": "one update",
+  "event": "absolute error <= 1",
+  "unit": "one synthetic state unit",
+  "trials": [
+    {
+      "id": "T01",
+      "prediction": 12,
+      "reference": 12,
+      "A": 25,
+      "B": 25
+    },
+    {
+      "id": "T02",
+      "prediction": 9,
+      "reference": 10,
+      "A": 75,
+      "B": 25
+    },
+    {
+      "id": "T03",
+      "prediction": 16,
+      "reference": 18,
+      "A": 75,
+      "B": 75
+    },
+    {
+      "id": "T04",
+      "prediction": 11,
+      "reference": 8,
+      "A": 25,
+      "B": 75
+    },
+    {
+      "id": "T05",
+      "prediction": 14,
+      "reference": 16,
+      "A": 25,
+      "B": 25
+    },
+    {
+      "id": "T06",
+      "prediction": 8,
+      "reference": 7,
+      "A": 75,
+      "B": 25
+    },
+    {
+      "id": "T07",
+      "prediction": 17,
+      "reference": 17,
+      "A": 75,
+      "B": 75
+    },
+    {
+      "id": "T08",
+      "prediction": 10,
+      "reference": 13,
+      "A": 25,
+      "B": 75
+    }
+  ]
+}

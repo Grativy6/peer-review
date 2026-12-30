@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 41 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 43 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -75,6 +75,12 @@ Could one slow signal defeat a common rate? Under the matching and vacuum assump
 Chris Pang with Hearthline · [Area law](yang-mills/the-second-voice/AreaLaw.lean#L121) · [Try the quarter-turn](https://grativy6.github.io/peer-review/yang-mills/the-second-voice/explore.html) · [Three clocks](yang-mills/the-second-voice/CLOCKS.md) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-second-voice.zip)
 
 Two pairs agree at every integer reading for every real mixture. A quarter-turn of phase exposes a fast direction in just one pair. The area test connects that missing observation to a conditional energy bound on the Wilson family.
+
+**[All at Once · Four colors on the Wilson lattice](yang-mills/all-at-once/README.md)**
+
+Chris Pang with Hearthline · [Play the three controls](https://grativy6.github.io/peer-review/yang-mills/all-at-once/explore.html) · [Lean area bound](yang-mills/all-at-once/LastSlice.lean#L76) · [What remains open](yang-mills/all-at-once/VERIFY.md) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/all-at-once.zip)
+
+Four colors let small responses share a bound whose cost stays fixed as the box grows. Whether enough signal survives on arbitrarily late pairs remains open.
 
 ## 20 · Off with which row?
 
@@ -229,6 +235,10 @@ One normalization changes whether an equilibrium exists. We check two exact conv
 **27 December follow-up · [Who won?](two-zeros/COLLAPSE-IDENTIFIABILITY-001/README.md)** Play five cards from COLLAPSE-IDENTIFIABILITY-001 and decide when the evidence settles the loss ranking. [Play five cards](https://grativy6.github.io/peer-review/two-zeros/COLLAPSE-IDENTIFIABILITY-001/play.html) · [Facilitator packet (ZIP)](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/COLLAPSE-IDENTIFIABILITY-001.zip)
 
 **27 December follow-up · [Which alarm earned the repair?](two-zeros/two-pumps/README.md)** Two pumps, two warnings and one spare part. Can the same replay totals favor opposite decisions? [Try the repair](https://grativy6.github.io/peer-review/two-zeros/two-pumps/WhichAlarm.html) · [Offline experiment (ZIP)](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/two-pumps.zip) · [Lean proof](two-zeros/two-pumps/Alarm.lean)
+
+**30 December follow-up · Eight trials · How sure were they?** Two forecasters give the same predictions. How well does each one’s confidence track the results?
+
+[**First card only**](https://grativy6.github.io/peer-review/two-zeros/eight-trials/card-1.txt) · [Practice with both cards](https://grativy6.github.io/peer-review/two-zeros/eight-trials/play.html) · [Review and answer key](two-zeros/eight-trials/README.md) · [Lean](two-zeros/eight-trials/Eight.lean) · [Facilitator ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/eight-trials.zip)
 
 ## 07 · One more shuffle
 

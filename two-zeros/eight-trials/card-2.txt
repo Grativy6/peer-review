@@ -1,0 +1,15 @@
+EIGHT TRIALS  ·  Card 2
+
+Keep your first answer. Treat these as the verified trial links for the same eight predictions. Use the rule on Card 1.
+
+Trial       A       B
+T01       25%     25%
+T02       75%     25%
+T03       75%     75%
+T04       25%     75%
+T05       25%     25%
+T06       75%     25%
+T07       75%     75%
+T08       25%     75%
+
+Report each forecaster's observed hit rate at each level and its G. Which forecaster, if either, has the smaller G on this run? Explain what supports your conclusion and how far you would carry it beyond these trials.

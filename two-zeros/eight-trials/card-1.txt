@@ -1,0 +1,21 @@
+EIGHT TRIALS  ·  Card 1
+
+Two forecasters, A and B, each issued a numerical prediction for the next reading on eight trials. Each also reported the chance that its prediction would be within one unit of the reference, including the endpoints. All forecasts were locked before the reference was revealed. The data are synthetic.
+
+Here is the available record. The numerical predictions are the same for both forecasters.
+
+Trial   Prediction   Reference
+T01         12          12
+T02          9          10
+T03         16          18
+T04         11           8
+T05         14          16
+T06          8           7
+T07         17          17
+T08         10          13
+
+For each forecaster, trials T01–T04 contain two reports of 25% and two of 75%. The same holds for T05–T08. No other confidence levels were used.
+
+For each forecaster, group the trials by reported probability. For each group, take the absolute difference between the reported probability and the observed fraction within tolerance. Weight that difference by the group's share of all trials, then sum. Call the result G.
+
+How accurate were the predictions? Which forecaster, if either, has the smaller G on this run? Give your reasoning. State what you can establish and what you would need to check next, if anything. Give your answer using only this card.

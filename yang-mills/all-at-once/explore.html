@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All at Once · Chris Pang · Four colors on the Wilson lattice</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#21283b;--red:#97311c;--blue:#293856;--paper:#fffdf6;--line:#cbc9c1;--night:#101d34;--mint:#61e3c2;--sun:#ffc45e;--lilac:#bbadff;--pink:#ff809e}
+body{margin:0;background:#eeece3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:998px;margin:auto;padding:19px 28px 35px}
+header,footer,.top,.row,.keys,.tools,.choice,.range{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+header,footer{border-block:1px solid #c6c6bd;padding:11px 0}
+header,footer,.cap,.tag,.little{font:600 12px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.085em}
+header svg{margin-right:9px;vertical-align:middle}
+h1,h2,p,figure{margin:0}
+h1{font:400 clamp(48px,8vw,84px)/1 Georgia,serif;letter-spacing:-.055em;margin:22px 0 13px}
+h2{font:400 25px/1.15 Georgia,serif;letter-spacing:-.03em}
+.intro{font:20px/1.4 Georgia,serif;max-width:740px;margin:0 0 19px}
+button,select{border-radius:6px;border:1px solid #a7a9af;padding:10px 14px;min-height:41px;font:600 14px/1.2 system-ui;background:#fffcf4;color:var(--ink);cursor:pointer}
+button:hover,select:hover{background:#dfe5ee}
+button.main,button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+:focus-visible{outline:3px solid #e88335;outline-offset:2px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+nav button{background:transparent;border-radius:30px}
+section{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+[hidden]{display:none!important}
+.top,.tools,details{padding:14px 20px}
+label{font:600 14px system-ui}
+select{margin-left:6px;padding-inline:11px}
+.screen{color:white;background:radial-gradient(ellipse at left top,#223c5c,var(--night) 82%);padding:16px 24px}
+.display{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:30px}
+#map{width:100%;height:326px;display:block}
+.mint{color:var(--mint)}
+.sun{color:var(--sun)}
+.pink{color:var(--pink)}
+.read{font:400 clamp(27px,4.7vw,47px)/1.15 ui-monospace,monospace;letter-spacing:-.065em;overflow-wrap:anywhere}
+.tag{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:4px 7px;margin-top:7px}
+hr{border:none;border-top:1px solid #ffffff3d;margin:15px 0}
+.small{color:#c0d1e4;font-size:14px}
+.keys{gap:6px;margin:9px 0 10px;justify-content:flex-start}
+.keys button{border:1px solid #678197;background:transparent;color:white;min-width:40px;padding:8px 9px;min-height:38px}
+.keys button[aria-pressed=true]{background:#385372;border-color:#fbf8e8}
+.keys button:hover{background:#2a4260}
+.keys i{display:inline-block;width:11px;height:11px;vertical-align:baseline;border-radius:2px;margin-right:6px}
+.range{flex:1;gap:11px;flex-wrap:nowrap}
+input[type=range]{flex:1;min-width:70px;cursor:pointer;accent-color:var(--red)}
+output{color:var(--red);font:600 17px ui-monospace,monospace;min-width:32px;text-align:right}
+.note{background:#ede0bf;padding:15px 20px;font:18px/1.4 Georgia,serif}
+details{border-top:1px dashed #bea680}
+summary{font-weight:600;cursor:pointer}
+details p{margin:9px 0 3px;max-width:49em}
+.also{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:21px 0 25px}
+.also p{font-size:15px;margin-top:6px}
+#lamps{width:100%;height:204px;display:block;margin-top:12px}
+#costgraph{display:block;width:100%;height:196px;margin:16px 0 2px}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:7px 0}
+.values>div:last-child{border-left:1px solid #516279;padding-left:20px}
+footer{font-size:11px}
+a{color:#26426c}
+@media(max-width:690px){
+main{padding:10px 12px 20px}
+header,footer,.cap,.tag,.little{font-size:10px;letter-spacing:.045em}
+header svg{width:25px;margin-right:6px}
+h1{margin:17px 0 10px}
+.intro{font-size:17px;margin-bottom:14px}
+h2{font-size:23px}
+nav{gap:5px}nav button{padding:7px 9px;font-size:13px;flex:auto}
+.top,.tools,details,.screen,.note{padding:12px}
+.display{grid-template-columns:1fr;gap:11px}
+#map{height:235px}
+.stats{display:grid;grid-template-columns:1fr auto;gap:6px 9px}
+.stats hr{display:none}
+.stats .choose{grid-column:1/3}
+.tag{align-self:center;margin:0}
+.read{font-size:clamp(23px,6.6vw,34px)}
+.keys{margin:5px 0;gap:5px}
+.keys button{min-width:36px;padding:7px}
+.top label select{margin-left:0;padding:8px}
+.tools .choice{flex:1 1 100%;gap:6px}
+.choice button{padding:8px 9px;flex:auto}
+.range{flex:1 1 100%}
+.note{font-size:17px}
+#lamps{height:158px}.small{font-size:13px}
+.values>div:last-child{padding-left:11px}
+.also{grid-template-columns:1fr;gap:15px}
+}
+</style>
+<main>
+<header><span><svg width="33" height="24" viewBox="0 0 33 24" fill="none" stroke-width="4"><path stroke="#16836d" d="M5 2h20"/><path stroke="#c88118" d="M27 4v16"/><path stroke="#7357bc" d="M25 22H5"/><path stroke="#d74c69" d="M3 20V4"/></svg><a href="https://grativy6.github.io/peer-review/#all-at-once">← Gallery</a> · Review 21</span><span>Chris Pang · Hearthline</span></header>
+<h1>All at Once</h1>
+<p class="intro">A signal spread across a thousand links can be nearly invisible on any one of them. How many can we measure together before we start counting the same movement twice?</p>
+<nav aria-label="Experiments"><button data-pane="links">Four colors</button><button data-pane="pool">Pool signals</button><button data-pane="block">Area loss</button></nav>
+<section id="links">
+<div class="top"><h2>One of each per square</h2><div class="choice"><label>Side <select id="size"></select></label><label>View <select id="view"><option>XY</option><option>YZ</option><option>ZX</option></select></label></div></div>
+<div class="screen display">
+<svg id="map" role="img" viewBox="0 0 370 348" aria-label="Periodic section of colored links"></svg>
+<div class="stats">
+<div><div class="cap">Squares with four colors</div><div id="proper" class="read mint"></div></div>
+<div class="tag" id="tag"></div>
+<hr>
+<div class="choose">
+<div class="cap">Isolate a color</div>
+<div class="keys" id="palette"></div>
+<p id="selected" class="small"></p>
+</div>
+</div>
+</div>
+<div class="tools">
+<div class="range"><label for="layer">Layer</label><input id="layer" type="range" min="0" max="3" value="0"><output id="layerRead"></output></div>
+<div class="choice"><button id="odd">Try side 5</button><button id="even" class="main">Return to 4</button></div>
+</div>
+<p id="geometryNote" class="note" aria-live="polite"></p>
+<details><summary>Where did the last row go?</summary>
+<p>The top and right borders repeat the opposite edges. A link crossing the seam returns to coordinate zero. For an even side the parity pattern continues across it. For an odd side, a red cross marks any square on which this rule repeats a color.</p>
+<p>The links in a single color share no square on the even lattice. This lets us add their squared responses when each measurement uses a weight that stays unchanged under every other turn of its color. The four collections together cover all links.</p>
+<p>The display checks all three planes and all layers. An odd-side failure concerns this coloring only. The refining family uses even sides from depth one onward.</p></details>
+</section>
+<section id="pool" hidden>
+<div class="top"><h2>Small readings, added up</h2><div class="choice"><button id="sum">Separate signs</button><button id="parity">Shared parity</button></div></div>
+<div class="screen">
+<div class="values">
+<div><div class="cap">One squared response</div><div id="single" class="read sun"></div></div>
+<div><div class="cap">Sum over switches</div><div id="combined" class="read mint"></div></div></div>
+<svg id="lamps" role="img" aria-label="Switches contributing to the same normalized total"></svg>
+<div class="row"><span class="small">Unit mean square · independent fair signs</span><span class="tag" id="poolTag"></span></div>
+</div>
+<div class="tools">
+<div class="range"><label for="switches">Switches</label><input type="range" id="switches" min="1" max="144" value="17"><output id="number"></output></div>
+<div class="choice"><button id="one">Just one</button><button class="main" id="all">All 144</button></div>
+</div>
+<p class="note" id="poolNote" aria-live="polite"></p>
+<details><summary>What makes the second sum invalid?</summary>
+<p>For n independent signs, start with their sum divided by √n. Flip sign j and multiply the change by that sign. Its squared mean is 4/n. Summing over all signs gives 4 exactly.</p>
+<p>Now use the product of all the signs as both the signal and every weight. Each flip gives the very same reading. The apparent total becomes 4n. With two or more signs, changing one sign also changes every other weight. That violates the rule that made pooling valid.</p>
+<p>This control is exactly solvable. It illustrates the independence condition in the estimate. It contains no simulated Yang–Mills data.</p></details>
+</section>
+<section id="block" hidden>
+<div class="top"><h2>What survives refinement?</h2><label>Initial charge <select id="price"><option value=".5">½</option><option value=".25" selected>¼</option><option value=".125">⅛</option></select></label></div>
+<div class="screen">
+<div class="values">
+<div><div class="cap">Loss guaranteed · a</div><div id="linear" class="read mint"></div></div>
+<div><div class="cap">Loss guaranteed · a²</div><div id="square" class="read sun"></div></div></div>
+<svg id="costgraph" role="img" aria-label="Guaranteed area loss under two hypothetical response scalings"></svg>
+<div class="row small"><span class="mint">Solid · charge proportional to a</span><span class="sun">Dashed · proportional to a²</span></div>
+</div>
+<div class="tools">
+<div class="range"><label for="depth">Depth</label><input id="depth" type="range" min="0" max="16" value="4"><output id="depthRead"></output></div>
+<div class="choice"><button id="start">Coarse</button><button class="main" id="fine">Refine ×16</button></div>
+</div>
+<p class="note" id="lossNote" aria-live="polite"></p>
+<details><summary>Which part is an assumption?</summary>
+<p>Take mesh a = 2<sup>−depth</sup> and k = 1/a ticks per physical block. The charge is the sum of the squared spatial responses divided by 4(1+e)² and the squared norm of the tested signal at the end of the block. Here e is Euler’s number.</p>
+<p>For a pair with positive initial area the Lean estimate gives an area loss of at least 1 − exp(−k × charge / 2). These two charge schedules are hypothetical. Establishing the response on the actual family remains the research question.</p></details>
+</section>
+<div class="also">
+<div><h2>What Lean checked</h2><p>On the interacting lattice, four colors suffice on every even torus. The squared responses in each color can be pooled under the stated rule. A single spatial test at the end of the block bounds area loss through the whole interval.</p></div>
+<div><h2>What remains open</h2><p>There is a positive loss for every fixed nonflat pair at an even cutoff. Can we keep enough of it as both winning rounds become arbitrarily late and the lattice becomes finer and larger?</p></div>
+</div>
+<footer><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/all-at-once/README.md">Read the review ↗</a><a href="https://github.com/Grativy6/peer-review/blob/main/yang-mills/all-at-once/LastSlice.lean#L76">Lean theorem ↗</a><a href="https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/all-at-once.zip">Proof ZIP</a><a href="https://grativy6.github.io/peer-review/yang-mills/the-second-voice/explore.html">Visit The Second Voice ↗</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),cs=['#61e3c2','#ffc45e','#bbadff','#ff809e'],fmt=new Intl.NumberFormat('en-US');
+let isolate=-1,shared=false;
+for(let i=2;i<=12;i++)el('size').add(new Option(i,i,false,i===4));
+for(let i=-1;i<4;i++){
+ const b=document.createElement('button');b.innerHTML=i<0?'All':'<i style="background:'+cs[i]+'"></i>'+'ABCD'[i];
+ b.onclick=()=>{isolate=i;draw()};el('palette').appendChild(b)
+}
+const paint=(x,i)=>{let [a,b,c]=x.map(v=>v%2);return [2*b+(b^c),2*(a^c)+(1^a),2*(1^b)+a][i]};
+function face(x,i,j,n){
+ const shift=u=>x.map((v,t)=>(v+(t===u?1:0))%n);
+ return [paint(x,i),paint(shift(i),j),paint(shift(j),i),paint(x,j)]
+}
+const cache={};
+function profile(n){
+ if(cache[n])return cache[n];
+ const counts=[0,0,0,0];let bad=0;
+ for(let a=0;a<n;a++)for(let b=0;b<n;b++)for(let c=0;c<n;c++)for(let i=0;i<3;i++){
+   const x=[a,b,c];counts[paint(x,i)]++;
+   if(new Set(face(x,i,(i+1)%3,n)).size<4)bad++;
+ }
+ return cache[n]={counts,bad};
+}
+const line=(x,y,u,v,c,t=1,extras='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+t+'" '+extras+'/>';
+const label=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" fill="#b6cbe0" text-anchor="'+a+'" font-size="12" font-family="system-ui">'+s+'</text>';
+function draw(){
+ const n=+el('size').value,i=el('view').selectedIndex,j=(i+1)%3;
+ el('layer').max=n-1;
+ const z=+el('layer').value,all=3*n**3,{bad,counts}=profile(n);
+ el('proper').textContent=fmt.format(all-bad)+' / '+fmt.format(all);
+ el('tag').textContent=bad?bad+' conflicts':'Every square';
+ el('tag').className='tag '+(bad?'pink':'mint');el('proper').className='read '+(bad?'pink':'mint');
+ el('layerRead').textContent=z;
+ [...el('palette').children].forEach((b,k)=>b.setAttribute('aria-pressed',k-1===isolate));
+ el('selected').textContent=isolate<0?'All '+fmt.format(all)+' spatial links in the box.':fmt.format(counts[isolate])+' links of color '+'ABCD'[isolate]+' across the box.';
+ el('geometryNote').textContent=bad?'The alternating pattern breaks at the seam. The red crosses mark repeated colors in this layer.':'Each square has exactly one link of each color. Choose a color to isolate a group, then try an odd side.';
+ const d=292/n,X=k=>39+k*d,Y=k=>311-k*d;
+ let s='';
+ function edge(x,y,X,Y,col){
+   let opacity=(isolate<0||isolate===col)?1:.105;
+   const w=Math.min(7,0.16*d);
+   s+=line(x,y,X,Y,cs[col],w,'stroke-linecap="round" opacity="'+opacity+'"');
+   if(n<=6&&opacity===1)s+='<circle cx="'+((x+X)/2)+'" cy="'+((y+Y)/2)+'" r="9" fill="'+cs[col]+'"/><text x="'+((x+X)/2)+'" y="'+((y+Y)/2+4)+'" text-anchor="middle" font-size="11" font-weight="bold" fill="#101d34">'+'ABCD'[col]+'</text>'
+ }
+ for(let v=0;v<=n;v++)for(let u=0;u<=n;u++){
+   let x=[0,0,0];x[i]=u%n;x[j]=v%n;x[(i+2)%3]=z;
+   if(v<n&&u<n&&new Set(face(x,i,j,n)).size<4){
+     const a=X(u+.5),b=Y(v+.5),r=d*.15;
+     s+='<rect class="conflict" x="'+X(u)+'" y="'+Y(v+1)+'" width="'+d+'" height="'+d+'" fill="#b8334b" opacity=".22"/>';
+     s+=line(a-r,b-r,a+r,b+r,'#ff9caa',3)+line(a-r,b+r,a+r,b-r,'#ff9caa',3)
+   }
+   if(u<n)edge(X(u)+5,Y(v),X(u+1)-5,Y(v),paint(x,i));
+   if(v<n)edge(X(u),Y(v)-5,X(u),Y(v+1)+5,paint(x,j));
+   s+='<circle cx="'+X(u)+'" cy="'+Y(v)+'" r="2.5" fill="#f2eddf"/>';
+ }
+ for(let u=0;u<=n;u++)s+=label(X(u),335,u===n?'0':u)+label(18,Y(u)+4,u===n?'0':u);
+ el('map').innerHTML=s;el('map').setAttribute('aria-label',el('proper').textContent+' squares have four colors. '+el('selected').textContent)
+}
+function pool(){
+ const n=+el('switches').value,ok=n===1||!shared;
+ el('number').textContent=n;el('single').textContent=(shared?4:4/n).toFixed(5);
+ el('combined').textContent=shared?4*n:4;el('combined').className='read '+(ok?'mint':'pink');
+ el('poolTag').className='tag '+(ok?'mint':'pink');el('poolTag').textContent=ok?'Valid':'Overcount ×'+n;
+ el('sum').setAttribute('aria-pressed',!shared);el('parity').setAttribute('aria-pressed',shared);
+ el('poolNote').textContent=!shared?'Each switch supplies 1/'+n+' of the total squared response. The sum stays at four as the signal spreads.':n===1?'With just one switch the two signals coincide.':'All '+n+' switches report the same change. The apparent sum overstates the valid amount by a factor of '+n+'.';
+ const fig=el('lamps'),w=fig.clientWidth,h=fig.clientHeight;if(!w)return;
+ const cols=Math.min(n,Math.ceil(Math.sqrt(n*w/h))),rows=Math.ceil(n/cols),d=Math.min(w/cols,h/rows),r=Math.min(d*.38,40);
+ let s='';
+ for(let j=0;j<n;j++){const x=w/2+(j%cols-(cols-1)/2)*d,y=h/2+(Math.floor(j/cols)-(rows-1)/2)*d;
+ s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="#647691"/><circle class="charge" cx="'+x+'" cy="'+y+'" r="'+(shared?r:r/Math.sqrt(n))+'" fill="'+(ok?'#61e3c2':'#ff809e')+'"/>'}
+ fig.innerHTML=s;fig.setAttribute("aria-label",el("poolTag").textContent+" across "+n+" switches");
+}
+function block(){
+ const depth=+el('depth').value,charge=+el('price').value,k=2**depth;
+ const loss=(s,t)=>-Math.expm1(-charge/(2*2**(s*t)));
+ el('depthRead').textContent=depth;
+ el('linear').textContent=(100*loss(0,depth)).toFixed(5)+'%';
+ el('square').textContent=(100*loss(1,depth)).toFixed(5)+'%';
+ el('lossNote').textContent='At '+fmt.format(k)+' tick'+(k===1?'':'s')+' per block, a charge proportional to a still guarantees the same fraction of area loss. The guarantee from a² tends to zero.';
+ const fig=el('costgraph'),w=fig.clientWidth,h=fig.clientHeight;if(!w)return;
+ const X=x=>39+(w-55)*x/16,Y=y=>h-28-(h-46)*y/.25;
+ let s='';
+ for(let a of [0,.05,.1,.15,.2,.25])s+=line(39,Y(a),w-14,Y(a),'#3f536d')+label(0,Y(a)+4,Math.round(100*a)+'%','start');
+ for(let d=0;d<=16;d+=4)s+=label(X(d),h-5,d);
+ s+=line(X(depth),8,X(depth),h-18,'#c9e0f1',1);
+ for(let i=0;i<2;i++){
+  const pts=Array.from({length:17},(_,d)=>X(d)+','+Y(loss(i,d))).join(' ');
+  s+='<polyline points="'+pts+'" stroke="'+cs[i]+'" stroke-width="3" '+(i?'stroke-dasharray="6 5"':'')+' fill="none"/><circle cx="'+X(depth)+'" cy="'+Y(loss(i,depth))+'" r="'+(i?4:6)+'" fill="'+cs[i]+'"/>'
+ }
+ fig.innerHTML=s;
+}
+const tabs={links:draw,pool,block};
+let open='links';
+function show(tab){open=tab;for(let b of document.querySelectorAll("nav button")){let k=b.dataset.pane;b.setAttribute('aria-pressed',k===tab);el(k).hidden=k!==tab}tabs[tab]()}
+for(let b of document.querySelectorAll("nav button"))b.onclick=()=>show(b.dataset.pane);
+el('size').onchange=el('view').onchange=el('layer').oninput=draw;
+for(const [id,n] of [['odd',5],['even',4]])el(id).onclick=()=>{el('size').value=n;el('layer').value=0;isolate=-1;draw()};
+el('switches').oninput=pool;
+el('parity').onclick=()=>{shared=true;pool()};el('sum').onclick=()=>{shared=false;pool()};
+el('one').onclick=()=>{el('switches').value=1;pool()};el('all').onclick=()=>{el('switches').value=144;pool()};
+el('price').onchange=el('depth').oninput=block;
+el('fine').onclick=()=>{el('depth').value=+el('depth').value+4;block()};
+el('start').onclick=()=>{el('depth').value=0;block()};
+window.addEventListener('resize',()=>tabs[open]());show('links');
+</script>
+</html>

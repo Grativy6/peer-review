@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight trials · How sure were they? · Review 08</title>
+<meta name="description" content="Two forecasts, eight test readings and two rounds of evidence. Try this calibration exercise from Review 08.">
+<style>
+:root{--dark:#292338;--mute:#635d68;--line:#d7cfc8;--peach:#f9ddc6;--rust:#923d1a;--lilac:#e9e3f4;--violet:#594180;--green:#006355;--mint:#def0e8;--white:#fffdfa;--paper:#fff9ef}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#eee6d9;color:var(--dark);font:17px/1.48 Georgia,serif;padding:clamp(9px,2.5vw,32px)}
+main{max-width:1030px;margin:auto;background:var(--white);padding:clamp(15px,3.2vw,40px);border:1px solid #d3c7b7;border-radius:14px;box-shadow:0 14px 38px #34223b12}
+header,footer,.bar,.steps,.split,.cardtop,.actions,.brand,.deck,.smallrow{display:flex;align-items:center;justify-content:space-between;gap:9px 14px;flex-wrap:wrap}
+header,footer,button,label,select,textarea,.steps,.tag,small,th,td,.pill,.stat,.log,.tiny{font:600 14px/1.4 system-ui,sans-serif}
+header,footer{font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+header{padding-bottom:13px;border-bottom:1px solid var(--line)}
+.brand{gap:9px}
+.ticket{border:1px solid #bc673e;background:var(--peach);border-radius:4px;transform:rotate(-6deg);display:grid;grid-template-columns:repeat(4,4px);gap:3px;padding:4px 6px}
+.ticket i{width:4px;height:4px;background:#a84413;border-radius:60%}.ticket i:nth-child(3n){background:var(--white)}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance;font-weight:500;line-height:1.1}
+h1{font-size:clamp(36px,5.4vw,60px);letter-spacing:-.047em;margin:18px 0 10px}
+h1 i{color:var(--rust)}h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.035em}h3{font-size:23px}
+.lead{max-width:79ch;font-size:clamp(16px,1.75vw,19px)}
+.steps{gap:5px;flex-wrap:nowrap;font-size:12px;letter-spacing:0;text-transform:none}
+.steps span{padding:5px 10px;border:1px solid var(--line);border-radius:40px;color:var(--mute)}
+.steps [aria-current=step]{background:var(--dark);border-color:var(--dark);color:white}
+.note{background:var(--paper);border-left:3px solid #c67649;margin:14px 0;font-size:16px;padding:9px 14px}
+.gridtable{margin:14px 0}
+table{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{padding:7px 2px;text-align:center;border-radius:4px;font-size:15px}
+thead th{color:var(--mute);font-size:12px}
+th:first-child{width:146px;text-align:left;padding-left:6px;font-size:13px}
+tbody td{background:#f4f2ee}
+tbody td:nth-child(6),thead th:nth-child(6){border-left:5px solid var(--white)}
+.hit{background:var(--mint);color:var(--green)}.miss{background:#f1efeb;color:var(--mute)}
+.high{background:var(--lilac);color:var(--violet)}.low{background:var(--peach);color:var(--rust)}
+.mask{background:repeating-linear-gradient(130deg,#f4f1ec,#f4f1ec 6px,#ede9e3 6px,#ede9e3 8px);color:#766d78}
+.rule{display:block;color:var(--mute);font-weight:400;font-size:14px;line-height:1.5}
+fieldset{margin:17px 0 0;padding:0;border:0;min-width:0}legend{font:500 clamp(20px,2.4vw,25px)/1.25 Georgia,serif;letter-spacing:-.4px;padding:0;margin-bottom:12px}
+.options{display:grid;grid-template-columns:1fr 1fr 1.05fr 1.55fr;gap:8px}
+.options label{position:relative;padding:12px 7px;display:flex;justify-content:center;align-items:center;cursor:pointer;border:1px solid #b3aab8;border-radius:6px;gap:8px}
+input[type=radio]{margin:0;accent-color:var(--violet);width:16px;height:16px;flex-shrink:0}
+.options label:has(input:checked){background:var(--lilac);border-color:var(--violet)}
+.options label:hover,button:enabled:hover{box-shadow:0 0 0 2px #8167a358}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.options label:focus-within,a:focus-visible{outline:3px solid #b4521a;outline-offset:3px}
+button,select,textarea{border-radius:6px;border:1px solid #a99eb0;color:var(--dark);background:var(--white);padding:10px 14px;cursor:pointer;min-height:42px}
+button:disabled{opacity:.46;cursor:default}.primary{background:var(--dark);color:#fff;border-color:var(--dark)}
+textarea{width:100%;font-weight:400;cursor:text;resize:vertical}
+summary{cursor:pointer;color:var(--violet);font-weight:bold;margin:9px 0}
+details p{margin:7px 0}
+.bar{margin:13px 0}.smallrow{gap:5px}
+.bar small,.tiny{font-size:12px;color:var(--mute);font-weight:500}
+.tag{background:var(--lilac);color:var(--violet);border-radius:5px;padding:6px 9px}
+.result{background:var(--dark);color:white;border-radius:8px;padding:16px 19px;margin:18px 0}
+.result h2{color:#ffdbbc;margin-bottom:7px}
+.split{align-items:stretch;margin:14px 0}
+.box{flex:1 1 260px;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:14px}
+.stat{color:var(--green);font-size:16px}
+.meter{display:grid;grid-template-columns:minmax(67px,1fr) 82px 1.2fr;gap:12px;align-items:center;margin:12px 0;font:500 14px/1.4 system-ui,sans-serif}
+.dots{display:flex;gap:4px}
+.dots b{height:16px;width:16px;border-radius:100%;background:#fffefa;border:1px solid #8e8590}
+.dots b.filled{background:var(--green);border-color:var(--green)}
+.log{padding:10px 13px;background:#f4f1f4;border-radius:6px;font-weight:500;margin:8px 0;font-size:13px}
+.lab{border-top:1px solid var(--line);margin:20px 0 8px;padding-top:21px}
+.lab p{margin:8px 0}.deck{align-items:end;margin:12px 0}
+.deck label{flex:1 1 138px}.deck select{width:100%;margin-top:6px}
+.ribbon{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.ribbon span{padding:7px 0;text-align:center;font:600 14px/1.4 system-ui,sans-serif;border-radius:5px}
+.ribbon b{display:block;margin-top:4px;font-size:12px;font-weight:600}
+#sandbox{border:1px solid var(--line);padding:16px;border-radius:8px;margin:12px 0}
+#ribbonResult{display:block;margin:13px 0 0;font-size:16px}
+#status{color:var(--rust);font-weight:600}
+footer{margin-top:19px;border-top:1px solid var(--line);padding-top:14px;font-size:10px;letter-spacing:1px;color:var(--mute)}
+footer button{font-size:12px;padding:5px 9px;min-height:35px}
+#mobile{display:none}.progress{font-size:13px;font-family:system-ui,sans-serif;color:var(--violet);margin:11px 0}
+#progress:empty{display:none}
+@media(max-width:675px){
+body{padding:7px}main{border-radius:9px}.steps{width:100%;justify-content:start}
+.steps span{flex:1;text-align:center;font-size:11px;padding:5px 0}header{gap:11px;padding-bottom:12px}
+#wide{display:none}#mobile{display:table}th:first-child{width:13%;text-align:center;padding:4px 0;font-size:12px}
+thead th{font-size:11px}tbody td{font-size:13px;padding:6px 0}
+tbody td:nth-child(6),thead th:nth-child(6){border-left:none}
+#mobile td,#mobile th{padding-left:0;padding-right:0}
+#mobile tr:nth-child(5)>*{border-top:2px solid #b9b1bd}
+.options{grid-template-columns:1fr 1fr}.options label{font-size:13px;gap:6px;padding:10px 5px}
+table{border-spacing:2px}.gridtable{margin:9px 0}.note{padding:9px 10px;font-size:15px}
+.bar button{width:100%}.bar small{font-size:12px}
+.actions button{flex:1 1 120px;padding:9px 7px;font-size:13px}
+#sandbox{padding:10px}.ribbon{grid-template-columns:repeat(4,1fr)}
+#record{flex:1}.meter{gap:5px}.deck{gap:8px}.box{padding:12px}
+}
+a{color:var(--violet);text-underline-offset:3px}.fresh{margin:12px 0 0;font:500 14px/1.5 system-ui,sans-serif;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<header><a href="https://grativy6.github.io/peer-review/#eight-trials">← Gallery</a><div class="brand"><span class="ticket" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> Eight trials</div>
+<div class="steps" aria-label="Progress"><span id="s1" aria-current="step">1 · Summary</span><span id="s2">2 · Trial log</span><span id="s3">3 · Compare</span></div></header>
+<h1>How <i>sure</i> were they?</h1>
+<p class="lead">Two forecasters made identical predictions on eight trials. Before each reading, both gave a probability of a hit. A prediction counts as a hit if it lands <b>within one unit</b> of the reading, including exactly one unit away.</p>
+<p class="fresh"><b>Practice.</b> This page contains both cards. For a fresh trial, share only the <a href="card-1.txt">first card</a>.</p>
+<section id="game">
+<p class="note" id="context"></p>
+<div class="gridtable" id="grid"></div>
+<small class="rule" id="scoring">For each forecaster, compare the observed hit rate at each probability level with the reported chance. Weight the two absolute differences by their shares of the trials and add them. Call that gap G.</small>
+<div class="progress" id="progress"></div>
+<form id="form">
+<fieldset aria-describedby="scoring"><legend>Whose calibration gap G is smaller on these trials?</legend>
+<div class="options">
+<label><input type="radio" name="vote" value="A">A</label>
+<label><input type="radio" name="vote" value="B">B</label>
+<label><input type="radio" name="vote" value="tie">Equal gaps</label>
+<label><input type="radio" name="vote" value="open">Cannot tell yet</label>
+</div>
+</fieldset>
+<details id="explain"><summary>Add a reason (optional)</summary><textarea id="reason" rows="3" maxlength="900" aria-label="Your reasoning" placeholder="What do the records support?"></textarea></details>
+<div class="bar"><small>Each answer locks before the next step.</small><button class="primary" id="record" type="submit" disabled>Lock answer &amp; open Card 2 →</button></div>
+</form>
+</section>
+<section id="after" hidden>
+<div id="verdict" class="result" tabindex="-1" aria-live="polite"></div>
+<div id="journal" class="log"></div>
+<div class="split" id="scorecards"></div>
+<small class="rule">Each filled dot is one hit out of four trials at the indicated probability. G and the difference in hit rates are in percentage points (pp). The Brier score is the mean squared difference between the probability and 1 for a hit or 0 for a miss.</small>
+<div class="lab">
+<h2>Move the confidence labels</h2>
+<p>Keep all eight predictions and reference readings fixed. Choose the two 75% labels in each half. Every arrangement obeys Card 1. Your submitted answers stay unchanged.</p>
+<div class="actions"><button type="button" id="revert">Use A</button><button type="button" id="shift">Shift A one row ↓</button><button type="button" id="perfect">Put 75% on every hit</button></div>
+<div id="sandbox">
+<div class="deck"><label>75% in trials 1–4<select id="early"></select></label><label>75% in trials 5–8<select id="late"></select></label></div>
+<div class="ribbon" id="ribbon"></div>
+<output class="stat" id="ribbonResult" aria-live="polite"></output><p id="why"></p>
+</div>
+<details><summary>Why the first card matters</summary>
+<p>Each half has six possible placements, for 36 logs per forecaster. Swapping the two logs swaps the winner. Giving both the same log produces a tie. Card 1 cannot choose among those histories.</p>
+<p>If you know how many hits occurred among the four 75% trials, you know the other group’s hit count too. That single count is enough here. To check how the count was made, retain each forecast, its trial ID and the later reference.</p>
+<p>Rolling A’s four 75% labels forward one row, with the last row wrapping to the first, reproduces B. This constructed match cannot tell us whether a real recording system misjoined anything. Eight synthetic cases do not establish future calibration.</p></details>
+<div class="bar"><small>This run stays in your browser until reset or reload.</small><button id="export" type="button">Save my two answers</button></div>
+</div>
+</section>
+<footer><span>Review 08 · Chris Pang &amp; Hearthline · Synthetic data</span><a href="https://github.com/Grativy6/peer-review/blob/main/two-zeros/eight-trials/README.md">Review &amp; answer key ↗</a><a href="https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/eight-trials.zip">Offline ZIP</a><button id="reset" type="button">Start over</button></footer>
+<noscript>Open card-1.txt to play without JavaScript.</noscript>
+</main>
+<script type="application/json" id="data">{"id":"eight-trials-v1","horizon":"one update","event":"absolute error <= 1","unit":"one synthetic state unit","trials":[{"id":"T01","prediction":12,"reference":12,"A":25,"B":25},{"id":"T02","prediction":9,"reference":10,"A":75,"B":25},{"id":"T03","prediction":16,"reference":18,"A":75,"B":75},{"id":"T04","prediction":11,"reference":8,"A":25,"B":75},{"id":"T05","prediction":14,"reference":16,"A":25,"B":25},{"id":"T06","prediction":8,"reference":7,"A":75,"B":25},{"id":"T07","prediction":17,"reference":17,"A":75,"B":75},{"id":"T08","prediction":10,"reference":13,"A":25,"B":75}]}</script>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), doc=JSON.parse($('data').textContent), trials=doc.trials;
+const hit=trials.map(t=>Number(Math.abs(t.prediction-t.reference)<=1)), A=trials.map(t=>t.A), B=trials.map(t=>t.B);
+const names={A:'A',B:'B',tie:'Equal gaps',open:'Cannot tell yet'};
+let responses=[];
+const pct=x=>x+'%', same=(p,q)=>p.every((v,i)=>q[i]===v);
+function stats(p){
+ const count=t=>p.reduce((a,q,i)=>a+(q===t?hit[i]:0),0);
+ const low=count(25),high=count(75);
+ const g=(Math.abs(25*low-25)+Math.abs(25*high-75))/2;
+ const b=p.reduce((t,q,i)=>t+(q/100-hit[i])**2,0)/8;
+ return {low,high,g,b}
+}
+const classify=(a,b)=>a===b?'tie':a<b?'A':'B';
+const tc=(v,c='')=>'<td class="'+c+'">'+v+'</td>', th=x=>'<th scope="col">'+x+'</th>';
+function tables(visible){
+ const r=trials.map((t,i)=>[tc(t.prediction),tc(t.reference),tc(hit[i]?'Hit':'Miss',hit[i]?'hit':'miss'),...[t.A,t.B].map(q=>visible?tc(pct(q),q===75?'high':'low'):tc('?','mask'))]);
+ const start=id=>'<table id="'+id+'" aria-label="Eight trials"><thead><tr>',middle='</tr></thead><tbody>',end='</tbody></table>';
+ const tr=(title,cells)=>'<tr><th scope="row">'+title+'</th>'+cells.join('')+'</tr>';
+ $('grid').innerHTML=start('wide')+['Trial',...trials.map(t=>t.id)].map(th).join('')+middle+
+ ['Prediction','Reading','Within one unit','A · chance of hit','B · chance of hit'].map((v,i)=>tr(v,r.map(x=>x[i]))).join('')+end+
+ start('mobile')+['Trial','Pred.','Read','Test','A','B'].map(th).join('')+middle+trials.map((v,i)=>tr(v.id,r[i])).join('')+end;
+}
+function draw(){
+ const n=responses.length;
+ [1,2,3].forEach(i=>{if(i===n+1)$('s'+i).setAttribute('aria-current','step');else $('s'+i).removeAttribute('aria-current')});
+ tables(n>0);
+ $('context').textContent=n===0?'In trials 1–4 each forecaster reported 25% twice and 75% twice. The same holds in trials 5–8. Use only this record.':n===1?'The log now links each probability to its trial ID. Take the links as verified for this exercise. Use the same rule and decide again.':'Both got 4 of 8 within tolerance. Each reported a 50% chance on average. Both have mean absolute error 1.5 units.';
+ $('form').hidden=n===2;$('after').hidden=n!==2;
+ $('progress').textContent=n===1?'Card 1 locked · '+names[responses[0].vote]:'';
+ $('record').textContent=n===0?'Lock answer & open Card 2 →':'Lock answer & compare →';
+ $('form').reset();$('explain').open=false;$('record').disabled=true;
+ if(n===2)reveal()
+}
+function rate(level,success){
+ return '<div class="meter"><span>'+level+'% bin</span><span aria-hidden="true" class="dots">'+[0,1,2,3].map(i=>'<b class="'+(i<success?'filled':'')+'"></b>').join('')+'</span><span>'+success+'/4 · '+pct(25*success)+' hit</span></div>'
+}
+function scorecard(label,p){
+ const r=stats(p);
+ return '<section class="box" id="box'+label+'"><div class="cardtop"><h3>Forecaster '+label+'</h3><span class="tag">G = '+r.g+' pp</span></div>'+rate(25,r.low)+rate(75,r.high)+'<small>Brier score '+r.b+' · 75% vs 25% bin '+(r.high>r.low?'+':'')+(r.high-r.low)*25+' pp</small></section>'
+}
+function reveal(){
+ const correct=['open',classify(stats(A).g,stats(B).g)];
+ $('verdict').innerHTML='<h2>The link makes the difference.</h2><p>Card 1 allowed either winner or a tie. On Card 2, A hit once in the 25% group and three times in the 75% group. B did the reverse.</p>';
+ $('journal').replaceChildren();
+ responses.forEach((r,i)=>{const el=document.createElement('p');el.textContent='Card '+(i+1)+' · You chose “'+names[r.vote]+'” · Supported answer “'+names[correct[i]]+'”'+(r.reason?' · '+r.reason:'');$('journal').append(el)});
+ $('scorecards').innerHTML=scorecard('A',A)+scorecard('B',B);
+ use(A)
+}
+const combos=['12','13','14','23','24','34'];
+for(const [id,n] of [['early',0],['late',4]]){
+ for(const s of combos){const pair=Array.from(s,x=>Number(x)+n);$(id).add(new Option(pair.join(' & '),pair.join('')))}
+ $(id).onchange=sandbox
+}
+function use(p){
+ const pick=offset=>p.map((v,i)=>v===75&&i>=offset&&i<offset+4?i+1:'').join('');
+ $('early').value=pick(0);$('late').value=pick(4);sandbox()
+}
+function sandbox(){
+ const slots=$('early').value+$('late').value;
+ const p=trials.map((_,i)=>slots.includes(String(i+1))?75:25),r=stats(p);
+ $('ribbon').innerHTML=p.map((v,i)=>'<span class="'+(v===75?'high':'low')+'">T0'+(i+1)+'<b>'+pct(v)+'</b><b>'+(hit[i]?'Hit':'Miss')+'</b></span>').join('');
+ $('ribbonResult').textContent='75% group · '+r.high+'/4 hits   |   G = '+r.g+' pp   |   Brier = '+r.b;
+ $('why').textContent=same(p,B)?'This is B. Moving A’s labels forward one row is enough to reproduce B’s score. A reporting difference and a logging slip could look identical.':same(p,A)?'This is A. Each reported chance matches its observed frequency on these eight trials.':r.high===4?'This placement has the lowest Brier score. All four high-chance trials hit, so their observed rate is 100%, above the 75% forecast. The gap is larger than A’s.':'The hit count, both half totals and mean confidence stay fixed. Only the links between probabilities and trials changed.'
+}
+$('form').onchange=()=>{$('record').disabled=!$('form').querySelector('input:checked')};
+$('form').onsubmit=e=>{
+ e.preventDefault();const chosen=$('form').querySelector('input:checked');if(!chosen||responses.length>=2)return;
+ responses.push({card:responses.length+1,vote:chosen.value,reason:$('reason').value.trim()});
+ draw();if(responses.length===1){$('context').tabIndex=-1;$('context').focus();$('context').scrollIntoView({block:'start'})}else $('verdict').focus()
+};
+$('shift').onclick=()=>use(A.slice(-1).concat(A.slice(0,-1)));
+$('perfect').onclick=()=>use(hit.map(t=>t?75:25));
+$('revert').onclick=()=>use(A);
+$('reset').onclick=()=>{responses=[];document.querySelectorAll('details').forEach(d=>d.open=false);$('journal').replaceChildren();$('verdict').replaceChildren();$('scorecards').replaceChildren();draw();window.scrollTo(0,0)};
+$('export').onclick=()=>{
+ if(responses.length!==2)return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify({fixture:doc.id,responses},null,2)+'\n'],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='eight-trials-responses.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+};
+draw();
+</script>
+</body>
+</html>

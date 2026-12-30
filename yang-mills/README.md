@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## All at Once · Four Colors on the Wilson Lattice
+
+**[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 30 December 2026** · [Study](all-at-once/README.md) · [Lean area estimate](all-at-once/LastSlice.lean#L76) · [Play](https://grativy6.github.io/peer-review/yang-mills/all-at-once/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/all-at-once.zip)
+
+Can many small responses add up to something a single test misses? [Four colors](all-at-once/PROOF.md) let compatible measurements share a bound independent of the size of the box. The [area estimate](all-at-once/AREA.md) holds at finite cutoff. The spatial response needed for a common rate as both rounds grow remains open. [Replay 101 theorem reports](all-at-once/VERIFY.md).
+
 ## The Second Voice · A Wilson Pair Bound and Three Clocks in Lean
 
 **[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 29 December 2026** · [Study](the-second-voice/README.md) · [Lean area law](the-second-voice/AreaLaw.lean#L121) · [Play](https://grativy6.github.io/peer-review/yang-mills/the-second-voice/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-second-voice.zip)

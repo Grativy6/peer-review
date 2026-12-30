@@ -6,6 +6,12 @@
 
 This is a focused review of two parts of Matthew C. Wright’s EFMW work. We distinguish the [frozen catalogue](https://github.com/enuminous/Monolithic_102_EFMW/blob/50e5119fdf933ef3a8cbcf202ca34c503bc8c751/README.md), [integer Lean helpers](https://github.com/enuminous/Monolithic-102-Zoo-Lean4/blob/74bf4fb6455b582a1e6a3b10ef2f08a1c33b754e/Monolithic102/Formalized.lean), [real-valued analysis](https://github.com/enuminous/Aristotle-102-Monolithic-Lean/blob/7555c5bdd133ac13c60fa06b17b6fa2e84feebca/RequestProject/Coherence.lean) and [Consistency Revision 1](https://enuminous.substack.com/p/the-monolithic-equations-consistency). Each answers a different question.
 
+## Eight trials · How sure were they?
+
+[**First card only**](https://grativy6.github.io/peer-review/two-zeros/eight-trials/card-1.txt) · [Practice with both cards](https://grativy6.github.io/peer-review/two-zeros/eight-trials/play.html) · [Review and answer key](eight-trials/README.md) · [Facilitator protocol](eight-trials/PROTOCOL.md) · [Offline ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/eight-trials.zip)
+
+Two forecasters give identical numerical predictions on eight synthetic trials. Can you tell whose confidence better fits the results? For a fresh reader, send only the text of Card 1 and record their answer before revealing Card 2.
+
 ## Who won? · December 27 follow-up
 
 [Play the five-card experiment](https://grativy6.github.io/peer-review/two-zeros/COLLAPSE-IDENTIFIABILITY-001/play.html) · [Read the math](COLLAPSE-IDENTIFIABILITY-001/README.md) · [Run a session](COLLAPSE-IDENTIFIABILITY-001/PROTOCOL.md) · [Facilitator ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/two-zeros/COLLAPSE-IDENTIFIABILITY-001.zip)
