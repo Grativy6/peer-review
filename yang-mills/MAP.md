@@ -13,6 +13,12 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## The Protected Share
+
+[Chris Pang with Hearthline](the-protected-share/README.md) · 30 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/the-protected-share/explore.html) · [Lean and Rocq](the-protected-share/PAIR.md) · [Proof map](the-protected-share/MAP.md) · [Replay](the-protected-share/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-protected-share.zip)
+
+[One protected row](the-protected-share/Criterion.lean) · [Whole group](the-protected-share/GuardChoir.lean) · [Sufficient physical test](the-protected-share/Narrow.lean). The 29 pairs cover the crowd and scalar comparisons. The Wilson application adds 47 Lean reports.
+
 ## Who Changed the Answer?
 
 30 December 2026 · Chris Pang with Hearthline. [Study](who-changed-the-answer/README.md) · [Play](https://grativy6.github.io/peer-review/yang-mills/who-changed-the-answer/explore.html) · [Proof map](who-changed-the-answer/MAP.md) · [44 paired claims](who-changed-the-answer/PAIR.md) · [Replay](who-changed-the-answer/VERIFY.md). The Wilson extension is Lean-only. The [model boundary](who-changed-the-answer/Boundary.md) is a hand argument.

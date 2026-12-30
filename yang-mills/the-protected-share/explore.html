@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The protected share</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183c37;--paper:#fffdf4;--rule:#c8d0bd;--green:#0d6654;--clay:#a04323;--gold:#f3b875}
+body{margin:0;background:#ece9d9;color:var(--ink);font:17px/1.5 Georgia,serif}
+main{background:var(--paper);max-width:910px;margin:clamp(0px,3vw,34px) auto;padding:clamp(16px,4vw,44px);box-shadow:0 12px 44px #24381518}
+header,footer,.row,.choice{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header,footer,small,button,.tag,output{font:600 14px/1.4 ui-monospace,Consolas,monospace}
+header{border-bottom:4px double var(--ink);padding-bottom:10px}
+h1,h2,p{margin:0}h1{font:normal clamp(40px,7vw,70px)/1.08 Georgia;letter-spacing:-.045em;margin:20px 0 10px}
+h2{font-size:25px;font-weight:normal;line-height:1.16}.tag,header{letter-spacing:.04em;text-transform:uppercase}
+section{margin:24px 0;border-top:1px solid var(--rule);padding-top:21px}
+.tag{color:var(--clay);display:block;margin-bottom:6px}
+.track{height:17px;background:#e5e6d5;border-radius:2px;overflow:hidden;margin-top:5px}
+.track i{display:block;background:var(--green);height:100%}
+.track i.alt{background:var(--clay)}
+.control{margin:13px 0}input{accent-color:var(--green);width:100%;margin-inline:0}
+button{cursor:pointer;border:1px solid var(--green);color:var(--green);background:transparent;padding:9px 12px;border-radius:5px}
+button[aria-pressed=true],button:hover{background:var(--green);color:white}
+.choice{justify-content:flex-start;margin:15px 0 10px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.read{margin:15px 0;padding:18px;background:#f1f0e3;border:1px solid var(--rule)}
+.read p{margin:12px 0 0}.meter+.meter{margin-top:14px}.rust{color:var(--clay)}
+#lights{display:grid;grid-template-columns:repeat(32,1fr);gap:3px;margin:13px 0}
+#lights i{aspect-ratio:1;background:var(--green);border-radius:50%}
+#lights i.dim{background:var(--clay)}
+details{font-size:16px}summary{cursor:pointer;font-weight:bold}
+details p{margin-top:10px}footer{border-top:4px double;padding-top:18px;margin-top:22px}
+a{color:var(--green)}.parts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:570px){.parts{grid-template-columns:1fr;gap:0}#lights{grid-template-columns:repeat(16,1fr)}}
+
+#lights {grid-template-columns:repeat(16,1fr)}
+#lights i{background:#ca7239}#lights i.dim{background:#0d6654}
+.tag{margin-top:2px}output{color:var(--green)}
+h1{font-size:clamp(32px,6vw,55px)}
+
+.chart{display:flex;align-items:end;gap:2px;height:174px;border-bottom:1px solid var(--green);background:repeating-linear-gradient(to bottom,#dadcca 0 1px,transparent 1px 25%)}
+.chart i{display:block;flex:1;min-width:0;background:var(--green);border-radius:2px 2px 0 0}
+.chart i:first-child{background:var(--clay)}
+.chart i.pass{background:#509a78}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;margin-top:5px}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;background:#075d44;margin-right:5px}
+.key .rust::before{background:var(--clay)}.key .pass::before{background:#509a78}.key span:last-child::before{background:#b9b9a6}
+.read .row{padding:6px 0;border-bottom:1px solid var(--rule)}.read .row:last-child{border-bottom:none}
+h1{font-size:clamp(32px,7vw,59px)}.chart i.fail{background:#b9b9a6}
+</style></head>
+<body><main>
+<header><a style="color:inherit" href="https://grativy6.github.io/peer-review/#the-protected-share">← Gallery</a><span>21 · Lean × Rocq</span></header>
+<h1>The protected share</h1>
+<p>Every witness reports the same hidden sign correctly four times out of five. The first reader sees everyone’s reports. The last sees just one. Which reader makes the larger test?</p>
+<section><div class="row"><label for="n">Number of witnesses</label><output id="N"></output></div>
+<input id="n" type="range" min="1" max="64" value="8">
+<div class="choice"><button id="few">Two</button><button id="more">Sixteen</button><button id="many">Sixty-four</button></div>
+<div class="row"><label for="qual">Minimum agreement</label><output id="pct"></output></div>
+<input id="qual" type="range" min="1" max="100" value="50">
+</section>
+<section><span class="tag">Full information → one remaining report</span>
+<div class="chart" id="chart" role="img" aria-label="Test mass in elimination order, tallest possible bar 1.44"></div>
+<div class="key"><span class="rust">First, exact</span><span class="pass">Meets threshold</span><span style="color:#525347">Below threshold</span></div>
+<div class="read" aria-live="polite">
+<div class="row">First reader’s mass <output id="first"></output></div>
+<div class="row">Last reader’s mass <output id="last"></output></div>
+<div class="row">First reader’s share <output id="share"></output></div>
+<div class="row">Share meeting your threshold <output id="total"></output></div>
+<div class="row">Readers meeting it <output id="hits"></output></div>
+</div>
+<p>The first test is perfectly aligned. It can be tiny because few reports change the answer. The last test has a large swing on its own evidence, even when it barely agrees with the full signal.</p>
+</section>
+<section><div class="row"><label for="t">Additional ticks</label><output id="T"></output></div>
+<input id="t" type="range" min="0" max="200" value="10">
+<div class="read"><div class="row">Remaining fraction of initial energy <output id="energy"></output></div></div>
+<p>Time scales every test by the same factor. The shares above remain unchanged. Masses use tick zero as their unit.</p>
+<details><summary>What the bars measure</summary><p>At each removal, average the hidden sign given only the remaining reports. The test is the change in that estimate when one of the remaining reports flips. Bar height is its mean square. Agreement is the absolute mean product with the change in the full estimate, divided by bar mass. The bars use the same linear scale, with a one-pixel minimum for a positive value.</p>
+<p>The browser groups histories by counts and uses floating-point arithmetic. The threshold is inclusive. This is the noisy-report model. Its shrinking shares do not establish a result for Wilson fields.</p></details></section>
+<footer><a href="README.md">Argument</a><a href="PAIR.md">Matched proofs</a><button id="reset">Reset</button></footer>
+<script>
+const e=id=>document.getElementById(id);
+const C=[[1]]; for(let n=1;n<=64;n++)C.push(Array.from({length:n+1},(_,k)=>(C[n-1][k]||0)+(C[n-1][k-1]||0)));
+function swing(n,k){const a=4**k,b=4**(n-k);return 30*a*b/((4*a+b)*(a+4*b))}
+function probability(n,k){return (4**k+4**(n-k))/(2*5**n)}
+function rows(n){
+ let data=[];
+ for(let m=n-1;m>=0;m--){
+  let s=0,c=0;
+  for(let k=0;k<=m;k++){
+   const d=swing(m,k);
+   s+=C[m][k]*probability(m,k)*d*d;
+   for(let h=0;h<=n-1-m;h++)c+=C[m][k]*C[n-1-m][h]*probability(n-1,k+h)*d*swing(n-1,k+h);
+  }
+  data.push({s,quality:m===n-1?1:c/s});
+ }
+ return data;
+}
+function fmt(x){return x>0&&x<0.0001?x.toExponential(5):x.toFixed(6)}
+function draw(){
+ const n=+e('n').value,eta=+e('qual').value/100,t=+e('t').value;
+ const values=rows(n),all=values.reduce((a,b)=>a+b.s,0);
+ const yes=values.filter(v=>v.quality>=eta);
+ e('N').textContent=n;e('pct').textContent=e('qual').value+'%';e('T').textContent=t;
+ e('chart').replaceChildren(...values.map((v,k)=>{const el=document.createElement('i');el.className=k===0?'':v.quality>=eta?'pass':'fail';el.style.height=Math.max(1,v.s/1.44*174)+'px';el.title='Row '+(k+1)+' · '+fmt(v.s)+' · agreement '+fmt(v.quality);return el}));
+ e('first').textContent=fmt(values[0].s);e('last').textContent=fmt(values.at(-1).s);
+ e('share').textContent=fmt(100*values[0].s/all)+'%';e('total').textContent=fmt(100*yes.reduce((a,b)=>a+b.s,0)/all)+'%';e('hits').textContent=yes.length+' / '+n;
+ let missing=0;for(let k=0;k<=n;k++)missing+=C[n][k]*(2*4**n)/(4**k+4**(n-k))/5**n;
+ e('energy').textContent=fmt(100*(1-missing/2)**(2*t))+'%';
+}
+for(const id of ['n','qual','t'])e(id).oninput=draw;
+for(const [id,k] of [['few',2],['more',16],['many',64]])e(id).onclick=()=>{e('n').value=k;draw()};
+e('reset').onclick=()=>{e('n').value=8;e('t').value=10;e('qual').value=50;draw()};draw();
+</script>
+<script>
+if(location.protocol==='https:' && location.hostname==='grativy6.github.io'){
+ for(const a of document.querySelectorAll('footer a')) a.href='https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-protected-share/'+a.getAttribute('href');
+}
+</script></main></body></html>

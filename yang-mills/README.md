@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## The Protected Share
+
+[Chris Pang with Hearthline](the-protected-share/README.md) · 30 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/the-protected-share/explore.html) · [Lean and Rocq](the-protected-share/PAIR.md) · [Proof map](the-protected-share/MAP.md) · [Replay](the-protected-share/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-protected-share.zip)
+
+In the noisy crowd even all readings meeting a fixed positive agreement threshold can lose their combined share. On the Wilson lattice we relate one strongest reading to the prediction error from hiding one link. The physical lower bound remains open.
+
 ## Who Changed the Answer?
 
 [Chris Pang with Hearthline](who-changed-the-answer/README.md) · 30 December 2026 · [Try the crowd](https://grativy6.github.io/peer-review/yang-mills/who-changed-the-answer/explore.html) · [Lean and Rocq](who-changed-the-answer/PAIR.md) · [Wilson proof](who-changed-the-answer/Always.lean) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/who-changed-the-answer.zip)

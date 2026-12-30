@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 45 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 46 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -101,6 +101,10 @@ Can a shrinking signal keep a larger fraction of what remains? Move the starting
 **[Who Changed the Answer?](yang-mills/who-changed-the-answer/README.md)** · [Try the crowd](https://grativy6.github.io/peer-review/yang-mills/who-changed-the-answer/explore.html) · [Lean and Rocq](yang-mills/who-changed-the-answer/PAIR.md) · [Wilson result](yang-mills/who-changed-the-answer/Always.lean) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/who-changed-the-answer.zip)
 
 A growing crowd can reveal a hidden sign while each report matters less. A separate Wilson proof protects a positive reading at every finite volume and delay. A uniform positive fraction remains open.
+
+**[The Protected Share](yang-mills/the-protected-share/README.md)** · [Try the experiment](https://grativy6.github.io/peer-review/yang-mills/the-protected-share/explore.html) · [Lean and Rocq](yang-mills/the-protected-share/PAIR.md) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-protected-share.zip)
+
+A reader catches every change it is asked to measure. Can it still miss almost the entire signal? A noisy crowd gives one answer. A separate Wilson theorem connects the strongest protected reading to the cost of hiding a link.
 
 ## 20 · Off with which row?
 
