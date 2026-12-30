@@ -1,0 +1,5 @@
+F 12/34 apart 16 visible 8 lost 8
+F 13/24 apart 16 visible 0 lost 16
+G 12/34 apart 16 visible 0 lost 16
+G 13/24 apart 16 visible 8 lost 8
+PASS 4374 exact comparisons across 729 permissions, three signals and two laws

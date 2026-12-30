@@ -13,6 +13,10 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## One Floor for Every Round
+
+30 December 2026 · Chris Pang with Hearthline. [Study](one-floor-for-every-round/README.md) · [Proof map](one-floor-for-every-round/MAP.md) · [Pooling loss](one-floor-for-every-round/Ledger.lean#L32) · [Checks](one-floor-for-every-round/VERIFY.md). The bound is uniform over rounds at a fixed even site. A common positive floor through the lattice limits remains open.
+
 ## When the Switch Hardly Ever Matters
 
 30 December 2026 · Chris Pang with Hearthline. [Study](when-the-switch-hardly-ever-matters/README.md) · [Lean modules](when-the-switch-hardly-ever-matters/MAP.md) · [Replay](when-the-switch-hardly-ever-matters/VERIFY.md). The physical conclusion is conditional.

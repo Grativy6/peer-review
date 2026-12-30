@@ -90,6 +90,10 @@ When can strong signals hide behind rare changes? A voting tree leads to a Wilso
 
 A rare change can almost disappear when averaged. A different Wilson measurement gives a stronger bound. The lower estimate for selected signals remains open.
 
+**[One Floor for Every Round](yang-mills/one-floor-for-every-round/README.md)** · [Wilson winners](yang-mills/one-floor-for-every-round/Winners.lean#L38) · [Pooling loss](yang-mills/one-floor-for-every-round/Ledger.lean#L32) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/one-floor-for-every-round.zip)
+
+Fix the lattice before naming the competitors. One positive bound works for every pair of winners spanning a plane. Lean also checks why this particular guarantee vanishes when the volume grows.
+
 ## 20 · Off with which row?
 
 **28 December 2026** · Charles L. Dodgson (Lewis Carroll), [*Condensation of Determinants*](https://www.jstor.org/stable/112607), 1866, pp. 150–155.

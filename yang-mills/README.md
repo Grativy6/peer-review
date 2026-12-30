@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## One Floor for Every Round
+
+[Chris Pang with Hearthline](one-floor-for-every-round/README.md) · 30 December 2026 · [Winner theorem](one-floor-for-every-round/Winners.lean#L38) · [Lattice limits](one-floor-for-every-round/Refinement.lean#L66) · [Replay](one-floor-for-every-round/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/one-floor-for-every-round.zip)
+
+At a fixed even Wilson lattice, one positive coefficient works for every round pair spanning a plane. We also compute exactly how much response disappears when the tests share a plan. The guaranteed coefficient tends to zero in the lattice limits. The optimal pooled reading may be larger.
+
 ## When the Switch Hardly Ever Matters
 
 [Chris Pang with Hearthline](when-the-switch-hardly-ever-matters/README.md) · 30 December 2026 · [Why variance matters](when-the-switch-hardly-ever-matters/Bonus.lean) · [Wilson bound](when-the-switch-hardly-ever-matters/Comparison.lean) · [Verification](when-the-switch-hardly-ever-matters/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/when-the-switch-hardly-ever-matters.zip)
