@@ -1,0 +1,112 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+PASS OneDirection a354a3b9f3d17b67effac8121f68ff6eb844953cb924bbbbedde20adcdb24933 11 reports and kernel replay
+PASS Orbit 3097ffb98aec012903865b615b50589faf3c917fc102f230841c01f76ad390b3 4 reports and kernel replay
+PASS Recover 1e82a68e97f005ea61e27df5f4650c2ac2c3a3ea096eccc2ecc543e11c67f433 5 reports and kernel replay
+PASS Slice 2ee85e58e11e0fd68327b6701046b3ce0fb8cb4147de7d1053ba5d1b975d8fdb 4 reports and kernel replay
+PASS Rounds 59079690153b1c73c6c85cd52629d814dc184248b47cddfb0f067ccde23e1b71 9 reports and kernel replay
+PASS Threshold d7645fd90dc4cb170a16395b581cfbcf47b1300a53d94655add32c310a3ded5b 3 reports and kernel replay
+PASS Rare b5ca7b8f1025013f945cb061e2fc8404a7d69369d2c7891ea737191c48c53d17 3 reports and kernel replay
+PASS Moments 1c27a64b8cf4e6c7bb28537cbe71674dded3da06092ae9107cd88e8ca6954b84 4 reports and kernel replay
+PASS SpatialFloor 852195c6e075eb1a2b5d90fc491c74d2227b801f56ce02286b0214df49bbfafa 4 reports and kernel replay
+PASS Survival 49118206a631f30113d7cd256e6164200e0165fb635bf2c9d2fd8c4a25859021 3 reports and kernel replay
+PASS Variance 10d8cfb89f2254f3949f9f8aebb45ce46185a5e98a3f6beda1a3a07b61023a9c 2 reports and kernel replay
+PASS Optimum 573619210cf54fd1f9ac33a9367490c42a28b45f7d1e884b23197b957e2f4927 2 reports and kernel replay
+PASS Bonus 9583a45b9f69b2f72239eeab486c5b63a5efdf8d1ec67de700be91a1604483d3 1 reports and kernel replay
+PASS Bank 69ce5fa2083b776e094c1ab525a2a2935d55133c58f9a551a054c1da5c080ac4 3 reports and kernel replay
+PASS Center 1c7726a18e4f6232c69fdfbb8597a71080b9f03d1a69bb7739887ae802d3892b 2 reports and kernel replay
+PASS Torus 42496204a5df638a4b130b6df53dfa7d3187316d5542b59917c10b2b86273548 2 reports and kernel replay
+PASS Comparison 69565ecc5a3b8ba74883ad025b72f61e852d67aa4effd12f672c1d56d327a5a8 4 reports and kernel replay
+PASS Threshold2 e23ab51bcf88c1b47a720c55693cfb2d2af5f8739b00ecacd2aa9686c4655b95 6 reports and kernel replay
+PASS Walk f2624811b7d35226028f639cc16f22e5ff517a9779120f327152aaacc52628b5 1 reports and kernel replay
+PASS Displacement 4a7ce20dcbee13ca4df1ae07a7a300783e20e3f33c86211fb5d671f253fdaa7d 4 reports and kernel replay
+PASS Isolate c3d8ba21ba6008b6d8906ad696598a405fe564ce174e733be618b94df1c59ad9 3 reports and kernel replay
+PASS Square fbdee431093c2c1ad608b4f12013cf821156ac426c4f3e6eae0686b2b6d6ee42 4 reports and kernel replay
+PASS Cover 4306ba5e9d179f7862d9b8e5735dcef7824d14f248719c543055708fe3788800 3 reports and kernel replay
+PASS CenterPlane efe90b50a3cad15e89cae388e9484cdb88755cccf5b1b6206bde8981b5492687 3 reports and kernel replay
+PASS Single e7c2d471ce30f5c94fed619e778420f53e8243b589fb7ff1e16a5ebe36a72378 2 reports and kernel replay
+PASS Maximum f7ce86362ecb0575aa9bc5a838f8241c4f531cec2e3f154ed8ce8a67c23de7d3 3 reports and kernel replay
+PASS Uniform 7f17fd13d586d020a66298572bd1acbf3262bddc6baff90c70cecaa132e7709d 3 reports and kernel replay
+PASS Winners 037d95f82be8a75c39ec315769a2bb4a1ac28dc552703cc88aedbb560926e249 6 reports and kernel replay
+PASS Refinement 62c069f0e2a756577ac3c3d2f58105717bc44fad753b2410e0bb3b3de4433816 4 reports and kernel replay
+PASS Loss 1f768d7f97227f39805fbc5103ead4bdfb281f78f009d78eccb1c759d26a9a5a 2 reports and kernel replay
+PASS Ledger 1abe981ddf4ee34459235c930bd2d3d16a73374b9814100b9ae23a53f606b07a 4 reports and kernel replay
+PASS Peach dcaaa34f960b20f1d4562b9c2fb7cf156bc45b0b9ce8e95c1c5e94ea0bca440b 5 reports and kernel replay
+'AfterStep.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Room 769390d781f2664aacd945767f83bb34de5ec443f711c672f5de33541e9d9e83 4 reports and kernel replay
+'AfterStep.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.peak_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.shift_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Trajectory a84a6ef4829c183ac87200beb5f939e139c50af43b0885b08d53fe43322d9646 7 reports and kernel replay
+'AfterStep.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.selfadj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.represents_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.window_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Windows e536749e6a3f32d9c529cf8b176061ee518841c403e186579dd5809b48ba8f6c 3 reports and kernel replay
+'AfterStep.one_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.all_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Delay c61d8e973e7fdd64765e2a36e692affe71525999bebb46c79892e7cf0c7df122 2 reports and kernel replay
+'AfterStep.credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.delayed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Anywhere 9107d9f51c123d8613a8ec311f1683d0a214b3ecd6fa8014e0ad34d618c64706 4 reports and kernel replay
+'AfterStep.recorded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.delayed_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.slow_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Contrast c4c4fb913404ba29fbfc4da9267f2fce3b86a4666d67e5e0e7b900dd8328445e 3 reports and kernel replay
+'AfterStep.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.bend_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.one_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Dual 5eb0af8fc247545cf5709f80c52a59a463d92c7dc7e83e07990fee9c1d034f0c 2 reports and kernel replay
+'AfterStep.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.row_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LocalMove 1fdb806ff31a545e845a0066e96ad1d4315b5b005987153be2d4cfa317914d2c 2 reports and kernel replay
+'AfterStep.step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.compare_rotations' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Spin fad807520146855a25588515554ebafa71f4fc02e9997694b590446a296efaec 4 reports and kernel replay
+'AfterStep.spin_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.spin_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.spin_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.spin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Remove 8365d7dee10bd433a4fb5cbc76c1b9d9a334847aa4d5e91fd7ba5ffb634c96e9 4 reports and kernel replay
+'AfterStep.shrink_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.shrink_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.shrink_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.shrink_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Order d1529fa83545e3462669f6aeeb17afe8a3a5159399d8d24d4bc588f716aa8b35 1 reports and kernel replay
+'AfterStep.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LocalBudget 7c97d23cf5618a360272e55e33764c386499fe4b479387cec0289fc9295bb8e3 1 reports and kernel replay
+'AfterStep.local_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Build 27d04ed08a71225142c659c0e42b8993f0f0e579eed99774ef4ad2db17a2373f 2 reports and kernel replay
+'AfterStep.remove_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Part 8f4b1197211199888dc5d139ad4f83d5d02c28b613b6357f72c253fbebb4e302 2 reports and kernel replay
+'AfterStep.centered_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Box 710fa4412feafb601430dd053d9a3ebe6ea49cc876365cc28d54526fe0d280c9 3 reports and kernel replay
+'AfterStep.prepared_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.one_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Alignment 29efb26d31917f09da4dd55750890f3b6f3ea8f34a45c1e691bcdcf0a2c0652d 3 reports and kernel replay
+'AfterStep.ratio_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Drift cef6655d67e854c493521676c1e409e9e881cf720919d1514aa44427f5623285 2 reports and kernel replay
+'AfterStep.row_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.drift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Growing 28cabc05b4849811a4ba2d9585c81c06d1448d003dc6f534968565e434d1541f 3 reports and kernel replay
+'AfterStep.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.all_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.into_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Tail 4d98bdf1ca565ff7b9c55b83ee255c1e4adb8cba37f254d94b4ae9e2bdb516f8 2 reports and kernel replay
+'AfterStep.aligned_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AfterStep.silent_at_every_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 20 new modules and 59 reports

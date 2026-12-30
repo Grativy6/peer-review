@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After Any Step · Chris Pang · Review 21</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183c37;--paper:#fffdf4;--rule:#c8d0bd;--green:#0d6654;--clay:#a04323;--gold:#f3b875}
+body{margin:0;background:#ece9d9;color:var(--ink);font:17px/1.5 Georgia,serif}
+main{background:var(--paper);max-width:910px;margin:clamp(0px,3vw,34px) auto;padding:clamp(16px,4vw,44px);box-shadow:0 12px 44px #24381518}
+header,footer,.row,.choice{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header,footer,small,button,.tag,output{font:600 14px/1.4 ui-monospace,Consolas,monospace}
+header{border-bottom:4px double var(--ink);padding-bottom:10px}
+h1,h2,p{margin:0}h1{font:normal clamp(40px,7vw,70px)/1.08 Georgia;letter-spacing:-.045em;margin:20px 0 10px}
+h2{font-size:25px;font-weight:normal;line-height:1.16}.tag,header{letter-spacing:.04em;text-transform:uppercase}
+section{margin:24px 0;border-top:1px solid var(--rule);padding-top:21px}
+.tag{color:var(--clay);display:block;margin-bottom:6px}
+.track{height:17px;background:#e5e6d5;border-radius:2px;overflow:hidden;margin-top:5px}
+.track i{display:block;background:var(--green);height:100%}
+.track i.alt{background:var(--clay)}
+.control{margin:13px 0}input{accent-color:var(--green);width:100%;margin-inline:0}
+button{cursor:pointer;border:1px solid var(--green);color:var(--green);background:transparent;padding:9px 12px;border-radius:5px}
+button[aria-pressed=true],button:hover{background:var(--green);color:white}
+.choice{justify-content:flex-start;margin:15px 0 10px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.read{margin:15px 0;padding:18px;background:#f1f0e3;border:1px solid var(--rule)}
+.read p{margin:12px 0 0}.meter+.meter{margin-top:14px}.rust{color:var(--clay)}
+#lights{display:grid;grid-template-columns:repeat(32,1fr);gap:3px;margin:13px 0}
+#lights i{aspect-ratio:1;background:var(--green);border-radius:50%}
+#lights i.dim{background:var(--clay)}
+details{font-size:16px}summary{cursor:pointer;font-weight:bold}
+details p{margin-top:10px}footer{border-top:4px double;padding-top:18px;margin-top:22px}
+a{color:var(--green)}.parts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:570px){.parts{grid-template-columns:1fr;gap:0}#lights{grid-template-columns:repeat(16,1fr)}}
+</style></head>
+<body><main>
+<header><a href="https://grativy6.github.io/peer-review/#after-any-step">← Gallery</a><span>Review 21 · Chris Pang with Hearthline</span><span>Two proof systems · One toy</span></header>
+<h1>After any step</h1>
+<p>A fast signal and a slow signal start with half the energy each. If you wait long enough, can a smaller signal keep a larger share of what it has left?</p>
+<section><span class="tag">01 / Let time pass</span><h2>Move the starting line.</h2>
+<div class="parts">
+<label class="control"><span class="row">Starting tick <output id="now" for="t"></output></span><input id="t" type="range" min="0" max="48" value="0"></label>
+<label class="control"><span class="row">Further ticks <output id="wait" for="s"></output></span><input id="s" type="range" min="0" max="15" value="3"></label>
+</div>
+<div class="read">
+<div class="meter"><div class="row">Energy at the start of the window <output id="energy"></output></div><div class="track"><i id="eBar"></i></div></div>
+<div class="meter"><div class="row">Share kept over the window <output id="ratio"></output></div><div class="track"><i id="rBar"></i></div></div>
+<div class="meter"><div class="row rust">Guarantee from the very first step <output id="floor"></output></div><div class="track"><i id="fBar" class="alt"></i></div></div>
+<p id="timeNote"></p></div></section>
+<section><span class="tag">02 / Grow the box</span><h2>Can the same amount of test energy go quiet?</h2>
+<p>Split the energy at the end of the window evenly among the switches. Keep the total fixed while you change their number.</p>
+<label class="control"><span class="row">Switches <output id="count" for="n"></output></span><input id="n" type="range" min="0" max="8" value="4"></label>
+<div class="choice"><button id="fixed" aria-pressed="true">Keep agreement</button><button id="fade" aria-pressed="false">Let agreement fade</button></div>
+<div id="lights" aria-hidden="true"></div>
+<div class="read" aria-live="polite">
+<div class="row">Test energy <output id="total"></output></div>
+<div class="row">Agreement <output id="align"></output></div>
+<div class="meter"><div class="row">Share recovered <output id="share"></output></div><div class="track"><i id="sBar"></i></div></div>
+<p id="explain"></p></div>
+<details><summary>What did the two checkers prove?</summary>
+<p>At tick k the toy has energy r(k) = (0.25ᵏ + 0.96ᵏ)/2. The first retention ratio is 0.605. Later ratios can only increase. The future energy is at least 0.605ˢ times the current energy for every integer delay s.</p>
+<p>The box uses the scalar comparison with unit contrast and unit energy factor. If the total test energy is S, agreement is u and the cost is S, the certified reading is u²S. Here the displayed reading equals that lower bound. Choose u = 1 or u = 1/√N. Each dot shows one row and its color intensity tracks agreement, with a minimum for visibility.</p>
+<p>Both systems prove the scalar implications. This toy deliberately supplies its two agreement laws. It does not simulate Wilson fields or settle the law followed by the real winners. The Wilson extension is in Lean.</p>
+</details></section>
+<footer><a href="README.md">Read the argument</a><a href="PAIR.md">Lean and Rocq</a><a href="https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/after-any-step.zip">Proof ZIP</a><button id="reset">Start over</button></footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const pct = v => (v*100).toFixed(2)+'%';
+const r = t => (.25**t+.96**t)/2;
+let dim=false;
+function meter(id,bar,x){el(id).textContent=pct(x);el(bar).style.width=(100*x)+'%'}
+function draw(){
+ const t=+el('t').value,s=+el('s').value,n=2**+el('n').value;
+ el('now').textContent=t;el('wait').textContent=s;el('count').textContent=n;
+ meter('energy','eBar',r(t));meter('ratio','rBar',r(t+s)/r(t));meter('floor','fBar',r(1)**s);
+ el('timeNote').textContent='At tick '+(t+s)+', '+pct(r(t+s))+' of the original energy is left. The guarantee follows the moving starting line.';
+ const u=dim?1/Math.sqrt(n):1;
+ el('fixed').setAttribute('aria-pressed',String(!dim));el('fade').setAttribute('aria-pressed',String(dim));
+ el('lights').replaceChildren(...Array.from({length:n},()=>{const dot=document.createElement('i');if(dim)dot.className='dim';dot.style.opacity=.15+.85*u;return dot}));
+ el('total').textContent=r(t+s).toFixed(5);el('align').textContent=pct(u);
+ meter('share','sBar',dim?1/n:1);
+ el('explain').textContent=dim?'Each doubling halves the recovered share. The switches still have the same total test energy.':'Every switch adds its share. Doubling the number changes nothing in the total.';
+}
+for(const id of ['n','s','t'])el(id).oninput=draw;
+el('fixed').onclick=()=>{dim=false;draw()};el('fade').onclick=()=>{dim=true;draw()};
+el('reset').onclick=()=>{dim=false;el('t').value=0;el('s').value=3;el('n').value=4;draw()};draw();
+</script>
+<script>
+if (location.protocol === 'https:' && location.hostname === 'grativy6.github.io') {
+  for (const link of document.querySelectorAll('footer a')) {
+    const file = link.getAttribute('href');
+    if (file === 'README.md' || file === 'PAIR.md') link.href = 'https://github.com/Grativy6/peer-review/blob/main/yang-mills/after-any-step/' + file;
+  }
+}
+</script></body></html>

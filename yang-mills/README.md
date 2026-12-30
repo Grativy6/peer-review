@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## After Any Step
+
+[Chris Pang with Hearthline](after-any-step/README.md) · 30 December 2026 · [Play the two controls](https://grativy6.github.io/peer-review/yang-mills/after-any-step/explore.html) · [Lean and Rocq](after-any-step/PAIR.md) · [Wilson proof](after-any-step/Growing.lean#L40) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/after-any-step.zip)
+
+Follow a fixed mixture through any number of additional steps. Then grow the box. At fixed mesh one lower bound on test size works across volumes. The signed agreement needed for a positive physical reading remains open.
+
 ## One Floor for Every Round
 
 [Chris Pang with Hearthline](one-floor-for-every-round/README.md) · 30 December 2026 · [Winner theorem](one-floor-for-every-round/Winners.lean#L38) · [Lattice limits](one-floor-for-every-round/Refinement.lean#L66) · [Replay](one-floor-for-every-round/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/one-floor-for-every-round.zip)

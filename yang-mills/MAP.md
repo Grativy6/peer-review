@@ -13,6 +13,10 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## After Any Step
+
+30 December 2026 · Chris Pang with Hearthline. [Study](after-any-step/README.md) · [Play](https://grativy6.github.io/peer-review/yang-mills/after-any-step/explore.html) · [Proof map](after-any-step/MAP.md) · [Twelve paired claims](after-any-step/PAIR.md) · [Replay](after-any-step/VERIFY.md). Lean checks the Wilson extension separately. The volume result bounds test size, with uniform signed agreement still open.
+
 ## One Floor for Every Round
 
 30 December 2026 · Chris Pang with Hearthline. [Study](one-floor-for-every-round/README.md) · [Proof map](one-floor-for-every-round/MAP.md) · [Pooling loss](one-floor-for-every-round/Ledger.lean#L32) · [Checks](one-floor-for-every-round/VERIFY.md). The bound is uniform over rounds at a fixed even site. A common positive floor through the lattice limits remains open.
