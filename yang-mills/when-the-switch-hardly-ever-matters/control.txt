@@ -1,0 +1,4 @@
+PASS 3072 three-bit tables including both laws and all orders
+corner n 3 old share 3/7 new share 1
+corner n 10 old share 10/1023 new share 1
+depth 60 lower bound on squared retention 0.9999999362168741 upper bound on old scaled response 0.0003848155748797956

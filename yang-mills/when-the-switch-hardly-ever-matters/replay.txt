@@ -1,0 +1,42 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+PASS OneDirection a354a3b9f3d17b67effac8121f68ff6eb844953cb924bbbbedde20adcdb24933 11 reports and kernel replay
+PASS Orbit 3097ffb98aec012903865b615b50589faf3c917fc102f230841c01f76ad390b3 4 reports and kernel replay
+PASS Recover 1e82a68e97f005ea61e27df5f4650c2ac2c3a3ea096eccc2ecc543e11c67f433 5 reports and kernel replay
+PASS Slice 2ee85e58e11e0fd68327b6701046b3ce0fb8cb4147de7d1053ba5d1b975d8fdb 4 reports and kernel replay
+PASS Rounds 59079690153b1c73c6c85cd52629d814dc184248b47cddfb0f067ccde23e1b71 9 reports and kernel replay
+PASS Threshold d7645fd90dc4cb170a16395b581cfbcf47b1300a53d94655add32c310a3ded5b 3 reports and kernel replay
+PASS Rare b5ca7b8f1025013f945cb061e2fc8404a7d69369d2c7891ea737191c48c53d17 3 reports and kernel replay
+PASS Moments 1c27a64b8cf4e6c7bb28537cbe71674dded3da06092ae9107cd88e8ca6954b84 4 reports and kernel replay
+PASS SpatialFloor 852195c6e075eb1a2b5d90fc491c74d2227b801f56ce02286b0214df49bbfafa 4 reports and kernel replay
+PASS Survival 49118206a631f30113d7cd256e6164200e0165fb635bf2c9d2fd8c4a25859021 3 reports and kernel replay
+PASS Variance 10d8cfb89f2254f3949f9f8aebb45ce46185a5e98a3f6beda1a3a07b61023a9c 2 reports and kernel replay
+'RareResponse.weighted_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RareResponse.score_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Optimum 573619210cf54fd1f9ac33a9367490c42a28b45f7d1e884b23197b957e2f4927 2 reports and kernel replay
+'RareResponse.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RareResponse.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Bonus 9583a45b9f69b2f72239eeab486c5b63a5efdf8d1ec67de700be91a1604483d3 1 reports and kernel replay
+'RareResponse.bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Bank 69ce5fa2083b776e094c1ab525a2a2935d55133c58f9a551a054c1da5c080ac4 3 reports and kernel replay
+'RareResponse.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RareResponse.cost_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RareResponse.bill_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Center 1c7726a18e4f6232c69fdfbb8597a71080b9f03d1a69bb7739887ae802d3892b 2 reports and kernel replay
+'RareResponse.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RareResponse.center_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Torus 42496204a5df638a4b130b6df53dfa7d3187316d5542b59917c10b2b86273548 2 reports and kernel replay
+'RareResponse.sparse_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RareResponse.four_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Comparison 69565ecc5a3b8ba74883ad025b72f61e852d67aa4effd12f672c1d56d327a5a8 4 reports and kernel replay
+'RareResponse.stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RareResponse.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RareResponse.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RareResponse.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Threshold2 e23ab51bcf88c1b47a720c55693cfb2d2af5f8739b00ecacd2aa9686c4655b95 6 reports and kernel replay
+'RareResponse.retains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RareResponse.at_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RareResponse.as_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RareResponse.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RareResponse.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RareResponse.slow_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 8 new modules and 22 reports

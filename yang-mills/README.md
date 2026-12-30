@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## When the Switch Hardly Ever Matters
+
+[Chris Pang with Hearthline](when-the-switch-hardly-ever-matters/README.md) · 30 December 2026 · [Why variance matters](when-the-switch-hardly-ever-matters/Bonus.lean) · [Wilson bound](when-the-switch-hardly-ever-matters/Comparison.lean) · [Verification](when-the-switch-hardly-ever-matters/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/when-the-switch-hardly-ever-matters.zip)
+
+Two voting trees show how a signal can survive while each change becomes rare. The new Wilson estimate removes the need for a separate fourth-moment bound on this route. Proving a positive response for the selected planes remains open.
+
 ## What the Switches Can Hear
 
 [Chris Pang with Hearthline](what-the-switches-can-hear/README.md) · 30 December 2026 · [Proof map](what-the-switches-can-hear/MAP.md) · [Two-block survival](what-the-switches-can-hear/Survival.lean#L72) · [Replay](what-the-switches-can-hear/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/what-the-switches-can-hear.zip)

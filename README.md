@@ -86,6 +86,10 @@ Four colors let small responses share a bound whose cost stays fixed as the box 
 
 When can strong signals hide behind rare changes? A voting tree leads to a Wilson measurement test in Lean. A separate hand construction shows why selecting the right signals matters. The lower estimate for the selected pairs remains open.
 
+**[When the Switch Hardly Ever Matters](yang-mills/when-the-switch-hardly-ever-matters/README.md)** · [Lean comparison](yang-mills/when-the-switch-hardly-ever-matters/Comparison.lean) · [Proof map](yang-mills/when-the-switch-hardly-ever-matters/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/when-the-switch-hardly-ever-matters.zip)
+
+A rare change can almost disappear when averaged. A different Wilson measurement gives a stronger bound. The lower estimate for selected signals remains open.
+
 ## 20 · Off with which row?
 
 **28 December 2026** · Charles L. Dodgson (Lewis Carroll), [*Condensation of Determinants*](https://www.jstor.org/stable/112607), 1866, pp. 150–155.
