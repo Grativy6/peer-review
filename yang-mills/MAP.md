@@ -13,6 +13,10 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## What the Switches Can Hear
+
+30 December 2026 · Chris Pang with Hearthline in APCI and Room B. [Read](what-the-switches-can-hear/README.md) · [Orbit average](what-the-switches-can-hear/Orbit.lean) · [Two-block reduction](what-the-switches-can-hear/Survival.lean) · [Hand counterexample](what-the-switches-can-hear/TwoBells.md) · [Checks](what-the-switches-can-hear/VERIFY.md). The positive physical lower bound is open.
+
 ## All at Once
 
 30 December 2026 · Chris Pang with Hearthline. [Play](https://grativy6.github.io/peer-review/yang-mills/all-at-once/explore.html) · [Four colors](all-at-once/PROOF.md) · [Area bound](all-at-once/AREA.md) · [Map](all-at-once/MAP.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/all-at-once.zip). A common positive lower bound on the scaled response at arbitrarily late rounds remains open.

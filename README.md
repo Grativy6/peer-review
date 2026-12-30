@@ -82,6 +82,10 @@ Chris Pang with Hearthline · [Play the three controls](https://grativy6.github.
 
 Four colors let small responses share a bound whose cost stays fixed as the box grows. Whether enough signal survives on arbitrarily late pairs remains open.
 
+**[What the Switches Can Hear](yang-mills/what-the-switches-can-hear/README.md)** · [Two-block survival](yang-mills/what-the-switches-can-hear/Survival.lean#L72) · [Two quiet bells](yang-mills/what-the-switches-can-hear/TwoBells.md) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/what-the-switches-can-hear.zip)
+
+When can strong signals hide behind rare changes? A voting tree leads to a Wilson measurement test in Lean. A separate hand construction shows why selecting the right signals matters. The lower estimate for the selected pairs remains open.
+
 ## 20 · Off with which row?
 
 **28 December 2026** · Charles L. Dodgson (Lewis Carroll), [*Condensation of Determinants*](https://www.jstor.org/stable/112607), 1866, pp. 150–155.

@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## What the Switches Can Hear
+
+[Chris Pang with Hearthline](what-the-switches-can-hear/README.md) · 30 December 2026 · [Proof map](what-the-switches-can-hear/MAP.md) · [Two-block survival](what-the-switches-can-hear/Survival.lean#L72) · [Replay](what-the-switches-can-hear/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/what-the-switches-can-hear.zip)
+
+We replace the search over continuous masks by an orbit average, for each of two permission rules. If a common rate fails under the matching and vacuum hypotheses, every mixture in the selected late planes eventually survives two blocks to any fixed fraction below one. Proving the required response for those planes remains open.
+
 ## All at Once · Four Colors on the Wilson Lattice
 
 **[Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 30 December 2026** · [Study](all-at-once/README.md) · [Lean area estimate](all-at-once/LastSlice.lean#L76) · [Play](https://grativy6.github.io/peer-review/yang-mills/all-at-once/explore.html) · [Proof ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/all-at-once.zip)

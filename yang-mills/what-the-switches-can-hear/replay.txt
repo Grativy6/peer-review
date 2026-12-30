@@ -1,0 +1,63 @@
+PASS 23 All at Once source matches against pinned caches and public edition
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+PASS OneDirection a354a3b9f3d17b67effac8121f68ff6eb844953cb924bbbbedde20adcdb24933 11 reports and kernel replay
+'OrchardDirection.score_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrchardDirection.off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrchardDirection.real_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrchardDirection.complex_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrchardDirection.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrchardDirection.same_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrchardDirection.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrchardDirection.four_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrchardDirection.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrchardDirection.one_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrchardDirection.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Orbit 3097ffb98aec012903865b615b50589faf3c917fc102f230841c01f76ad390b3 4 reports and kernel replay
+'Pool.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Recover 1e82a68e97f005ea61e27df5f4650c2ac2c3a3ea096eccc2ecc543e11c67f433 5 reports and kernel replay
+'Pool.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Slice 2ee85e58e11e0fd68327b6701046b3ce0fb8cb4147de7d1053ba5d1b975d8fdb 4 reports and kernel replay
+'Pool.full_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.directed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.select_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.area_from_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Rounds 59079690153b1c73c6c85cd52629d814dc184248b47cddfb0f067ccde23e1b71 9 reports and kernel replay
+'Pool.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.test_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.test_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.directed_test_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.directed_test_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.directed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.limit_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.without_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Threshold d7645fd90dc4cb170a16395b581cfbcf47b1300a53d94655add32c310a3ded5b 3 reports and kernel replay
+'Pool.reads_of_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.common_from_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.threshold_from_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Rare b5ca7b8f1025013f945cb061e2fc8404a7d69369d2c7891ea737191c48c53d17 3 reports and kernel replay
+'Pool.charge_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.two_batches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.scale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Moments 1c27a64b8cf4e6c7bb28537cbe71674dded3da06092ae9107cd88e8ca6954b84 4 reports and kernel replay
+'Pool.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.moment_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.pooled_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SpatialFloor 852195c6e075eb1a2b5d90fc491c74d2227b801f56ce02286b0214df49bbfafa 4 reports and kernel replay
+'Pool.avg_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.base_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.floor_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Survival 49118206a631f30113d7cd256e6164200e0165fb635bf2c9d2fd8c4a25859021 3 reports and kernel replay
+'Pool.all_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.if_no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.slow_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 39 local axiom reports in 9 modules
