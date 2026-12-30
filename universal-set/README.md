@@ -8,6 +8,8 @@ A set is always a subset of itself. Whether it is a *member* of itself is a diff
 
 **Also in review 17** · [Poveda’s Ultimate-L preprint, page 13](tower-sealing/README.md). A separate check of the closing steps of Lemma 2.17.
 
+**Department of Finished Mathematics · Parody** · [Play The Green Light](https://grativy6.github.io/peer-review/universal-set/finished-math/green-light/explore.html) · [What Lean and Rocq checked](finished-math/green-light/README.md). We took the limit of the checkmark.
+
 ## One answer you can flip by hand
 
 Call the empty set $0$ and the universal set $V$. Let $t$ collect the sets that contain $0$.

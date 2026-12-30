@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Green Light · Form 17-B · Department of Finished Mathematics</title>
+<meta name="description" content="A proof parody by Chris Pang with Hearthline. Both lights stay green forever. Which payment tends to zero?">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202f39;--paper:#fffdf3;--green:#075d44;--red:#982d22;--line:#bdbbac;--blue:#204b83}
+body{margin:0;background:#e9e4d7;color:var(--ink);font:17px/1.45 Georgia,serif}
+main{max-width:850px;margin:clamp(0px,3vw,36px) auto;padding:clamp(16px,5vw,46px);background:var(--paper);box-shadow:0 8px 36px #32271315;border:1px solid var(--line)}
+header,.desk,.answers,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header,footer,button,.label,.stamp,output,small{font:600 14px/1.4 ui-monospace,Consolas,monospace}
+header{border-bottom:4px double var(--ink);padding-bottom:14px}
+.red{color:var(--red)}.label,header{text-transform:uppercase;letter-spacing:.06em}
+h1{font:normal clamp(34px,6.8vw,57px)/1.05 Georgia;letter-spacing:-.04em;margin:22px 0 12px}
+p{margin:8px 0 16px}
+.desk{padding:12px 0;border-block:1px solid var(--line);margin:18px 0 14px}
+input{accent-color:var(--green);flex:auto;min-width:90px;max-width:330px;cursor:pointer}
+output{color:var(--blue);font-size:19px}
+button{cursor:pointer;padding:10px 15px;background:var(--ink);color:white;border:1px solid var(--ink);border-radius:3px}
+button:hover,button[aria-pressed=true]{background:var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid #cb641e;outline-offset:3px}
+.answers{align-items:stretch;gap:14px;margin-top:16px}
+article{flex:1 1 240px;border:1px solid var(--line);padding:16px;background:#fffef9;min-width:0}
+.stamp{display:inline-block;font-size:21px;color:var(--green);border:3px solid;padding:3px 9px;transform:rotate(-3deg);margin:12px 0}
+.stamp.no{color:var(--red)}
+.mark{font:600 clamp(17px,2.5vw,23px)/1.4 ui-monospace,monospace;overflow-wrap:anywhere;border-top:1px dashed var(--line);padding-top:12px;margin:6px 0}
+#explain{padding:12px 0 0;min-height:4.6em}
+footer{border-top:4px double var(--ink);padding-top:12px}
+a{color:var(--blue)}
+</style></head>
+<body><main>
+<header><a href="https://grativy6.github.io/peer-review/#green-light">← Gallery</a><span>Department of Finished Mathematics</span><span class="red">Parody · Form 17-B</span></header>
+<h1>Continuum limits are resolved.</h1>
+<p>We took the limit of the green light. We regret that the number attached to it was taking up space.</p>
+<div class="desk"><label for="seen">Inspect every number through row <output id="end" for="seen">17</output></label>
+<input id="seen" type="range" min="0" max="60" step="1" value="17"></div>
+<p id="rule"></p>
+<div class="desk"><button id="show" aria-pressed="false">Recover the numbers</button><button id="change" aria-pressed="false">Ask for at least ½</button></div>
+<div aria-live="polite">
+<div class="answers">
+<article><div class="label">File A · Row <span id="i"></span></div><div id="a" class="stamp"></div><div class="mark" id="ra"></div></article>
+<article><div class="label">File B · Row <span id="j"></span></div><div id="b" class="stamp"></div><div class="mark" id="rb"></div></article>
+</div>
+<p id="explain"></p>
+</div>
+<details><summary><strong>Read the missing line of the proof</strong></summary>
+<p>After the last inspection A keeps paying 1. B pays n/(2ⁿ − 1). Every payment is positive. B eventually falls below any fixed positive amount because the denominator grows exponentially.</p>
+<p>Writing L(x) = 1 if x &gt; 0 and 0 otherwise, we get <strong>lim L(B) = 1</strong> and <strong>L(lim B) = 0</strong>. The light jumps at zero. Moving it outside the limit changes the answer.</p>
+<p>The half test works because we know the two possible payment rules. Three rows past any cutoff, B pays less than half. No single finite inspection settles arbitrary sequences.</p>
+</details>
+<p><small>Chris Pang with Hearthline · Review 17 · A toy example inspired by Room B’s bright corner. No Yang–Mills claim.</small></p>
+<footer><a href="GreenLight.lean">Lean · read the type</a><a href="GreenLight.v">Rocq · check the arithmetic</a><a href="README.md">The appeal</a><a href="https://github.com/Grativy6/peer-review/raw/refs/heads/main/universal-set/finished-math/green-light.zip">Offline ZIP</a></footer>
+</main>
+<script id="arithmetic">
+function read(seen,n,steady) {
+  const [a,b] = steady || n <= seen ? [1n,1n] : [BigInt(n), (1n << BigInt(n)) - 1n];
+  return {fraction: b === 1n ? String(a) : String(a)+'/'+String(b), green:a>0n, half:2n*a>=b};
+}
+</script>
+<script>
+const el = id => document.getElementById(id);
+const active = id => el(id).getAttribute('aria-pressed')==='true';
+function paint() {
+  const m=Number(el('seen').value), n=m+3, half=active('change'), show=active('show');
+  el('end').value=m; el('i').textContent=el('j').textContent=n;
+  el('rule').textContent='Both files paid exactly 1 on rows 0 through '+m+'. Go three rows further. The light asks whether the payment is '+(half?'at least half.':'above zero.');
+  for (const id of ['a','b']) {
+    const r=read(m,n,id==='a'), yes=half?r.half:r.green;
+    el(id).textContent=yes?'YES':'NO'; el(id).classList.toggle('no',!yes);
+    el('r'+id).textContent=show?r.fraction:'[withheld]';
+  }
+  el('show').textContent=show?'Hide the numbers':'Recover the numbers';
+  el('change').textContent=half?'Ask for above zero':'Ask for at least ½';
+  el('explain').textContent=half?'One changed question separates these two files for every inspection cutoff. The original question would keep giving two green lights forever.':show?'File A stays at 1. File B tends to zero. The Department has certified permanent green in both offices.':'The entire future record of green lights agrees. Can you tell which file will keep paying a fixed positive amount arbitrarily late?';
+}
+for (const id of ['change','show']) el(id).onclick=()=>{el(id).setAttribute('aria-pressed',String(!active(id)));paint()};
+el('seen').oninput=paint; paint();
+</script><script>
+if(location.protocol==='https:' && location.hostname==='grativy6.github.io'){
+  for(const a of document.querySelectorAll('footer a')){
+    const name=a.getAttribute('href');
+    if(['README.md','GreenLight.lean','GreenLight.v'].includes(name)) a.href='https://github.com/Grativy6/peer-review/blob/main/universal-set/finished-math/green-light/'+name;
+  }
+}
+</script></body></html>

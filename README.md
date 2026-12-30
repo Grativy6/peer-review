@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 40 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 41 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -135,6 +135,12 @@ With a promise that the square admits levels, 18 adaptive questions suffice in t
 [**Visit the front desk**](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html) · [Read the fine print](universal-set/finished-math/README.md) · [Visit the department (offline ZIP)](https://github.com/Grativy6/peer-review/raw/refs/heads/main/universal-set/finished-math.zip) · [Lean source](universal-set/finished-math/FinishedMath.lean) · [Replay the 17 checks](universal-set/finished-math/VERIFY.md)
 
 We try the same argument on $2=3$, stamp both sides of a dispute, then finish a catalogue of every subset of 17 objects. Filing the receipt as one more object leaves 131,072 subsets missing. The proof works for every choice of which old pages get the receipt.
+
+### The Green Light · Form 17-B · Parody
+
+**We took the limit of the checkmark.** Every light stays green forever. One of the payments goes to zero.
+
+[**Try Form 17-B**](https://grativy6.github.io/peer-review/universal-set/finished-math/green-light/explore.html) · [Read the appeal](universal-set/finished-math/green-light/README.md) · [Lean](universal-set/finished-math/green-light/GreenLight.lean) · [Rocq](universal-set/finished-math/green-light/GreenLight.v) · [Offline ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/universal-set/finished-math/green-light.zip)
 
 ### A Receipt for the Receipt
 

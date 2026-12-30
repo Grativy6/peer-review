@@ -1,0 +1,27 @@
+0f7f05aee16365bf68ace3f961eeaa8fda803bc34df0bb5a72644e59d8455b12 GreenLight.lean
+ef4f8bfa710ec4a5e249316e9fa44bad79948291c19e79e802e9dbf619798ece GreenLight.v
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'GreenLight.prefix_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreenLight.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreenLight.all_green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreenLight.continuum_limits_are_resolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreenLight.corner_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreenLight.numbers_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreenLight.appeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreenLight.identical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreenLight.no_reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreenLight.half_ticket' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS leanchecker replay
+PASS same proof term rejected for the stronger request
+<stdin>:4:2: error: Type mismatch
+  continuum_limits_are_resolved False 17
+has type
+  Tendsto (fun n => lamp (reading False 17 n)) atTop (𝓝 1)
+but is expected to have type
+  FloorOften (reading False 17)
+The Rocq Prover, version 9.3.1
+compiled with OCaml 5.5.2
+Closed under the global context
+Closed under the global context
+Closed under the global context
+PASS rocqchk replay
