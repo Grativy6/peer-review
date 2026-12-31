@@ -1,0 +1,44 @@
+PASS listed hashes, proof source pins and declaration lists
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+The Rocq Prover, version 9.3.1
+compiled with OCaml 5.5.2
+Steady.lean a39643166f5c30fcae6c9800ee7cd5dd940dca18acbf7be1ec43451578221c66
+Steady.v 8019039393f0da426eb828266b391dd21b2a8d6ce20c62f34448fc5309c1ce74
+'Steady.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steady.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steady.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steady.phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steady.integral_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+PASS leanchecker and rocqchk, four corresponding results and one additional Lean result

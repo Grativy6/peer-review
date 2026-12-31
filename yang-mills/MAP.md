@@ -13,6 +13,12 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## What the Clock Brought Home
+
+[Chris Pang with Hearthline](what-the-clock-brought-home/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/what-the-clock-brought-home/explore.html) · [Proof replay](what-the-clock-brought-home/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/what-the-clock-brought-home.zip)
+
+[Historical sources](what-the-clock-brought-home/SOURCES.md) · [Lean and Rocq](what-the-clock-brought-home/MAP.md). The two provers check a comparison for nonnegative convex sequences. Lean also checks its integral form.
+
 ## The Protected Share
 
 [Chris Pang with Hearthline](the-protected-share/README.md) · 30 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/the-protected-share/explore.html) · [Lean and Rocq](the-protected-share/PAIR.md) · [Proof map](the-protected-share/MAP.md) · [Replay](the-protected-share/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-protected-share.zip)

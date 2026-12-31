@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## What the Clock Brought Home
+
+[Chris Pang with Hearthline](what-the-clock-brought-home/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/what-the-clock-brought-home/explore.html) · [Proof replay](what-the-clock-brought-home/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/what-the-clock-brought-home.zip)
+
+A classical field can spread out while preserving its loop reading. A spectral example separates two orders of limits, and a conditional theorem shows when a slow phase must register in the average. The Yang–Mills lower bound remains open.
+
 ## The Protected Share
 
 [Chris Pang with Hearthline](the-protected-share/README.md) · 30 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/the-protected-share/explore.html) · [Lean and Rocq](the-protected-share/PAIR.md) · [Proof map](the-protected-share/MAP.md) · [Replay](the-protected-share/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-protected-share.zip)

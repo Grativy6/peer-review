@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What the clock brought home · A reading of Yang–Mills</title>
+<style>
+*{box-sizing:border-box}body{--ink:#142f35;--teal:#006764;--rust:#994015;--paper:#fcf9ef;--line:#d4cebc;margin:0;color:var(--ink);background:var(--paper);font:19px/1.57 Georgia,"Times New Roman",serif}
+main{max-width:910px;padding:25px clamp(15px,4vw,44px) 52px;margin:auto}
+header,footer,.row,.chooser,.numbers,nav{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header,footer{border-block:1px solid var(--ink);padding:10px 0}
+header,nav,footer,.kicker,label,button,.small,.numbers,.number,figcaption,summary{font:600 14px/1.47 system-ui,sans-serif}
+header,.kicker{text-transform:uppercase;letter-spacing:.11em;font-size:12px}a{color:var(--teal);text-underline-offset:3px}
+h1,h2,h3{font-weight:normal;line-height:1.05;margin:0;letter-spacing:-.034em;text-wrap:balance}
+h1{font-size:clamp(43px,7.5vw,75px)}h2{font-size:clamp(30px,4.8vw,45px)}h3{font-size:27px}
+p{margin:.85em 0} .lead{font-size:clamp(20px,2.55vw,24px);line-height:1.42}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;align-items:center;padding:32px 0 18px}.hero p{margin-bottom:0}
+.hero svg{width:100%;height:auto}nav{border-block:1px solid var(--line);padding:12px 0}
+section{padding:40px 0 6px;scroll-margin-top:5px}section+section{border-top:1px solid var(--line);margin-top:27px}
+.kicker{color:var(--rust);margin-bottom:12px}.text{max-width:68ch}.text em{color:var(--rust)}
+figure{margin:22px 0;background:#f2eddf;border-block:2px solid var(--ink);padding:20px clamp(12px,2.8vw,26px)}
+figure svg{display:block;max-width:100%}.chooser{justify-content:flex-start;margin:10px 0}button{border:1px solid var(--teal);background:var(--paper);color:var(--teal);padding:9px 14px;cursor:pointer;border-radius:4px}
+button:hover,button[aria-pressed=true]{background:var(--teal);color:white}
+input{accent-color:var(--teal);margin:8px 0;width:100%;cursor:pointer} :focus-visible{outline:3px solid #b36718;outline-offset:4px}
+.numbers{gap:15px;padding:12px 0;border-block:1px solid #c6bfac;margin:10px 0 14px;align-items:stretch}.numbers>div{flex:auto}
+output{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:bold}.numbers output{display:block;font:normal clamp(26px,4vw,36px)/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
+.chart{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:24px}
+figcaption,.small{font-weight:400;line-height:1.55}.math{font-size:1.08em;text-align:center;border-block:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+details{padding:13px 0;margin:13px 0;border-block:1px dotted #8f8c7b;font-size:17px}
+summary{cursor:pointer;color:var(--teal)}details[open] summary{margin-bottom:10px}
+figure details{margin-bottom:0}strong{font-weight:bold}.hot{color:var(--rust)}small{font-size:16px}
+#series{display:flex;height:96px;align-items:flex-end;gap:3px;border-bottom:1px solid var(--ink);background:repeating-linear-gradient(to bottom,#d9d4c8 0 1px,transparent 1px 25%);margin-top:12px}
+#series b{flex:1;min-width:0;background:#739c94}#series .sel{background:var(--rust)}
+ol{padding-left:1.45em}li{margin-bottom:8px}.rule{margin:27px 0;padding-left:18px;border-left:4px solid var(--rust);font-size:1.18em}
+@media(max-width:610px){body{font-size:18px}.hero,.chart{grid-template-columns:1fr}.hero svg{max-width:280px;margin:8px auto}.chart{gap:6px}.chart svg{margin:auto;width:min(240px,100%)}nav{justify-content:flex-start;gap:9px 19px}.numbers{gap:10px}figure{padding-inline:12px}section{padding-top:29px}}
+@media print{body{background:white}button,input,nav{display:none}summary{color:inherit}figure{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><a href="https://grativy6.github.io/peer-review/#what-the-clock-brought-home">← Gallery</a><span>Review 21 · Chris Pang with Hearthline</span></header>
+<div class="hero"><div><h1>What the clock brought home</h1>
+<p class="lead">Give two identical clocks different journeys. Bring them back together. They disagree about what time it is. Do they still agree about how long the next second lasts?</p></div>
+<svg viewBox="0 0 324 234" role="img" aria-label="Two brass clocks show different times after taking different paths from one point to another.">
+<defs><g id="watch"><circle r="62" fill="#e4bd78" stroke="#132f35" stroke-width="2"/><circle r="55" fill="#fffcf2" stroke="#645539" stroke-width="1.5"/><circle r="49" fill="none" stroke="#a37737" stroke-width="6" stroke-dasharray="1 4.1313"/><path d="M0 -51v8 M0 51v-8 M-51 0h8 M51 0h-8" fill="none" stroke="#132f35" stroke-width="2.7"/><circle r="4.2" fill="#132f35"/></g></defs>
+<g stroke-width="2" fill="none"><path d="M10 115C75 -28 239 -26 314 115" stroke="#006764" stroke-dasharray="7 6"/><path d="M10 115C75 262 239 261 314 115" stroke="#994015" stroke-dasharray="2 5"/><path d="m155 7 12 6-12 5M155 217l12 6-12 5" stroke="#132f35"/></g>
+<g fill="#132f35"><circle cx="10" cy="115" r="4"/><circle cx="314" cy="115" r="4"/></g>
+<use href="#watch" x="91" y="115"/><use href="#watch" x="233" y="115"/>
+<path d="M91 75v40l-27 -14M267 96l-34 19-12 26" stroke="#132f35" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M91 115l20 33M233 115l20 33" stroke="#994015" stroke-width="1.6"/>
+</svg></div>
+<nav><a href="#return">The journeys</a><a href="#ring">The ring</a><a href="#orders">The two limits</a><a href="#memory">The lasting mark</a></nav>
+<section id="return"><div class="kicker">01 &nbsp; / &nbsp; 1918 to 1954</div><h2>A disagreement you can hear tomorrow</h2>
+<div class="text"><p>In 1918 Hermann Weyl proposed a geometry in which the scale of a transported length could depend on its route. Einstein saw a way to ask nature. Take two atoms of the same kind, with different histories, and compare their spectral lines here, side by side. Would their pasts still change their frequencies?</p>
+<p>Different elapsed times are familiar in relativity. Einstein’s objection concerned a lasting change in <em>rate</em>. Weyl answered that you would also need a theory of how an actual clock behaves. That exchange is still there, at the end of <a href="https://neo-classical-physics.info/uploads/3/4/3/6/34363841/weyl_-_grav._and_electr.pdf#page=13">the 1918 paper</a>.</p>
+<p>A question survived the objection. How do you compare something here with something there when you can choose the local reference independently? In quantum mechanics, London and then Weyl gave that freedom a different job, the choice of <a href="https://inspirehep.net/files/d615f174f9db7bf248b85b5e8c283e08#page=10">wavefunction phase</a>.</p>
+<p>Yang kept coming back to the question of local choices. In 1954 he and his office mate Robert Mills tried it for the internal proton–neutron directions of an idealized model with electromagnetism set aside. The rotations could depend on where you were. Their order mattered. The <a href="https://www.ias.edu/ideas/chen-ning-yang-retrospective">Institute’s retrospective</a> recounts their delight when a quadratic term made the calculation work.</p>
+<p>In <a href="https://www.physics.umd.edu/grt/taj/624c/YangMills1954.pdf#page=2">the original article</a> spacetime is already present. The new field tells us how to carry an internal direction across it. Near the end, the authors leave the mass of their field quantum unsettled. Today’s prize asks about the spectrum of the physical quantum theory.</p></div>
+</section>
+<section id="ring"><div class="kicker">02 &nbsp; / &nbsp; A classical Yang–Mills calculation</div><h2>Carry a direction around a ring</h2>
+<div class="text"><p>Take one route out and another back. At the start and finish you can use the very same local frame. Changing that frame conjugates the trip’s matrix. Its trace survives. Wilson made <a href="https://journals.aps.org/prd/abstract/10.1103/PhysRevD.10.2445">closed paths</a> central to his lattice approach.</p>
+<p>Here the ring has four sides. Enlarge the entire field along with the square. Weaken the connection in inverse proportion to the enlargement. Watch what the returning direction can still tell you.</p></div>
+<figure><div class="chart">
+<svg viewBox="0 0 246 246" role="img" aria-label="A square path stretches with the field. The dotted square is the original."><defs>
+<pattern id="paper" width="13" height="13" patternUnits="userSpaceOnUse" x="6" y="6"><path d="M0 13V0H13" fill="none" stroke="#b4b7a8" stroke-width=".8"/></pattern>
+</defs><rect x="5" y="5" width="236" height="236" fill="url(#paper)"/>
+<rect id="loop" x="71" y="71" width="104" height="104" fill="#006764" fill-opacity=".10" stroke="#006764" stroke-width="3"/>
+<rect x="110" y="110" width="26" height="26" fill="none" stroke="#994015" stroke-dasharray="3 2" stroke-width="2"/>
+<path id="arrows" d="" fill="none" stroke="#006764" stroke-width="3"/><circle id="origin" cx="71" cy="71" r="5" fill="#994015"/></svg>
+<div><div class="row"><label for="R">Stretch factor</label><output id="scale"></output></div>
+<input id="R" type="range" min="1" max="8" step="1" value="4">
+<div class="numbers"><div>Loop reading<output id="trace"></output></div><div>Energy left<output class="hot" id="energy"></output></div></div>
+<p class="small" id="stretch"></p><button id="back">Original size</button></div></div>
+<figcaption>The square and the field are scaled together in three spatial dimensions. Energy here means the classical magnetic energy on one time slice. The loop reading is half the trace in the fundamental representation of SU(2).</figcaption>
+<details><summary>Why the energy falls while the reading stays put</summary>
+<p>Take smooth compactly supported initial data with zero electric field. This satisfies the Gauss constraint. In a neighborhood of a unit square use A = i(π/4)(σ₁ dx + σ₃ dy), with the standard Pauli matrices. Multiply by a smooth bump equal to one there. The two edge transports are U = exp(iπσ₁/4), V = exp(iπσ₃/4), up to orientation. Half the trace of UVU⁻¹V⁻¹ is 1 − 2 sin⁴(π/4) = 1/2.</p>
+<p>For R &gt; 0 set A<sub>R</sub>(x) = A(x/R)/R in components. The extra R in the path differential cancels 1/R point by point. Even the ordered product is preserved. In F = dA + A ∧ A both terms scale as R⁻². The energy density scales as R⁻⁴, while the support volume scales as R³. The integrated energy is E/R, including the bump region. This describes initial data. No static solution is assumed.</p>
+<p><a href="https://arxiv.org/pdf/1709.08604v1#page=10">Oh and Tataru, eq. 1.9 and scaling</a> · <a href="https://davidtong.org/pdfs/teaching/gauge-theory/gauge.pdf#page=45">Tong, parallel transport and Wilson loops</a></p></details></figure>
+<div class="text"><p>This is a real freedom of the classical equations. A low-energy classical field does not supply a normalized quantum state orthogonal to the vacuum. The quantum theory can acquire a scale through <a href="https://davidtong.org/pdfs/teaching/gauge-theory/gauge.pdf#page=75">the running of its coupling</a>. Showing that every physical excitation has energy bounded away from zero is a further step.</p>
+<h3>Where the clock enters</h3><p>In the quantum description the generator H of time translations assigns a frequency to an energy difference. In units with ℏ = 1, the same energy E appears as a phase in real time and as a factor exp(−Et) in Euclidean time. Euclidean fading measures spectrum. A particle need not be disintegrating.</p>
+<p>On a lattice, normalize the transfer so the vacuum value is 1. An eigenvalue λ for a tick of duration a gives E = −log(λ)/a. Halving a moves λ closer to 1 even when E is unchanged. A Monte Carlo update has its own clock. <a href="https://yangmills.qft.org/lattice/transfer-matrix/">Lattice time and physical units</a> · <a href="https://link.springer.com/article/10.1007/BF01614090">Lüscher, 1977</a>.</p>
+<p class="rule">The question is whether one positive energy floor survives for the full physical spectrum above the vacuum. A fast reading of one ring can miss a slower excitation.</p></div></section>
+<section id="orders"><div class="kicker">03 &nbsp; / &nbsp; A place to check the proof</div><h2>Which infinity did we take first?</h2>
+<div class="text"><p>One wants a finer grid and a bigger world. There are two ways to get there. The <a href="https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/PublicWilson.lean#L83-L90">October construction’s specification</a> first takes the mesh to zero at suitable fixed physical volumes. It then takes a volume limit along an extracted sequence. The <a href="https://github.com/Grativy6/peer-review/blob/5d9460b10f67be3fe848e0f3b538a772537f622b/yang-mills/the-long-clock/WilsonRun.lean#L85-L96">order in our Wilson study</a> allows the required box size to depend on the mesh. It takes volume first.</p>
+<p>Our proof explicitly requires <a href="https://github.com/Grativy6/peer-review/blob/5d9460b10f67be3fe848e0f3b538a772537f622b/yang-mills/standing-room/AnyRound.lean#L25-L50">matching</a>. Its input is a family of centered diagonal returns on a stationary transfer. The other statement gives smeared correlations on periodic lattices. Their relationship needs a proof even before comparing orders.</p></div>
+<figure><h3>A spectrum you can stretch</h3><p class="small">Separate example with one vacuum and a band of possible excitation energies. Choose a reference length. Both a and L below are measured in that unit. Set b = 1/(1 + aL). The band runs from b to b + 1.</p>
+<div class="row"><label for="d">Grid spacing a</label><output id="mesh"></output></div><input type="range" min="0" max="16" value="8" id="d">
+<div class="row"><label for="v">Box length L</label><output id="length"></output></div><input type="range" min="0" max="16" value="8" id="v">
+<div class="chooser"><button id="fine">Finer grid first</button><button id="big">Bigger box first</button><button id="equal">Grow together</button></div>
+<svg viewBox="0 0 560 86" role="img" aria-label="A fixed vacuum at zero and a sliding band of excitation energies between zero and two.">
+<path d="M25 51H535M25 47V56M280 47V56M535 47V56" stroke="#142f35" stroke-width="1.7"/>
+<rect id="band" x="152.5" y="13" width="255" height="30" rx="3" fill="#006764"/>
+<circle cx="25" cy="28" r="6" stroke="#fcf9ef" stroke-width="2" fill="#994015"/>
+<g font-size="17" text-anchor="middle" fill="#142f35"><text x="25" y="75">0</text><text x="280" y="75">1</text><text x="535" y="75">2</text><text id="bandlab" x="280" y="34" fill="white">Excitation energies</text></g></svg>
+<div class="numbers"><div>Lower edge b<output id="b"></output></div><div>Return at t = 4<output id="c4"></output></div></div>
+<figcaption id="route"></figcaption>
+<details><summary>Two actual iterated limits</summary>
+<p>Use ℂΩ ⊕ L²([0,1], dx). Set HΩ = 0 and let H act by multiplication by x + b on the second part. For its constant unit function the return is exp(−bt)(1 − exp(−t))/t. Every signal orthogonal to Ω fades under Euclidean time translation, even when b = 0. In that case x = 0 has measure zero, yet every positive energy interval next to zero carries spectrum.</p>
+<p>At each fixed L, sending a to zero gives b → 1. Sending L to infinity afterwards leaves 1. At fixed a &gt; 0, sending L to infinity gives b → 0. Refining afterwards leaves 0. Taking L = 1/a gives 1/2. The sliders show finite points on the corresponding routes. This spectral example tests an inference and has no Wilson action.</p></details>
+</figure>
+<div class="text"><p>One way forward is to stay on the construction’s own route. Fix a finite list of physical separations and tests. Choose a large allowed box where their continuum-volume readings are close to target. Then refine enough inside that box for all those tests together. Grow the list as tolerances shrink. This diagonal choice works for countably many supplied convergent readings. A new estimate must hold on those very choices. A bound that starts only at much larger volumes for each mesh can miss them all.</p></div>
+</section>
+<section id="memory"><div class="kicker">04 &nbsp; / &nbsp; What the difference remembers</div><h2>What if the room never quite goes quiet?</h2>
+<div class="text"><p>Suppose a system settles into either of two stable backgrounds. One reads +1. The other reads −1. In an equal mixture the mean vanishes, yet two very distant readings in the same background can still have product 1. The lasting correlation can tell you which background you entered.</p>
+<p>This matters here. The <a href="https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/ChallengeSpec.lean#L124-L143">formal specification</a> distinguishes averaged correlations from a selected phase. “Phase” here means a possible state of the system. Earlier it meant an angle in a wavefunction.</p>
+<p>Hold a test and the physical interval fixed. For a Euclidean autocorrelation C, take the drop D between two readings. The baseline cancels. A positive energy E contributes with an extra factor 1 − exp(−Eτ), positive however small E is. <a href="https://arxiv.org/pdf/hep-lat/0309003v2#page=4">Lattice practitioners</a> have used related differences for vacuum subtraction.</p>
+<p class="math">D<sub>n</sub> = C<sub>n</sub> − C<sub>n+1</sub> &nbsp; · &nbsp; A<sub>n</sub> = D<sub>n</sub> / q<sup>n</sup></p>
+<p>Choose q = exp(−mτ) for a proposed energy floor m. A physical decay slower than the proposal will eventually make the rescaled drop A grow. Can averaging over phases hide that forever?</p></div>
+<figure><h3>Give the slower phase one vote in 4,096</h3>
+<p class="small">A fast signal keeps 1/4 per interval. A slow one keeps 3/4. The proposal allows up to 1/2. Both sit on a constant background of one. The bars show the average rescaled drop.</p>
+<div class="row"><label for="rare">Weight of the slower phase</label><output id="odds"></output></div>
+<input id="rare" type="range" min="1" max="24" value="12">
+<div class="row"><label for="n">Interval n</label><output id="position"></output></div><input id="n" type="range" min="0" max="24" value="4">
+<div id="series" role="img" aria-label="Rescaled drop on a logarithmic height scale from interval zero to interval 24. The selected interval is orange."></div>
+<div class="row"><span>0</span><span>Log height · A</span><span>24</span></div>
+<div class="numbers"><div>Current A<output id="now"></output></div><div>Next A<output id="next"></output></div></div>
+<div class="chooser"><button id="catch">Find the first rise</button><button id="start">Restore example</button></div>
+<figcaption id="outcome" aria-live="polite"></figcaption>
+<details><summary>What the numbers mean</summary><p>At interval n the return is 1 + (1 − p)(1/4)ⁿ + p(3/4)ⁿ. Here p is the slower phase’s weight, already incorporating the choice of starting separation. The plotted quantity is (1 − p)(3/4)(1/2)ⁿ + p(1/4)(3/2)ⁿ. The first rise occurs when 3ⁿ &gt; 3(1 − p)/p. For p = 1/4096 this happens on the step from 9 to 10. The graph uses a fixed logarithmic scale. The proof concerns the actual values, not their logarithms.</p></details></figure>
+<div class="text"><h3>The reason one quiet phase still counts</h3>
+<p>For a positive spectral mixture each phase’s A is nonnegative and convex as a sequence. A single mode with retention z contributes a nonnegative multiple of (1 − z)(z/q)ⁿ. Its second difference contains the square (z/q − 1)².</p>
+<p>If A rises by a finger’s width, every later step adds at least that much. Continuity gives a neighborhood of phases with some of that rise. Full support gives that neighborhood positive weight. Other phases can fall only as far as zero. Eventually the average must exceed any fixed ceiling.</p>
+<p class="rule">So if the average rescaled drop is bounded along even one unbounded sequence of times for a given test, no phase can have a rise for that test.</p>
+<p>The ceiling and sequence may depend on the test. The proposed rate must work across a family reaching the whole physical space. This is the part the Yang–Mills proof still needs. We also need positive spectral representations and the phase correspondence for that same family.</p>
+<p><a href="README.md">Pencil proof and assumptions</a> · <a href="Steady.lean">Lean</a> · <a href="Steady.v">Rocq</a> · <a href="SOURCES.md">Sources and scope</a></p></div></section>
+<footer><span>Chris Pang’s question · Hearthline, APCI</span><a href="#return">Back to the journeys ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+function ring(){
+ const r=+$('R').value, l=26*r, lo=123-l/2, hi=123+l/2;
+ const rect=$('loop');for(const [k,x]of Object.entries({x:lo,y:lo,width:l,height:l}))rect.setAttribute(k,x);
+ $('origin').setAttribute('cx',lo);$('origin').setAttribute('cy',lo);
+ $('arrows').setAttribute('d','M117 '+(lo-6)+'l7 6-7 6 M129 '+(hi-6)+'l-7 6 7 6');
+ $('scale').value=r+'×';$('trace').value='½';$('energy').value=+(100/r).toFixed(2)+'%';
+ $('stretch').textContent=r===1?'The initial field and loop. Increase the scale to follow the same trip in a larger field.':'The trip is '+r+' times as long. The energy density at corresponding points falls to 1/'+(r**4)+'. The field occupies '+r**3+' times the volume.';
+}
+function limits(){
+ const d=+$('d').value,v=+$('v').value,b=1/(1+2**(v-d));
+ $('mesh').value=d?'1/'+(2**d).toLocaleString('en-US'):'1';
+ $('length').value=(2**v).toLocaleString('en-US');
+ $('b').value=b.toFixed(6);$('c4').value=(Math.exp(-4*b)*(-Math.expm1(-4))/4).toFixed(6);
+ $('band').setAttribute('x',25+255*b);$('bandlab').setAttribute('x',152.5+255*b);
+ $('route').textContent=d===v?'These choices balance. If aL stays at one the lower edge stays at 1/2.':d>v?'Here refinement is ahead. At fixed box size the lower edge tends to 1 as the mesh shrinks.':'Here box growth is ahead. At fixed mesh the lower edge tends to 0 as the box grows.';
+}
+function mix(){
+ const n=+$('n').value, k=+$('rare').value,p=2**(-k);
+ const a=i=>(1-p)*.75*.5**i+p*.25*1.5**i;
+ $('position').value=n;$('odds').value='1 in '+(2**k).toLocaleString('en-US');
+ $('series').replaceChildren(...Array.from({length:25},(_,i)=>{const el=document.createElement('b');el.style.height=((Math.log2(a(i))+26)*2.6)+'%';el.title=i+' · '+a(i).toPrecision(5);if(i===n)el.className='sel';return el}));
+ $('now').value=a(n).toPrecision(6);$('next').value=a(n+1).toPrecision(6);
+ const e=3**n-3*(2**k-1);
+ $('outcome').textContent=(e>0?'Rising. The proposed rate fails.':e===0?'Level on this step. A later rise is still possible.':'Falling. This one step is compatible with the proposal.')+' The slow phase is present at every setting.';
+}
+$('R').oninput=ring;$('back').onclick=()=>{$('R').value=1;ring()};
+for(const id of ['d','v'])$(id).oninput=limits;
+for(const [id,d,v]of [['fine',16,4],['big',4,16],['equal',8,8]])$(id).onclick=()=>{$('d').value=d;$('v').value=v;limits()};
+for(const id of ['n','rare'])$(id).oninput=mix;
+$('catch').onclick=()=>{let n=0;while(3**n<=3*(2**(+$('rare').value)-1))n++;$('n').value=n;mix()};
+$('start').onclick=()=>{$('n').value=4;$('rare').value=12;mix()};
+ring();limits();mix();
+</script>
+<script>
+if(location.hostname==='grativy6.github.io'){
+ for(const a of document.querySelectorAll('a[href]')){
+  const dest=a.getAttribute('href');
+  if(['Steady.lean','Steady.v','README.md','SOURCES.md'].includes(dest))a.href='https://github.com/Grativy6/peer-review/blob/main/yang-mills/what-the-clock-brought-home/'+dest;
+ }
+}
+</script>
+</main></body></html>
