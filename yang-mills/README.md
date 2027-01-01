@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## The Price of a Difference
+
+[Chris Pang with Hearthline](the-price-of-a-difference/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/the-price-of-a-difference/explore.html) · [Proof replay](the-price-of-a-difference/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-price-of-a-difference.zip)
+
+A free electromagnetic wave can keep a smeared loop reading after its vacuum component is removed. In the separate SU(2) Wilson problem, two copies give an equivalent movement criterion. Proving the uniform physical bound remains open.
+
 ## What the Clock Brought Home
 
 [Chris Pang with Hearthline](what-the-clock-brought-home/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/what-the-clock-brought-home/explore.html) · [Proof replay](what-the-clock-brought-home/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/what-the-clock-brought-home.zip)

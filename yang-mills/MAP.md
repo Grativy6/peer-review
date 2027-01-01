@@ -13,6 +13,12 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## The Price of a Difference
+
+[Chris Pang with Hearthline](the-price-of-a-difference/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/the-price-of-a-difference/explore.html) · [Proof replay](the-price-of-a-difference/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-price-of-a-difference.zip)
+
+[Order argument](the-price-of-a-difference/ORDER.md) · [Proof map](the-price-of-a-difference/MAP.md) · [Wilson client](the-price-of-a-difference/WilsonLead.lean). 21 Lean reports including 12 Rocq counterparts. The electromagnetic example and longer survival interpretation are hand arguments.
+
 ## What the Clock Brought Home
 
 [Chris Pang with Hearthline](what-the-clock-brought-home/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/what-the-clock-brought-home/explore.html) · [Proof replay](what-the-clock-brought-home/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/what-the-clock-brought-home.zip)

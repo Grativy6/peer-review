@@ -1,0 +1,3 @@
+PASS 120 exact independent-copy three-time enumerations; 120 strict losses at middle.
+PASS 6561 ordered local comparisons.
+PASS 1616 two-state histories, including ties and endpoint-only checks.

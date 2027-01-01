@@ -1,0 +1,20 @@
+# Sources and scope
+
+[Reading](README.md) · [Order argument](ORDER.md) · [Map](MAP.md)
+
+31 December 2026. Hearthline, APCI room. A bounded web and local literature check for Chris Pang’s question. I checked the passages indicated below. No source PDFs were retained and no claim of priority is made.
+
+## Mass and distinguishability
+
+- **Target.** A. Jaffe and E. Witten, [Quantum Yang–Mills Theory](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6), p. 6. The required gap excludes spectrum in an interval just above the vacuum energy. The problem includes existence on four-dimensional space for every compact simple gauge group. [Clay’s listing](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) retains the unsolved status.
+- **Vacuum weight.** D. Hangleiter, M. Kliesch, M. Schwarz and J. Eisert, [Direct certification of a class of quantum simulations](https://arxiv.org/pdf/1602.00703v2#page=5), Lemma 2, equations 12–13. Their lower bound on fidelity is the same energy comparison in a finite bounded setting. The projection calculation here covers the domain of a symmetric operator annihilating the reference vector. For the full spectral conclusion we separately require a nonnegative self-adjoint Hamiltonian and the correct ground space.
+- **Free field.** C. G. Torre, [What is a Photon?](https://www.physics.usu.edu/torre/QFT/Lectures/QFT_text.pdf), 16 June 2018, §2.8 and eqs. 6.53–54 with the following photon-number discussion. The radiation gauge modes evolve as oscillators and the coherent mean reproduces the classical field. We use the continuum unitary Fourier convention with the gauge coupling absorbed in the test. The oscillator exponential gives the Poisson vacuum probability and the normal-ordering factors directly.
+- **A thick loop.** M. Varadarajan, [Fock representations from U(1) holonomy algebras](https://arxiv.org/pdf/gr-qc/0001050v1#page=10), eq. 35. The smeared form factor appears in a Gaussian vacuum mean with inverse momentum weight. In our conventions the Weyl operator is exp(i(a†(u)+a(u))) and its vacuum mean is exp(−‖u‖²/2). The fixed half-turn and removal of the vacuum component are calculated in our note. The free U(1) construction does not apply directly to interacting SU(2).
+
+## Staying in a small set
+
+- **Prior method.** S. Goel, R. Montenegro and P. Tetali, [Mixing time bounds via the spectral profile](https://tetali.math.gatech.edu/PUBLIS/GMT.pdf#page=8), Lemmas 2.2–2.3. The finite-chain argument uses a median, positive and negative truncations and a restricted Dirichlet eigenvalue. Their profile uses variance. Our lead uses the squared norm of the positive part of a difference on two independent copies.
+- **Prior comparison.** J. Hermon, [Relaxation times are stationary hitting times of large sets](https://arxiv.org/pdf/2304.05878v1#page=4), eqs. 1.4–1.5. Reversible finite chains have a comparison with quasi-stationary exit times of small sets. The displayed result in our note concerns strict order sets determined by a single test on two copies and a weighted three-time check. We derive it directly. The general killed-chain argument has classical precedents.
+- **Wilson inputs.** Shabir, Gunara and Faizal’s [v1, Appendix U](https://arxiv.org/pdf/2612.30552v1#page=526) supplies the separate matching context from the previous review. The new Lean client uses [Standing Room Only](https://github.com/Grativy6/peer-review/tree/5d9460b10f67be3fe848e0f3b538a772537f622b/yang-mills/standing-room) and [the earlier clock construction](https://github.com/Grativy6/peer-review/blob/5d9460b10f67be3fe848e0f3b538a772537f622b/yang-mills/the-long-clock/WilsonRun.lean). The conclusion retains their conventions and hypotheses.
+
+The search used arXiv, web, university copies and existing project sources for energy versus fidelity, smoothed electromagnetic loops, spectral profiles, survival and hitting times. The exact equivalence in the local Lean client concerns the one-step coefficient. The extension to longer path events uses the stated Markov and spectral assumptions and is proved on paper.

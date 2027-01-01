@@ -1,0 +1,142 @@
+PASS packet checksums, nine proof source pins and declaration lists
+PASS 757 Wilson inputs and 86 earlier client source pins
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+The Rocq Prover, version 9.3.1
+compiled with OCaml 5.5.2
+Prepared mode trusts 86 existing client objects after checking their sources.
+Cut.lean e64f111cc46525c3c7b5bdbde26e55510a979eb4a1ca10bfff715bfb69a7d97e
+Cut.v db3acdeb7ee9757091ac333e2df6a88d465e1163219516e0d72db35ec3d10181
+Stay.lean 48eb0a8d61b3e1de7607ff72c0c50f283cc1f7af095d62e88bf094ab61383de9
+Stay.v f1de02f40c15f71064c7e519315ffc2cfce7bd79635ab1ba9c6b3a2060e5064d
+Three.lean b56f4eadc57a74b85a0c0078e44c700e4b75e01d9f6bee202eef0c7e93565c17
+Three.v 7461fe958985574f73a7489110d51593c0854764a8c61764121b8383ec50a354
+Energy.lean f2788bd3dd686419ce6cadb8ec2da2ea53db335d929f1fe8e598c87bf6a740da
+Twice.lean 3e014d330499cb6046b79439da8c746ab5871f6a343bea3c9e29ab07f1b56dcf
+WilsonLead.lean 063f54e71efe0cd6ff173ebacd11fc4870e2989d0c74f29f3770f83a9ee87f9c
+'Difference.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Cut.lean, 5 reports and kernel replay
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+PASS Cut.v, 5 reports and kernel replay
+'Difference.bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.choose_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Stay.lean, 4 reports and kernel replay
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+PASS Stay.v, 4 reports and kernel replay
+'Difference.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.pass_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.pass_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Three.lean, 3 reports and kernel replay
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+PASS Three.v, 3 reports and kernel replay
+'Difference.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.energy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Energy.lean, 3 reports and kernel replay
+'Difference.complex_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.integral_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Twice.lean, 2 reports and kernel replay
+'Difference.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.same_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.uniform_iff_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference.lead_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS WilsonLead.lean, 4 reports and kernel replay
+PASS leanchecker and rocqchk, 21 Lean reports including 12 corresponding Rocq results

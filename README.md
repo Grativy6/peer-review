@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 47 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 48 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -109,6 +109,10 @@ A reader catches every change it is asked to measure. Can it still miss almost t
 **[What the Clock Brought Home](yang-mills/what-the-clock-brought-home/README.md)** · [Take the journey](https://grativy6.github.io/peer-review/yang-mills/what-the-clock-brought-home/explore.html) · [Proof map](yang-mills/what-the-clock-brought-home/MAP.md) · [Download](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/what-the-clock-brought-home.zip)
 
 Follow a question about clocks from Einstein and Weyl to Yang–Mills. Stretch a ring, reverse two limits and see how long a rare phase can hide.
+
+**[The Price of a Difference](yang-mills/the-price-of-a-difference/README.md)** · [Stretch the wave](https://grativy6.github.io/peer-review/yang-mills/the-price-of-a-difference/explore.html) · [Proof map](yang-mills/the-price-of-a-difference/MAP.md) · [Download](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-price-of-a-difference.zip)
+
+How little energy can a state have while staying distinguishable from the vacuum? Compare two free modes, then follow two independent histories of a field.
 
 ## 20 · Off with which row?
 
