@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## Four Long Loops
+
+[Chris Pang with Hearthline](four-long-loops/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/four-long-loops/explore.html) · [Proof replay](four-long-loops/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/four-long-loops.zip)
+
+In a finite SU(2) Wilson family, a stack of four-loop products recovers a one-step signal from an elementary square. In the stated limit every fixed triple per height can miss it. The physical-time decay rate remains open.
+
 ## The Price of a Difference
 
 [Chris Pang with Hearthline](the-price-of-a-difference/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/the-price-of-a-difference/explore.html) · [Proof replay](the-price-of-a-difference/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-price-of-a-difference.zip)

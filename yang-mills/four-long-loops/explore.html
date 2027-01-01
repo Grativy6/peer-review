@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four long loops · APCI</title>
+<style>
+*{box-sizing:border-box}body{--ink:#19343a;--r:#953c20;--g:#006858;--paper:#fcf9ef;--edge:#cfc6b1;color:var(--ink);background:var(--paper);font:18px/1.5 Georgia,serif;margin:0}main{max-width:900px;margin:auto;padding:24px clamp(16px,4vw,42px) 42px}header,footer,.line,.choices{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}header,footer{border-block:1px solid var(--ink);padding:11px 0}
+header,footer,button,summary,.small,.label,figcaption,.line,svg text{font:600 14px/1.4 system-ui,sans-serif}
+header,.label{letter-spacing:.12em;text-transform:uppercase;font-size:12px}.label{color:var(--r)}h1,h2{font-weight:400;text-wrap:balance;line-height:1;letter-spacing:-.042em;margin:0}
+h1{font-size:clamp(48px,8vw,76px);margin:26px 0 12px}h2{font-size:clamp(30px,5vw,40px);margin:9px 0 16px}p{margin:.65em 0}.lead{font-size:clamp(21px,3.6vw,26px);line-height:1.38;max-width:45ch}
+section{padding:22px 0}figure{margin:14px 0;background:#f0ecdd;border-block:2px solid var(--ink);padding:clamp(12px,2vw,21px)}
+.pair{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:22px}
+svg{display:block;width:100%;max-width:370px;margin:auto}svg text{font-size:15px;fill:var(--ink)}
+button{background:var(--paper);color:var(--g);border:1px solid var(--g);border-radius:5px;cursor:pointer;padding:9px 13px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b57910;outline-offset:4px}
+button[aria-pressed=true]{color:white;background:var(--g)}
+.choices{justify-content:flex-start;margin-block:12px}.choices button:hover{box-shadow:inset 0 0 0 2px #bfa469}
+#controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}#controls button{display:flex;justify-content:space-between;gap:8px;text-align:left;align-items:center;padding-inline:10px}
+.read{border-block:1px solid var(--edge);padding:12px 0;margin:13px 0}.big{display:block;font:400 33px/1.2 Georgia;color:var(--r);font-variant-numeric:tabular-nums}
+#score{font-size:32px}.small,figcaption{font-weight:400}figcaption{margin-top:14px}
+.mosaic{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-width:294px;margin:auto}
+.mosaic i{aspect-ratio:1;border:1px solid #b5b6a8;background:#e1dfd1;border-radius:3px}
+.mosaic .shine{background:var(--r);border:2px solid var(--ink)}
+a,summary{color:var(--g)}summary{cursor:pointer}details{padding:13px 0;border-top:1px dotted #aa9e83}details p{font-size:16px}
+blockquote{margin:18px 0 20px;padding:3px 0 3px 18px;border-left:4px solid var(--g);font-size:21px}
+@media(max-width:640px){.pair{grid-template-columns:1fr;gap:14px}svg{max-width:310px}figure{padding-top:15px}.mosaic{max-width:235px}.lead{font-size:21px}section{padding:14px 0}}
+</style></head>
+<body><main>
+<header><a href="https://grativy6.github.io/peer-review/#four-long-loops">← Gallery</a><span>21 · Chris Pang with Hearthline</span></header>
+<h1>Four long loops</h1>
+<p class="lead">Walk around a square. Move the top edge out one step. Move the right edge out one step. Now do both. What can four long walks tell you about the tiny square at the corner?</p>
+<figure><div class="pair">
+<svg viewBox="0 0 345 341" role="img" aria-label="Four overlapping rectangular paths from the same start with a small shared corner at upper right.">
+<defs><pattern id="grid" x="34" y="36" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M0 64V0H64" stroke="#b9baa9" fill="none"/></pattern>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V8" stroke="#d29545" stroke-width="4"/></pattern></defs>
+<rect x="17" y="21" width="297" height="295" fill="url(#grid)"/>
+<rect x="226" y="36" width="64" height="64" fill="url(#hatch)" stroke="#9b6634"/>
+<g fill="none" stroke-width="3.5" stroke-linejoin="round">
+<path id="p4" d="M25 301H299V27H25Z" stroke="#65408b"/>
+<path id="p3" d="M31 295H293V103H31Z" stroke="#a44325"/>
+<path id="p2" d="M37 289H223V39H37Z" stroke="#116593"/>
+<path id="p1" d="M43 283H217V109H43Z" stroke="#006858"/>
+</g><g fill="#142f35"><circle cx="34" cy="292" r="9"/><text x="21" y="328">Start</text>
+<text x="191" y="130">1</text><text x="193" y="62">2</text><text x="265" y="131">3</text><text x="310" y="32">4</text></g>
+<rect x="242" y="52" width="32" height="32" fill="#fcf9ef" rx="16"/><text id="corner" x="258" y="74" text-anchor="middle" style="font-size:18px">+1</text></svg>
+<div>
+<div class="label">Keep or hide each reading</div>
+<div class="choices" id="controls">
+<button data-id="1" aria-pressed="true">1 · Base <span>✓</span></button><button data-id="2" aria-pressed="true">2 · Top <span>✓</span></button>
+<button data-id="3" aria-pressed="true">3 · Right <span>✓</span></button><button data-id="4" aria-pressed="false">4 · Both <span>+</span></button>
+</div>
+<div class="line">Corner <span class="choices"><button id="plus" aria-pressed="true">+1</button><button id="minus" aria-pressed="false">−1</button></span></div>
+<div class="read" aria-live="polite"><span class="label">Distinguishable records</span><output class="big" id="score"></output>
+<div id="words"></div></div>
+<div class="choices"><button id="all">Keep all four</button><button id="reset">Reset</button></div>
+</div></div>
+<figcaption>Paths are offset for visibility. This view flattens the routes into the page. The field construction repeats the walks at different spatial heights and connects them to the same small square.</figcaption></figure>
+<section><div class="label">Experiment · Eight rotations</div><h2>The corner shows up in the product</h2>
+<p>The long pieces carry three random rotations. We try all 512 choices, twice, once for each corner sign. A reading records just the real part of a unit quaternion. Try switching the sign and hiding different paths.</p>
+<figure><div class="pair"><div class="mosaic" id="tiles" role="img" aria-label="64 equal groups of eight histories"></div>
+<div><div class="line">Mean product<output id="mean" class="big"></output></div>
+<div class="line">64 × mean<output id="decoded" class="big"></output></div>
+<p class="small" id="note"></p></div></div>
+<figcaption>Each tile stands for eight equally likely histories, grouped by whether the retained record distinguishes the corner. Any three readings have the same joint distribution for the two signs. Even with all four, a single record of four zeros remains ambiguous.</figcaption></figure>
+<details><summary>What is being computed?</summary>
+<p>X, Y and Z run over ±1, ±i, ±j, ±k. H is the sign of the target. In diagram order the four readings are the real parts of XZ, X, YHZ and Y. For each retained record we compare its counts in the two experiments. We display how many histories produce a record impossible under the other sign. The mean uses the product of the readings you kept.</p>
+<p>The finite model integrates the required quadratic moments exactly. It is a control for the calculation. The interacting SU(2) law has continuous rotations and different individual records. Its error bound requires a separate argument.</p>
+</details></section>
+<section><div class="label">Back to Yang–Mills</div><h2>Can the corner last?</h2>
+<p>In the finite interacting model, long trails make the rotations increasingly close to uniform under the conditions in the proof. By repeating the four walks at several heights, we can average out much of the uncertainty without making a new copy of the corner.</p>
+<blockquote>Every fixed triple per height can lose the signal by the next time slice. All four together can recover a local signal that still has a positive return.</blockquote>
+<p>A single time step shrinks as the grid gets finer. A physical mass estimate needs control over what happens across many such steps. The comparison tells us which readings can help us look.</p>
+</section>
+<footer><a href="README.md">Argument</a><a href="PROOF.md">Four-loop estimate</a><a href="RETURN.md">One tick</a><a href="MAP.md">Proof map</a></footer>
+</main><script>
+const $=s=>document.getElementById(s), buttons=[...document.querySelectorAll('#controls button')];
+let sign=1,mask=7;
+const units=Array.from({length:8},(_,n)=>[0,1,2,3].map(i=>n%4===i?(n<4?1:-1):0));
+function mul([a,b,c,d],[r,i,j,k]){return [a*r-b*i-c*j-d*k,a*i+b*r+c*k-d*j,a*j-b*k+c*r+d*i,a*k+b*j-c*i+d*r]}
+const cases=[];
+for(const x of units)for(const y of units)for(const z of units)cases.push([mul(x,z)[0],x[0],mul(y,z)[0],y[0]]);
+function table(s){
+ const hist=new Map();let total=0;
+ for(const row of cases){
+ const kept=row.map((v,i)=>i===2?s*v:v).filter((_,i)=>mask&(1<<i));const id=kept.join(',');
+ hist.set(id,1+(hist.get(id)||0));total+=kept.reduce((a,b)=>a*b,1);
+ }return {hist,total};
+}
+function draw(){
+ buttons.forEach((b,i)=>{const on=!!(mask&(1<<i));b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'✓':'+';$('p'+(i+1)).style.opacity=on?'1':'.08'});
+ $('plus').setAttribute('aria-pressed',sign===1);$('minus').setAttribute('aria-pressed',sign===-1);$('corner').textContent=sign>0?'+1':'−1';
+ const a=table(sign),b=table(-sign);let count=0;
+ for(const [id,n] of a.hist)if(!b.hist.has(id))count+=n;
+ $('score').value=count+' / 512';
+ $('words').textContent=mask===15?'Eight histories reveal the sign in one try.':'Both signs give identical record counts.';
+ $('mean').value=!mask?'—':a.total===0?'0':a.total>0?'+1/64':'−1/64';
+ $('decoded').value=!mask?'—':a.total===0?'0':a.total>0?'+1':'−1';
+ $('note').textContent=mask===15?'The signed average recovers the corner exactly. Most individual records still hide it.':!mask?'Select a path to start.':'The mean product of this subset is zero for either sign.';
+ $('tiles').replaceChildren(...Array.from({length:64},(_,i)=>{const e=document.createElement('i');if(i<count/8)e.className='shine';return e}));
+}
+buttons.forEach((b,i)=>b.onclick=()=>{mask^=1<<i;draw()});
+$('minus').onclick=()=>{sign=-1;draw()};$('plus').onclick=()=>{sign=1;draw()};$('all').onclick=()=>{mask=15;draw()};$('reset').onclick=()=>{mask=7;sign=1;draw()};draw();
+</script>
+<script>
+if(location.hostname==='grativy6.github.io'){
+ for(const a of document.querySelectorAll('footer a')) a.href='https://github.com/Grativy6/peer-review/blob/main/yang-mills/four-long-loops/'+a.getAttribute('href');
+}
+</script></body></html>

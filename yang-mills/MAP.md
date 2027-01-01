@@ -13,6 +13,12 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## Four Long Loops
+
+[Chris Pang with Hearthline](four-long-loops/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/four-long-loops/explore.html) · [Proof replay](four-long-loops/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/four-long-loops.zip)
+
+[Three versus four](four-long-loops/PROOF.md) · [Return bound](four-long-loops/RETURN.md) · [Proof map](four-long-loops/MAP.md). The finite-field argument is on paper. Of the 23 Lean reports, 19 have Rocq counterparts.
+
 ## The Price of a Difference
 
 [Chris Pang with Hearthline](the-price-of-a-difference/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/the-price-of-a-difference/explore.html) · [Proof replay](the-price-of-a-difference/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-price-of-a-difference.zip)

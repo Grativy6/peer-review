@@ -1,0 +1,3 @@
+PASS 57 exact tower geometries, 152 fenced sets of four routes, corner equality and conflict check
+PASS all 4096 signed basis histories. Every triple uniform and the fourfold mean equals target/64.
+PASS 32 biased second-moment controls. These are finite controls, not samples of the Wilson law.
