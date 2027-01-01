@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## The First Tick
+
+[Chris Pang with Hearthline](the-first-tick/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/the-first-tick/explore.html) · [Proof replay](the-first-tick/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-first-tick.zip)
+
+The proposed limiting autocorrelation of a one-cell SU(2) square crosses half strength near 0.1702 ticks. The hand proof of the weak-coupling comparison needs review. This does not determine the physical mass gap.
+
 ## Four Long Loops
 
 [Chris Pang with Hearthline](four-long-loops/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/four-long-loops/explore.html) · [Proof replay](four-long-loops/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/four-long-loops.zip)

@@ -13,6 +13,12 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## The First Tick
+
+[Chris Pang with Hearthline](the-first-tick/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/the-first-tick/explore.html) · [Proof replay](the-first-tick/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-first-tick.zip)
+
+[Short-distance comparison](the-first-tick/PROOF.md) · [Interval checks](the-first-tick/NUMBERS.md) · [Proof map](the-first-tick/MAP.md). 21 Lean reports including 10 Rocq counterparts. The interacting fixed-lag limit is an input to the formal passage.
+
 ## Four Long Loops
 
 [Chris Pang with Hearthline](four-long-loops/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/four-long-loops/explore.html) · [Proof replay](four-long-loops/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/four-long-loops.zip)

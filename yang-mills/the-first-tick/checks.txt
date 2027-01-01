@@ -1,0 +1,11 @@
+PASS direct 4D walk counts to 10 steps
+PASS projections and Fourier coefficient, side 2 ranks 17 45
+PASS projections and Fourier coefficient, side 3 ranks 136 240
+lag 0 midpoints at 64 and 128: 1.000000001945046 1.0000000001214757
+lag 1 midpoints at 64 and 128: 0.01897492272618727 0.01897492247511494
+lag 2 midpoints at 64 and 128: 0.0004975324881428371 0.0004975324475453352
+lag 3 midpoints at 64 and 128: 2.0470885410974653e-05 2.0470877195735458e-05
+lag 4 midpoints at 64 and 128: 1.4660208756361303e-06 1.466018684500149e-06
+lag 8 midpoints at 64 and 128: 2.92111704634141e-09 2.9210214647931748e-09
+lag 16 midpoints at 64 and 128: 9.95682074992897e-12 9.951739796579955e-12
+PASS 3D midpoint comparison to 512-step enclosures to numerical tolerance.

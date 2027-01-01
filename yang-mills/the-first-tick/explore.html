@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The first tick · Yang–Mills</title>
+<style>
+*{box-sizing:border-box}body{--ink:#19343a;--blue:#04685d;--hot:#9e3e20;--line:#c5beaa;--paper:#fcf9ef;background:var(--paper);color:var(--ink);font:18px/1.5 Georgia,serif;margin:0}
+main{max-width:842px;margin:auto;padding:22px clamp(14px,4vw,40px) 50px}
+header,footer,.flex,.tabs,.read{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,footer{border-block:1px solid;padding-block:10px}
+header,.cap,.flex,button,footer,.read,figcaption,summary{font:600 14px/1.45 system-ui,sans-serif}header,.cap{text-transform:uppercase;letter-spacing:.11em;font-size:12px}
+h1,h2{font-weight:400;margin:.3em 0 .15em;letter-spacing:-.045em;line-height:1.06;text-wrap:balance}h1{font-size:clamp(48px,9vw,78px)}h2{font-size:clamp(30px,5vw,42px)}p{margin:.65em 0} .intro{font-size:clamp(20px,3vw,25px);line-height:1.42;max-width:54ch}
+section{margin:36px 0 27px}figure{margin:18px 0;padding:clamp(12px,3vw,22px);border-block:2px solid var(--ink);background:#f1eddf}
+output{font-variant-numeric:tabular-nums;color:var(--blue)}.cap,.hot{color:var(--hot)}.read{margin-bottom:11px;padding-bottom:10px;border-bottom:1px solid var(--line)}.read output{display:block;font:normal clamp(28px,4.5vw,42px)/1.1 Georgia,serif}
+svg{display:block;width:100%;margin:0 auto}svg text{font:16px system-ui,sans-serif;fill:var(--ink)}input{accent-color:var(--blue);width:100%;margin:10px 0 15px}
+.tabs{justify-content:flex-start;gap:7px}button{border:1px solid var(--blue);color:var(--blue);background:var(--paper);border-radius:4px;padding:8px 13px;cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--blue);color:#fff}a,summary{color:var(--blue)}:focus-visible{outline:3px solid #c8760b;outline-offset:3px}
+figcaption{font-weight:400;line-height:1.5;margin:13px 0 0}.samples{display:flex;gap:5px;align-items:end;height:84px;background:repeating-linear-gradient(to bottom,#d3ccba 0 1px,transparent 1px 21px);border-bottom:1px solid var(--ink);margin:14px 0 4px}.samples i{background:var(--blue);flex:1}.samples i:last-child{background:var(--hot)}
+.small{font-size:16px}summary{cursor:pointer}
+@media(max-width:520px){svg text{font-size:21px}.read{align-items:flex-start;gap:13px}.tabs button{padding:7px 10px}header{font-size:11px}}
+</style></head>
+<body><main><header><a href="https://grativy6.github.io/peer-review/#the-first-tick">← Gallery</a><span>21 · Chris Pang with Hearthline</span></header>
+<h1>The first tick</h1>
+<p class="intro">Follow the same little square as the grid gets finer. It is one cell wide, so the square gets physically smaller too. When does it forget half of what it knew?</p>
+<section><div class="cap">01 / Inside one tick</div><h2>The clock almost misses it</h2>
+<p>Start at 100% of the centered correlation. The two dots at the ends of the first tick are whole lattice observations. Between them the positive transfer operator defines a continuous curve.</p>
+<figure><div class="read"><div>Time in ticks<output id="position">0</output></div><div>Correlation left<output class="hot" id="left">100%</output></div></div>
+<svg viewBox="0 0 650 280" role="img" aria-label="Limiting return profile from zero through two lattice ticks. The curve reaches half near tick 0.17.">
+<path stroke="#b8af99" d="M80 19H620M80 130H620M80 241H620M350 19V241M620 19V241" stroke-dasharray="5 5"/>
+<path d="M80 19V241H620" fill="none" stroke="#1c392f"/>
+<g text-anchor="end"><text x="71" y="26">100%</text><text x="71" y="137">50%</text><text x="71" y="244">0%</text></g>
+<g text-anchor="middle"><text x="80" y="270">0</text><text x="350" y="270">1</text><text x="620" y="270">2</text></g>
+<path id="curve" fill="none" stroke="#04685d" stroke-width="4"/>
+<g id="points" fill="#19343a"></g>
+<path id="guide" stroke="#9e3e20" stroke-width="2.5"/><circle id="point" r="7" fill="#9e3e20" stroke="#fff" stroke-width="2"/>
+</svg>
+<div class="flex"><label for="lag">Slide through the first two ticks</label></div><input type="range" id="lag" min="0" max="20000" value="10000">
+<div class="tabs"><button data-k="0">Start</button><button data-k="1702">Near half</button><button data-k="10000">One tick</button><button data-k="20000">Two ticks</button></div>
+<figcaption>Limiting curve from the weak-coupling calculation. The display uses numerical integration. An independent interval check places half strength between 0.170166 and 0.170289 ticks. No finite-coupling Wilson simulation is shown.</figcaption></figure></section>
+<section><div class="cap">02 / Hold the physical wait fixed</div><h2>One second on different grids</h2>
+<p>Call a chosen duration one second. Halve the spacing. Now the same wait takes twice as many ticks. Watch the time needed to reach half strength in the limiting profile.</p>
+<figure>
+<div class="read"><div>Ticks in one second<output id="count"></output></div><div>Half-time estimate<output class="hot" id="half"></output></div></div>
+<div class="flex"><label for="mesh">Refinement depth</label><output id="depth"></output></div><input id="mesh" type="range" min="0" max="6" value="3">
+<div class="tabs"><button id="coarse">Coarsest</button><button id="finer">Halve the spacing</button></div>
+<div id="bars" class="samples" role="img" aria-label="Whole-tick samples. Height shows the limiting correlation on a linear scale."></div>
+<div class="flex"><span>Start</span><span>1 second</span></div>
+<figcaption>These bars sample the limiting lattice curve, with a chosen time unit. The comparison to the interacting square controls absolute error. It cannot predict the relative size of an extremely small finite-grid tail.</figcaption></figure></section>
+<section><div class="cap">03 / What could the tail be hiding?</div><h2>Two different floors</h2>
+<p>Give the background a minimum energy of one. Move a fraction a of the spectral weight into a single slow mode. Give it energy one in the first model and energy a in the second. Here a is the tick duration in our chosen units.</p>
+<figure><div class="flex"><label for="tail">Refine these two examples together</label><output id="a"></output></div><input id="tail" type="range" min="1" max="14" value="5">
+<div class="read"><div>First energy floor<output>1</output></div><div>Second energy floor<output class="hot" id="floor"></output></div></div>
+<div class="flex"><span>First return after one second</span><output id="constant"></output></div>
+<div class="flex"><span>Second return after one second</span><output class="hot" id="shrinking"></output></div>
+<figcaption>Both returns vanish as a tends to zero. Only the first model keeps a common positive floor. These are spectral examples, separate from the Wilson law.</figcaption></figure>
+<details><summary>Show the model</summary><p class="small">At tick k the return is (1 − a) exp(−ak) M(k) + a exp(−mak), where M is the limiting profile above and m is the corresponding slow mode’s energy. Compare the two models at k = 1/a. Both have the same limiting profile at every fixed tick.</p></details>
+</section>
+<footer><a href="README.md">What follows</a><a href="PROOF.md">Wilson argument</a><a href="NUMBERS.md">Exact checks</a><a href="MAP.md">Proof map</a></footer></main>
+<script>
+const $=id=>document.getElementById(id),out=(i,t)=>$(i).value=t;
+const N=32,w=Array.from({length:N},(_,i)=>4*Math.sin((i+.5)*Math.PI/(2*N))**2), modes=[];
+for(let i=0;i<N;i++)for(let j=0;j<=i;j++)for(let k=0;k<=j;k++){
+ const d=w[i]+w[j]+w[k], m=i===k?1:(i===j||j===k?3:6);
+ modes.push([2*Math.asinh(Math.sqrt(d)/2),4*m/(3*N**3)*Math.sqrt(d/(d+4))]);
+}
+function M(k){if(!k)return 1;let h=0;for(const [d,v] of modes)h+=v*Math.exp(-d*k);return h*h}
+const ns='http://www.w3.org/2000/svg',y=v=>241-222*v;
+$('curve').setAttribute('d',Array.from({length:201},(_,i)=>(i?'L':'M')+(80+2.7*i)+' '+y(M(i/100))).join(' '));
+for(let i=0;i<=2;i++){const c=document.createElementNS(ns,'circle');c.setAttribute('cx',80+270*i);c.setAttribute('cy',y(M(i)));c.setAttribute('r',5);$('points').appendChild(c)}
+function tick(){
+ const k=+$('lag').value/10000,v=M(k),x=80+k*270;
+ out('position',k.toFixed(4));out('left',(100*v).toFixed(5)+'%');
+ $('point').setAttribute('cx',x);$('point').setAttribute('cy',y(v));$('guide').setAttribute('d','M'+x+' '+y(v)+'V241');
+ for(const b of document.querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',b.dataset.k===$('lag').value);
+}
+function plot(){
+ const d=+$('mesh').value,n=2**d;out('depth',d);out('count',n);out('half',(170.23/n).toFixed(2)+' ms');
+ $('bars').style.gap=n>16?'1px':'4px';
+ $('bars').replaceChildren(...Array.from({length:n+1},(_,k)=>{const b=document.createElement('i');b.style.height=100*M(k)+'%';return b}));
+ $('finer').disabled=d===6;
+}
+function tail(){
+ const d=+$('tail').value,n=2**d,a=1/n,base=(1-a)*Math.exp(-1)*M(n);
+ out('a','a = 1/'+n);out('floor',a.toPrecision(4));out('constant',(base+a*Math.exp(-1)).toPrecision(5));out('shrinking',(base+a*Math.exp(-a)).toPrecision(5));
+}
+for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>{$('lag').value=b.dataset.k;tick()};
+$('lag').oninput=tick;$('mesh').oninput=plot;$('tail').oninput=tail;
+$('coarse').onclick=()=>{$('mesh').value=0;plot()};$('finer').onclick=()=>{$('mesh').stepUp();plot()};
+tick();plot();tail();
+</script>
+<script>
+if(location.hostname==='grativy6.github.io'){
+ for(const a of document.querySelectorAll('footer a')) a.href='https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-first-tick/'+a.getAttribute('href');
+}
+</script></body></html>

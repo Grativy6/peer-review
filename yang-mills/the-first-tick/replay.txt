@@ -1,0 +1,116 @@
+PASS listed hashes, six proof source pins and declaration lists
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+The Rocq Prover, version 9.3.1
+compiled with OCaml 5.5.2
+Passage.lean fb2f1a7296c791c75fc512012bff0fd7461843333933253a7f51ef9b8e59d395
+Passage.v ae23c3fb62ed50311cf23808be5018d595c218c3b0270ddb6afeec8aeedb0ae8
+Modes.lean aa81c52dd1ef6aa326bfca891b588504814509e59cd4d5dd39cfe342737f1773
+Modes.v 20bfe5cf1e1d28e907ee11781aba4819c38535cce3380c6ac811e564d128d7d7
+Clock.lean d51c621e924f3a684700c9bb5d69eec0cdaef2234ed5f93e16f7cff62f8fac79
+Recover.lean 27631569dd259de5cbde1354be9709d1de4c987cc705b62c295848187736b783
+'Passage.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.first_tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+PASS Passage 5 reports
+'Modes.falling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modes.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modes.floor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modes.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modes.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+PASS Modes 5 reports
+'Tick.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tick.mode_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tick.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tick.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tick.fades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tick.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tick.first_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tick.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Clock 8 reports
+'Recover.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.return_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Recover 3 reports
+PASS leanchecker and rocqchk, 21 Lean reports including 10 corresponding Rocq reports
