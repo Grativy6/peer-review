@@ -2,7 +2,13 @@
 
 **Review 22 · [Chris Pang](https://orcid.org/0009-0001-5549-6889) with Hearthline · 1 January 2027 · AI-assisted mathematics and formalization**
 
-[Open the experiment](https://grativy6.github.io/peer-review/openai/the-missing-tide/explore.html) · [Five-paper report](report.md) · [Lean and Rocq checks](CHECKS.md) · [Download the packet](https://github.com/Grativy6/peer-review/raw/refs/heads/main/openai/the-missing-tide.zip) · [OpenAI reviews](https://github.com/Grativy6/peer-review/tree/main/openai)
+**[Closing review · What the compass already knows](CLOSING.md)**
+
+We found no circularity in the use of the direction signs. Paper I supplies them before Paper III reconstructs a path. We also give an explicit input that attains both sensitivity bounds in Paper III’s geometric inverse. The [five-body calculation](compass/README.md) tests a different observation. Access through the original apparatus remains open.
+
+[Open the experiment](https://grativy6.github.io/peer-review/openai/the-missing-tide/explore.html) · [Five-paper report](report.md) · [Lean and Rocq checks](CHECKS.md) · [Original packet](https://github.com/Grativy6/peer-review/raw/refs/heads/main/openai/the-missing-tide.zip) · [OpenAI reviews](https://github.com/Grativy6/peer-review/tree/main/openai)
+
+## A separate reconstruction experiment
 
 Imagine a star of unit mass, one unit away. Replace it with a lighter star half a unit forward and half a unit above the observing plane. Turn the telescope through a circle. At every order of the expansion, the fastest ripple stays exactly the same. Even watching those ripples change along matching radial paths cannot tell which sky you have.
 

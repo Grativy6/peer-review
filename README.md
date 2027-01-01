@@ -16,9 +16,9 @@ All experiments open in a browser. For offline use, keep an original ZIP or down
 
 ## 22 · The Missing Tide
 
-**1 January 2027** · OpenAI’s five Newtonian papers, family 391. Two skies can share the fastest ripples at every order. What extra measurement gives back the distances? Our sharp cutoff concerns a static tilted probe. The reader for an actual encounter needs further review.
+**1 January 2027** · OpenAI’s five Newtonian papers, family 391. Paper I supplies the direction signs that Paper III uses to choose between mirror images. An explicit example reaches both of Paper III’s sensitivity bounds. Our separate five-body test leaves access through the original instrument open.
 
-[**Read the review**](openai/the-missing-tide/README.md) · [Play The Missing Tide](https://grativy6.github.io/peer-review/openai/the-missing-tide/explore.html) · [All five papers](openai/the-missing-tide/report.md) · [Sharp cutoff](openai/the-missing-tide/SHARPNESS.md) · [Lean and Rocq](openai/the-missing-tide/CHECKS.md) · [OpenAI reviews](openai/README.md)
+[**Closing review**](openai/the-missing-tide/CLOSING.md) · [Overview](openai/the-missing-tide/README.md) · [Play The Missing Tide](https://grativy6.github.io/peer-review/openai/the-missing-tide/explore.html) · [All five papers](openai/the-missing-tide/report.md) · [Sharp cutoff](openai/the-missing-tide/SHARPNESS.md) · [Lean and Rocq](openai/the-missing-tide/CHECKS.md) · [OpenAI reviews](openai/README.md)
 
 ## 21 · What if we listen at every door?
 

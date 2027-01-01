@@ -1,5 +1,7 @@
 # Summary
 
+[Closing review](CLOSING.md) · Where the direction signs enter, an example attaining the stability bounds, and the detector-radius guarantee. [Separate five-body test](compass/README.md).
+
 [Review 22 · The Missing Tide](README.md) examines the five Newtonian manuscripts from [OpenAI’s December 31 family 391](https://github.com/openai/math/blob/main/history.md#december-31-2026), in their December 29 editions at [a2bbc6f](https://github.com/openai/math/commit/a2bbc6fd79ca59f967fa6599169d1e688ca75185). The question uniting these checks is whether a distinction used by a later argument survives the earlier observation.
 
 The technical center is [III’s one-plane inverse](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026/build/main.tex#L380-L432). We checked the stated restriction by constructing indistinguishable radial data. We then developed an extra-band inverse and a restricted candidate for reading part of it through the three-body gates. Our [additional static result](SHARPNESS.md) gives a sharp degree cutoff for a tilted probe that discards the constant part, conditional on known nodes and weights. We count real measurements separately from polynomial degree. The other checks cover the flux and clock exponents in I, accessible parameter readings in II, residual probabilities in IV and successive detectors in V. No contradiction to the stated results emerged in these steps.
