@@ -1,0 +1,6 @@
+PASS 1650 pairs of coefficients via independent recurrence
+PASS identical shorter prefixes, distinct last coefficient for p=2..10
+PASS 459 yaw jets including blind cones, unfiltered scaling fails on 270
+PASS matched mass multiset, differences -112/9 -1280/3
+PASS 120 paired skies and probes, p = 1..12, including both zero gains
+PASS exchanged radii, identical planar mean and unequal first weighted moments

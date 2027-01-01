@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Sharp-phase-volume-thresholds-for-Newtonian-explosion-and-superhyperbolic-escape-December-29-2026/build/main.tex",
+    "sha256": "df6d2119dae868e30651ea43b42176deba649e6da4cb40a939660f1c8fda5643",
+    "lines": 15670,
+    "bytes": 819706
+  },
+  {
+    "url": "https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Symplectic-approximation-and-scattering-in-the-Newtonian-three-body-problem-December-29-2026/build/main.tex",
+    "sha256": "5f97eb9d736799a5e31d13d99595dcdace23a9fa7ae242fca47d2df36360354e",
+    "lines": 20812,
+    "bytes": 1032861
+  },
+  {
+    "url": "https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026/build/main.tex",
+    "sha256": "32e38caeb85a5b5af5f08ee122693a2bef91dff69cd40a579549f2ba4bdbee8e",
+    "lines": 14051,
+    "bytes": 709841
+  },
+  {
+    "url": "https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026/build/main.tex",
+    "sha256": "4363b55f5b50d1b834f74e841ddfaebdb86be2d4507ebfdd0a862828413aa256",
+    "lines": 8536,
+    "bytes": 429586
+  },
+  {
+    "url": "https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/build/main.tex",
+    "sha256": "6d88f5703fccbcfff8498edd937b755bdcdc06d5a28df133afecef6ed798d70f",
+    "lines": 7045,
+    "bytes": 327569
+  }
+]

@@ -1,0 +1,241 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ The Rocq Prover, version 9.3.1
+compiled with OCaml 5.5.2
+
+Tidal.lean 38d8dbf37246c3ce656e281643f64564ff3d101479e490167e0ec8d9201ff485
+Tidal.v f1339a990efdfc5504dd6bdbd708244c9ed5306ae396474723a545d73c744e21
+'Tidal.jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tidal.mean_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tidal.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tidal.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tidal.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tidal.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tidal.yaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tidal.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tidal.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tidal.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+
+PASS Tidal 10
+Nodes.lean 16416b9dd79994526623ec0b4ed02ef324c920d2994978d99625182dc04478b1
+Nodes.v 5f93ed63e669f8e588a7440c4e570e8c1802d013fdbdddadad25d68dfb018f38
+'Nodes.shift' depends on axioms: [propext, Quot.sound]
+'Nodes.zero_weights' depends on axioms: [propext, Quot.sound]
+'Nodes.recover' depends on axioms: [propext, Quot.sound]
+'Nodes.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+
+PASS Nodes 4
+Slot.lean cd7931bc56a0f4f33d2fded69bd3a1efa084c679dc155fa0e2c010753ff48fec
+Slot.v 23cae795bb1901f27f6f7bc3d9b44056fdd93ca10269fb7e092bc01931267c35
+'Slot.cubic_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.short_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.remove_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+
+PASS Slot 9
+Tilt.lean 1a6239112a3c80881160d3a28372ba27f5868bab0e09c687d21cb296c10ccc28
+Tilt.v 714ea16dd8467c0bda7f54b512f7a57cc5917967f313297dad982fd9fe04c25e
+'Tilt.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.interiors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.readable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Closed under the global context
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+
+PASS Tilt 3
+Finite.lean 3f7028445028910a930d8f2c18af5ae84852922fdbdc3178c52479cdd85cef82
+Finite.v d2d5a1ddd46ebfa7e8a7b828f0244a9ead33f8ec9584872c34f7d6ba3246ad43
+'Stencil.stencil' depends on axioms: [propext, Quot.sound]
+'Stencil.product_rule' depends on axioms: [propext, Quot.sound]
+'Stencil.vanishes' depends on axioms: [propext, Quot.sound]
+'Stencil.total' depends on axioms: [propext, Quot.sound]
+'Stencil.annihilates' depends on axioms: [propext, Quot.sound]
+'Stencil.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+
+PASS Finite 6
+PASS leanchecker + rocqchk. 32 paired reports.

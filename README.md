@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 51 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 52 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 22 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -13,6 +13,12 @@ Change one input, watch what follows, then check the argument against the paper.
 | [**The eighteenth question**](https://grativy6.github.io/peer-review/universal-set/eighteenth-question/explore.html) | Read 18 arrows. Switch to **Hidden flip** and audit the whole square. |
 
 All experiments open in a browser. For offline use, keep an original ZIP or download the HTML file from its GitHub source. [How to add an experiment](assets/PUBLISHING.md)
+
+## 22 · The Missing Tide
+
+**1 January 2027** · OpenAI’s five Newtonian papers, family 391. Two skies can share the fastest ripples at every order. What extra measurement gives back the distances? Our sharp cutoff concerns a static tilted probe. The reader for an actual encounter needs further review.
+
+[**Read the review**](openai/the-missing-tide/README.md) · [Play The Missing Tide](https://grativy6.github.io/peer-review/openai/the-missing-tide/explore.html) · [All five papers](openai/the-missing-tide/report.md) · [Sharp cutoff](openai/the-missing-tide/SHARPNESS.md) · [Lean and Rocq](openai/the-missing-tide/CHECKS.md) · [OpenAI reviews](openai/README.md)
 
 ## 21 · What if we listen at every door?
 
@@ -232,7 +238,7 @@ Two operators agree on every vector in the old space. Add one extra copy and the
 
 **27 December 2026** · OpenAI’s [December 25 manuscripts](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/history.md#december-25-2026) on the Birch and Swinnerton-Dyer conjecture, Family 387.
 
-[**Read the review**](eight-papers/README.md) · [All eight papers](eight-papers/family/report.md) · [Proposition 1.4](eight-papers/trace-window/README.md) · [APCI and erasure](eight-papers/erasure/README.md) · [Eight checks](https://grativy6.github.io/peer-review/eight-papers/family/explore.html) · [Rounding grid](https://grativy6.github.io/peer-review/eight-papers/trace-window/explore.html) · [Switch the edges](https://grativy6.github.io/peer-review/eight-papers/erasure/explore.html)
+[**Read the review**](eight-papers/README.md) · [OpenAI reviews](openai/README.md) · [All eight papers](eight-papers/family/report.md) · [Proposition 1.4](eight-papers/trace-window/README.md) · [APCI and erasure](eight-papers/erasure/README.md) · [Eight checks](https://grativy6.github.io/peer-review/eight-papers/family/explore.html) · [Rounding grid](https://grativy6.github.io/peer-review/eight-papers/trace-window/explore.html) · [Switch the edges](https://grativy6.github.io/peer-review/eight-papers/erasure/explore.html)
 
 Six of eight readings survive. One question has an exact answer. Another still has eleven. Our review traces selected arguments across the eight manuscripts, reconstructs the 194-symbol calculation and follows Paper 7 from moving tests to edge erasure. The full BSD claim remains unverified by this review.
 
