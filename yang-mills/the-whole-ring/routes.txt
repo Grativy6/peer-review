@@ -1,0 +1,2 @@
+PASS dim 3 edges 540 distinct rings 5216 length 350 bank draw 4 decoded words 81
+PASS dim 4 edges 1296 distinct rings 13856 length 352 bank draw 2 decoded words 81

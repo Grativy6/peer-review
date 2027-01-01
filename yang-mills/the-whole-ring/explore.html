@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The whole ring</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fbf8ee;color:#19343a;font:18px/1.52 Georgia,serif;--g:#006657;--b:#993c1b;--l:#c9c4af}
+main{max-width:880px;margin:auto;padding:22px clamp(14px,4vw,44px) 48px}
+header,footer,.row,.choices,.read,.matrices{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+header,footer,button,figcaption,.row,.choices,.read,.tag,summary,.matrix,.caption{font:600 14px/1.45 system-ui,sans-serif}
+header,footer{border-block:1px solid;padding:11px 0}header,.tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1,h2{line-height:1.03;font-weight:400;margin:10px 0;text-wrap:balance;letter-spacing:-.04em}h1{font-size:clamp(50px,8vw,78px)}h2{font-size:clamp(31px,5vw,42px)}
+p{margin:.75em 0}.lead{font-size:clamp(20px,2.5vw,24px);line-height:1.36}
+.tag,.hot{color:var(--b)}a,summary,output{color:var(--g)}output{font-variant-numeric:tabular-nums}
+section{margin:32px 0}figure{margin:16px 0;background:#f0ecde;padding:18px clamp(12px,2vw,23px);border-block:2px solid}
+.pair{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:26px}svg{display:block;width:100%;max-width:330px;margin:auto}
+.choices{justify-content:flex-start;margin-block:13px}button{border:1px solid var(--g);background:#fffef7;color:var(--g);padding:8px 11px;cursor:pointer;border-radius:4px}
+button[aria-pressed=true],button:hover{background:var(--g);color:white}
+:focus-visible{outline:3px solid #9d6004;outline-offset:4px}
+label{cursor:pointer}input[type=range]{display:block;width:100%;accent-color:var(--g);margin:12px 0 18px}
+.read{border-block:1px solid var(--l);margin:12px 0;padding:12px 0}
+.read output{display:block;font:28px/1.24 Georgia,serif;margin-top:3px}.small,figcaption{font-size:16px;font-weight:400}
+figcaption{margin-top:14px}summary{cursor:pointer}details{padding:14px 0}details p{font-size:16px}
+.matrices{justify-content:center;gap:22px}.matrix{display:grid;gap:4px;grid-template-columns:repeat(4,1fr);width:clamp(170px,26vw,220px)}
+.matrix i{display:grid;place-items:center;aspect-ratio:1;background:#dadccd;font:normal 18px/1 Georgia,serif}
+.matrix .pos{background:var(--g);color:white}.matrix .neg{background:var(--b);color:white}
+.caption{text-align:center;margin-bottom:8px}.ans{padding:13px 0;border-block:1px solid var(--l);margin:18px 0}
+#answer{font-size:29px}blockquote{margin:20px 0;padding-left:16px;border-left:4px solid var(--b);font-size:21px}
+@media(max-width:610px){.pair{grid-template-columns:1fr;gap:12px}svg{max-width:245px}.matrices{gap:9px}.matrix{width:clamp(119px,38vw,185px);gap:2px}.caption{font-size:12px}.matrix i{font-size:15px}.choices button{font-size:13px}}
+</style></head><body><main>
+<header><a href="https://grativy6.github.io/peer-review/#the-whole-ring">← Gallery</a><span>21 · Chris Pang with Hearthline</span></header>
+<h1>The whole ring</h1>
+<p class="lead">Keep the ring the same size. Make the grid finer underneath it. Does the ring still remember the field?</p>
+<section><div class="tag">01 / One outline</div><h2>The ink gets thinner</h2>
+<p>The physical perimeter is one length unit throughout. Each edge is one lattice link thick. As the number of edges grows, a centered trace becomes a more expensive quantum excitation.</p>
+<figure><div class="pair">
+<svg viewBox="0 0 300 300" role="img" aria-label="Fixed-size square on a refining grid, with a colored contour one lattice cell thick">
+<defs><pattern id="grid" width="16" height="16" x="22" y="22" patternUnits="userSpaceOnUse"><path id="tile" fill="none" stroke="#a8b4a7" stroke-width="1"/></pattern></defs>
+<rect x="7" y="7" width="286" height="286" fill="url(#grid)"/>
+<rect id="outline" x="22" y="22" width="256" height="256" stroke="#006657" fill="#fbf8ee" fill-opacity=".42"/>
+<rect x="37" y="126" width="226" height="51" rx="4" fill="#fbf8ee"/>
+<text x="150" y="147" text-anchor="middle" font-size="19" fill="#19343a" font-family="Georgia">Perimeter stays fixed</text>
+<text x="150" y="167" id="links" text-anchor="middle" font-size="16" fill="#903916" font-family="Georgia"></text>
+</svg>
+<div><div class="row"><label for="mesh">Links on each side</label><output id="side"></output></div>
+<input id="mesh" type="range" min="4" max="14" value="8">
+<div class="row"><span>Tick length</span><output id="tick"></output></div>
+<div class="row"><span>Example β = log ℓ</span><output id="beta"></output></div>
+<div class="read"><div>Half time, lower bound<output id="fast"></output></div><div>Half time, upper bound<output id="slow" class="hot"></output></div></div>
+<div class="choices"><button id="reset">Reset</button><button id="halve">Halve the spacing</button></div>
+</div></div>
+<figcaption>The numbers are conservative bounds in the time units where light travels the perimeter in one unit. Here ℓ counts all links. The upper bound is shown only when the two-tick estimate certifies crossing. For legibility the grid stops drawing new lines at 64 per side and the stroke stays at least one pixel wide.</figcaption>
+<details><summary>Why two bounds?</summary><p>One estimate limits how much slow energy the ring can carry. Another limits how much very fast energy it can carry. Together they bound the time for the normalized Euclidean correlation to fall from one to one half. These are inequalities, with no fitted decay curve.</p></details></figure></section>
+<section><div class="tag">02 / A band of paths</div><h2>Keep the crossings together</h2>
+<p>Give the ring a fixed band of space to travel in. Four ways in and four ways home give sixteen scalar readings for each path through a box. Whenever the incoming and outgoing frames are invertible, comparing two tables cancels the returns.</p>
+<figure>
+<div class="matrices">
+<div><div class="caption">Reference path</div><div class="matrix" id="first"></div></div>
+<div><div class="caption">Changed path</div><div class="matrix" id="second"></div></div>
+</div>
+<div class="choices"><button id="same">Same path</button><button id="opposite">Opposite sign</button><button id="quarter">Quarter turn</button><button id="lost">Collapse frames</button></div>
+<div class="ans"><div class="row">Mean of changed readings <output id="avg"></output></div><div class="row">Recovered loop <output id="answer"></output></div></div>
+<p id="message" aria-live="polite"></p>
+<figcaption>Exact unit-quaternion example. Rows identify incoming routes and columns identify returns. Compare “Same path” with “Opposite sign.” Every entry count agrees between those two choices. The positions change. The computation uses only the tables, multiplying the changed matrix by the inverse reference and taking one quarter of its trace.</figcaption>
+</figure>
+<p>The same operation on a longer list cancels the intermediate frames, edge by edge. All the walks measured outside can have identical perimeter. The number of required readings grows with the number of links inside the box.</p></section>
+<blockquote>One thin ring loses its signal. A joint record of equally long rings can reproduce the entire local gauge record. The energy spectrum determines how long the recovered distinctions last.</blockquote>
+<footer><a href="README.md">Conclusion</a><a href="ENERGY.md">Energy bounds</a><a href="BOX.md">Reconstruction</a><a href="END.md">What remains</a></footer>
+<script>
+const el=id=>document.getElementById(id),put=(id,x)=>el(id).value=x;
+function draw(){
+ const n=2**(+el('mesh').value),L=4*n,q=L/Math.log(L),step=1/L,h=256/Math.min(64,n),b=q/35-Math.log(8)/2,u=4*q+Math.log(2);
+ el('grid').setAttribute('width',h);el('grid').setAttribute('height',h);
+ el('tile').setAttribute('d','M0 '+h+'V0H'+h);
+ el('outline').setAttribute('stroke-width',Math.max(1,256/n));
+ el('links').textContent=L+' links';put('side',n);put('tick','1/'+L);put('beta',Math.log(L).toFixed(4));
+ const ok=q>=35*Math.log(10)/2;put('fast',ok?(step*Math.log(2)/u).toExponential(4):'Outside bound');
+ put('slow',ok&&b>Math.log(2)/2?(step*Math.log(2)/b).toExponential(4):'Outside bound');
+ el('halve').disabled=n===16384;
+}
+const unit=Array.from({length:4},(_,i)=>Array.from({length:4},(_,j)=>+(i===j)));
+function mul([a,b,c,d],[e,f,g,h]){return [a*e-b*f-c*g-d*h,a*f+b*e+c*h-d*g,a*g-b*h+c*e+d*f,a*h+b*g-c*f+d*e]}
+function inverse(M){
+ const A=M.map((r,i)=>r.concat(unit[i]));
+ for(let i=0;i<4;i++){let j=A.findIndex((r,k)=>k>=i&&r[i]!==0);if(j<0)return null;
+ [A[i],A[j]]=[A[j],A[i]];const a=A[i][i];A[i]=A[i].map(x=>x/a);
+ for(let r=0;r<4;r++)if(r!==i){let p=A[r][i];A[r]=A[r].map((v,k)=>v-p*A[i][k])}}
+ return A.map(r=>r.slice(4));
+}
+function show(id,M){el(id).replaceChildren(...M.flat().map(x=>{const t=document.createElement('i');t.className=x>0?'pos':x<0?'neg':'';t.textContent=x===1?'+1':x===-1?'−1':'0';return t}))}
+function display(mode){
+ for(const key of ['same','opposite','quarter','lost'])el(key).setAttribute('aria-pressed',mode===key);
+ const U=mode==='lost'?unit.map(()=>unit[0]):unit;
+ const V=mode==='lost'?unit.map(()=>unit[1]):[unit[0],unit[1].map(x=>-x),unit[2],unit[3]];
+ const table=q=>U.map(u=>V.map(v=>mul(mul(u,q),v)[0]));
+ const A=table(unit[0]),M=table(mode==='quarter'?unit[1]:mode==='opposite'?[-1,0,0,0]:unit[0]);
+ show('first',A);show('second',M);put('avg',M.flat().reduce((a,b)=>a+b,0)/16);
+ const B=inverse(A);
+ if(!B){put('answer','Unresolved');el('message').textContent='The rows no longer span four directions. Opposite local signs now give identical tables.';return}
+ const v=M.reduce((s,row,i)=>s+row.reduce((t,x,j)=>t+x*B[j][i],0),0)/4;
+ put('answer',v>0?'+'+v:v);el('message').textContent='The inverse exists. The arrangement of the readings distinguishes the two routes even when their averages agree.';
+}
+el('mesh').oninput=draw;el('halve').onclick=()=>{el('mesh').stepUp();draw()};el('reset').onclick=()=>{el('mesh').value=8;draw()};
+for(const key of ['same','opposite','quarter','lost'])el(key).onclick=()=>display(key);
+draw();display('opposite');
+</script>
+<script>
+if(location.hostname==='grativy6.github.io'){
+ for(const a of document.querySelectorAll('footer a')) a.href='https://github.com/Grativy6/peer-review/blob/main/yang-mills/the-whole-ring/'+a.getAttribute('href');
+}
+</script></body></html>

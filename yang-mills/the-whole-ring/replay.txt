@@ -1,0 +1,134 @@
+PASS listed hashes, seven proof source pins and declaration lists
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+The Rocq Prover, version 9.3.1
+compiled with OCaml 5.5.2
+Banks.lean 63be8a8ba843fa62ad83d06e0e6268fa56d085498237ed3e570ede7cf3f38cf0
+Banks.v 080e85119d7c8902f08c18b9f22dc3545df900b077e8bf5f530a66768f91da21
+Price.lean 41d54134bf69ce3c1cbdef1377b23732a053feeeb5379c31ab68093cf52bd74b
+Price.v 8191d9f014e5f7aabd869bd17c0bf599a94cbee4d9445558992db01c6ac801fd
+Moment.lean 6bd019fd68348ebb2e4664f0f98d2d24d6dc457ebd345ec9f84ee5587e532b9e
+Inverse.lean 4714211b09638c4f41a534b24c939df32c8f356c8c6103a066285a08b0b53cde
+BothEnds.lean 51e87403455cb62d6720453790ad71c71cc24c9a5acc9033530c80ee6a74d134
+'Banks.decode' depends on axioms: [propext]
+'Banks.reverse_edge' depends on axioms: [propext]
+'Banks.join' depends on axioms: [propext]
+'Banks.telescope' depends on axioms: [propext]
+'Banks.closed' depends on axioms: [propext]
+'Banks.read_loop' depends on axioms: [propext]
+'Banks.left_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Banks.left_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+PASS Banks 8 reports
+'Perimeter.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+PASS Price 8 reports
+'RingTime.intStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingTime.intEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingTime.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingTime.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingTime.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Moment 5 reports
+'RingTime.cap_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingTime.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingTime.inverse_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Inverse 3 reports
+'RingTime.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingTime.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingTime.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BothEnds 3 reports
+PASS leanchecker and rocqchk, 27 Lean reports including 16 corresponding Rocq reports

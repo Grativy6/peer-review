@@ -13,6 +13,12 @@
 | [Four states](FourStates.lean) · [Hidden exchange](HiddenExchange.lean) | Same scalar summaries, then same first two compressed operators, with different uniform-gap outcomes |
 | [Dated news and sources](SOURCES.md) · [Checks](VERIFY.md) | Scope, citations and replay |
 
+## The Whole Ring
+
+[Chris Pang with Hearthline](the-whole-ring/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/the-whole-ring/explore.html) · [Proof replay](the-whole-ring/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-whole-ring.zip)
+
+[Energy bounds](the-whole-ring/ENERGY.md) · [Gauge reconstruction](the-whole-ring/BOX.md) · [Endpoint](the-whole-ring/END.md). The 27 Lean reports include 16 Rocq counterparts. The full physical and geometric arguments are on paper.
+
 ## The First Tick
 
 [Chris Pang with Hearthline](the-first-tick/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/the-first-tick/explore.html) · [Proof replay](the-first-tick/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-first-tick.zip)

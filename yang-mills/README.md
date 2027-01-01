@@ -6,6 +6,12 @@
 
 This review examines the single-slice comparison in [Shabir, Gunara and Faizal, Hypothesis 4.2](https://arxiv.org/pdf/2612.30552v1#page=19). The [transfer tests](TRANSFER.md) give alternatives under a separate bound on the hidden states. The physical Yang–Mills mass gap remains open.
 
+## The Whole Ring
+
+[Chris Pang with Hearthline](the-whole-ring/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/the-whole-ring/explore.html) · [Proof replay](the-whole-ring/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-whole-ring.zip)
+
+One bare outline and a jointly read network of equal-perimeter loops have different limits. The hand argument examines energy bounds and reconstruction in finite SU(2) Wilson theory. The physical mass gap remains open.
+
 ## The First Tick
 
 [Chris Pang with Hearthline](the-first-tick/README.md) · 31 December 2026 · [Play](https://grativy6.github.io/peer-review/yang-mills/the-first-tick/explore.html) · [Proof replay](the-first-tick/VERIFY.md) · [ZIP](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-first-tick.zip)

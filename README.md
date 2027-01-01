@@ -2,7 +2,7 @@
 
 # Peer review
 
-**[Play all 50 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
+**[Play all 51 experiments ↗](https://grativy6.github.io/peer-review/#experiments)**　 · 　[Visit the front desk](https://grativy6.github.io/peer-review/universal-set/finished-math/explore.html)　 · 　[Browse 21 reviews](https://grativy6.github.io/peer-review/#reviews)　 · 　[Chris Pang](https://github.com/Grativy6)
 
 Change one input, watch what follows, then check the argument against the paper. Each review identifies the version studied and separates mathematical proofs, finite checks and open questions.
 
@@ -121,6 +121,10 @@ A group of four large overlapping loops can recover a signal from a small square
 **[The First Tick](yang-mills/the-first-tick/README.md)** · [Try the clock](https://grativy6.github.io/peer-review/yang-mills/the-first-tick/explore.html) · [Proof map](yang-mills/the-first-tick/MAP.md) · [Download](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-first-tick.zip)
 
 How long does a one-cell square remember itself? Explore a proposed weak-coupling curve, its half time and two spectra with different energy floors.
+
+**[The Whole Ring](yang-mills/the-whole-ring/README.md)** · [Try both readings](https://grativy6.github.io/peer-review/yang-mills/the-whole-ring/explore.html) · [Proof map](yang-mills/the-whole-ring/MAP.md) · [Download](https://github.com/Grativy6/peer-review/raw/refs/heads/main/yang-mills/the-whole-ring.zip)
+
+Keep the perimeter fixed. A thin loop can lose its signal while a collection of equally long loops preserves enough information to reconstruct local observations.
 
 ## 20 · Off with which row?
 
